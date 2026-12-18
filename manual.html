@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あそびかたマニュアル｜キャップ源平（GENPEI BOTTLE CAP BATTLE）</title>
+<style>
+  :root {
+    --washi: #f8f3e8;
+    --ink: #2b241d;
+    --ink-soft: #5f5143;
+    --gold: #c9922c;
+    --gold-light: #f3d27a;
+    --gold-deep: #8f6012;
+    --genji: #274c77;
+    --genji-soft: #eaf1f9;
+    --genji-border: #8fb1d4;
+    --heike: #b92d2d;
+    --heike-soft: #fceeee;
+    --heike-border: #e39696;
+    --card: #fffdf8;
+    --line: #dfd3bc;
+    --shadow: 0 10px 28px rgba(59, 41, 20, 0.11);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+    color: var(--ink);
+    line-height: 1.75;
+    background-color: var(--washi);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(243, 210, 122, 0.24), transparent 36%),
+      radial-gradient(circle at 86% 82%, rgba(185, 45, 45, 0.08), transparent 40%),
+      radial-gradient(circle at 10% 88%, rgba(39, 76, 119, 0.08), transparent 40%),
+      repeating-linear-gradient(45deg, rgba(168, 142, 102, 0.04) 0 2px, transparent 2px 16px),
+      repeating-linear-gradient(-45deg, rgba(168, 142, 102, 0.04) 0 2px, transparent 2px 16px);
+  }
+
+  ruby rt {
+    font-size: 0.56em;
+    font-weight: 700;
+    opacity: 0.86;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 253, 248, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--line);
+    padding: 8px 16px;
+  }
+
+  .top-nav-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #f5ecda;
+    border: 1px solid var(--line);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-links a:hover {
+    background: #fbeec7;
+    border-color: var(--gold);
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn:hover { border-color: var(--gold); background: #fff9ea; }
+  .btn.primary {
+    border: none;
+    background: linear-gradient(180deg, #d89d31 0%, #a86f12 100%);
+    color: #fff;
+    box-shadow: 0 3px 0 #704809;
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #fffdf9 0%, #f5ebd6 100%);
+    border: 3px solid var(--gold);
+    border-radius: 26px;
+    padding: 26px 24px 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before, .cover::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+  }
+  .cover::before { left: 0; background: linear-gradient(180deg, var(--genji), #4e79a7); }
+  .cover::after { right: 0; background: linear-gradient(180deg, var(--heike), #de5a5a); }
+
+  .cover-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--gold-deep);
+    background: #fbf0d1;
+    border: 1.5px solid var(--gold-light);
+    border-radius: 999px;
+    padding: 3px 14px;
+    margin-bottom: 8px;
+  }
+
+  .cover h1 {
+    margin: 2px 0 2px;
+    font-size: clamp(32px, 6vw, 52px);
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .cover h1 .g { color: var(--genji); }
+  .cover h1 .h { color: var(--heike); }
+
+  .cover-en {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+  }
+
+  .cover-lead {
+    max-width: 680px;
+    margin: 0 auto 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .illust-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 22px rgba(48, 33, 15, 0.18);
+    background: #efe5d2;
+    margin: 0;
+  }
+
+  .illust-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .illust-frame figcaption {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: #faf4e6;
+    padding: 6px 12px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .quick-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  @media (max-width: 640px) {
+    .quick-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .meta-chip {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .meta-chip strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ink);
+    margin-top: 1px;
+  }
+
+  /* Section Card */
+  .section {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 24px 24px;
+    box-shadow: 0 6px 18px rgba(66, 46, 22, 0.07);
+    scroll-margin-top: 64px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px dashed var(--line);
+  }
+
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.25;
+  }
+  .sec-head .sec-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .callout {
+    background: #fbf4e3;
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--gold-deep); }
+
+  .callout.genji {
+    background: var(--genji-soft);
+    border-left-color: var(--genji);
+  }
+  .callout.genji strong { color: var(--genji); }
+
+  .callout.heike {
+    background: var(--heike-soft);
+    border-left-color: var(--heike);
+  }
+  .callout.heike strong { color: var(--heike); }
+
+  .dice-calls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) {
+    .dice-calls { grid-template-columns: 1fr; }
+  }
+  .call-card {
+    background: #faf5e9;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .call-pips {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--gold-deep);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .call-card.bad .call-pips { background: var(--heike); }
+  .call-name {
+    font-size: 15px;
+    font-weight: 900;
+    margin: 2px 0;
+  }
+  .call-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* Cap Cards */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  @media (max-width: 720px) {
+    .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .cap-card {
+    background: #faf5e8;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .cap-card.matoi {
+    background: linear-gradient(180deg, #fff9e6 0%, #f8e5b2 100%);
+    border-color: var(--gold);
+  }
+  .cap-card h3 {
+    margin: 6px 0 2px;
+    font-size: 16px;
+  }
+  .cap-pts {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold-deep);
+  }
+  .cap-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .cap-note {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* Faction Banner */
+  .faction-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .faction-pair { grid-template-columns: 1fr; }
+  }
+  .f-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+  }
+  .f-box.genji { background: var(--genji-soft); border-color: var(--genji-border); }
+  .f-box.heike { background: var(--heike-soft); border-color: var(--heike-border); }
+  .f-box h3 { margin: 0 0 2px; font-size: 16px; }
+  .f-box.genji h3 { color: var(--genji); }
+  .f-box.heike h3 { color: var(--heike); }
+  .f-box p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+
+  /* Steps */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    align-items: start;
+    background: #fbf7ee;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .step-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff8e6;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-item h3 { margin: 0 0 4px; font-size: 16px; }
+  .step-item p { margin: 0; font-size: 14px; color: var(--ink); }
+
+  /* Rule Grid */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) {
+    .rule-grid { grid-template-columns: 1fr; }
+  }
+  .rule-box {
+    background: #faf5e9;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .rule-box h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rule-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .rule-box li { margin-bottom: 4px; }
+  .rule-box li strong { color: var(--ink); }
+
+  .svg-diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+  .tip-card {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7efe0 100%);
+    border: 1.5px solid var(--gold-light);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .tip-card h3 {
+    margin: 0 0 4px;
+    font-size: 14.5px;
+    color: var(--gold-deep);
+  }
+  .tip-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .footer-cta {
+    text-align: center;
+    padding: 18px 16px;
+    background: linear-gradient(135deg, #fffdf9 0%, #f5ebd6 100%);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+  }
+  .footer-cta p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .footer-cta .btn.primary {
+    font-size: 17px;
+    padding: 12px 32px;
+  }
+
+  .credit {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: -8px;
+  }
+
+  /* Print styles (A4 friendly) */
+  @media print {
+    body { background: #fff; }
+    .top-nav, .footer-cta { display: none !important; }
+    .wrap { max-width: 100%; padding: 0; gap: 14px; }
+    .cover, .section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    .illust-frame { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <div class="nav-links">
+      <a href="#history">1. 旗源平の歴史</a>
+      <a href="#pieces">2. 駒と陣営</a>
+      <a href="#howto">3. あそびかた</a>
+      <a href="#settings">4. 設定とCPU</a>
+      <a href="#tips">5. 勝つコツ</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn" onclick="window.print()">🖨 印刷する</button>
+      <a class="btn primary" href="index.html">🎮 ゲームをはじめる</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- ==================== COVER ==================== -->
+  <header class="cover">
+    <div class="cover-kicker">公式あそびかたガイド・ルールブック</div>
+    <h1>キャップ<span class="g"><ruby>源<rt>げん</rt></ruby></span><span class="h"><ruby>平<rt>ぺい</rt></ruby></span></h1>
+    <p class="cover-en">GENPEI BOTTLE CAP BATTLE</p>
+    <p class="cover-lead">
+      石川県<ruby>金沢市<rt>かなざわし</rt></ruby>に古くから伝わるお正月あそび「<ruby>旗源平<rt>はたげんぺい</rt></ruby>」を、
+      ペットボトルのキャップをはじくおはじきバトルにアレンジしたゲームです！
+    </p>
+    <figure class="illust-frame">
+      <img src="images/cap-genpei-cover.jpg"
+           onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/cap_genpei_cover_v3_1797601487706.jpg';"
+           alt="キャップ源平で楽しく対戦する2人の子ども">
+      <figcaption>白の源氏と赤の平家にわかれて、17このキャップでいざ勝負！</figcaption>
+    </figure>
+    <div class="quick-meta">
+      <div class="meta-chip">あそべる人数<strong>1人〜8人</strong>（CPU戦あり）</div>
+      <div class="meta-chip">1試合のじかん<strong>約2〜5分</strong></div>
+      <div class="meta-chip">たいしょう<strong>小学生〜おとな</strong></div>
+      <div class="meta-chip">操作<strong>マウス・タッチ</strong>両対応</div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HISTORY ==================== -->
+  <section class="section" id="history">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <h2>
+        <span class="sec-sub">HISTORY OF HATAGENPEI</span>
+        <ruby>金沢<rt>かなざわ</rt></ruby>の伝統あそび「<ruby>旗源平<rt>はたげんぺい</rt></ruby>」ってなあに？
+      </h2>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p>
+          <strong><ruby>旗源平<rt>はたげんぺい</rt></ruby></strong>は、石川県<ruby>金沢市<rt>かなざわし</rt></ruby>に<strong><ruby>江戸時代<rt>えどじだい</rt></ruby></strong>から伝わる、お正月の室内あそびです。
+        </p>
+        <p>
+          <ruby>加賀藩<rt>かがはん</rt></ruby>の第12代藩主・<ruby>前田斉広<rt>まえだ なりなが</rt></ruby>のころ（江戸時代末期）、武術の名人であった<strong><ruby>土方常輔<rt>ひじかた つねすけ</rt></ruby></strong>が考えたと伝えられています。
+          「平和なときでも、いざというときの心がまえや勇気をわすれないように」という願いをこめて、家族みんなで楽しめるあそびとして広まりました。
+        </p>
+        <div class="callout">
+          <strong>もともとの旗源平のあそびかた：</strong><br>
+          <ruby>源氏<rt>げんじ</rt></ruby>（白）と<ruby>平家<rt>へいけ</rt></ruby>（赤）にわかれ、<strong>2このサイコロ</strong>をふって出た目に応じて、あいての旗（小旗10本・中旗5本・大旗1本・纏1本）をうばい合います。最後に<strong>「<ruby>纏<rt>まとい</rt></ruby>」</strong>を先にとったチームが勝ちです！
+        </div>
+      </div>
+      <figure class="illust-frame">
+        <img src="images/hatagenpei-history.jpg"
+             onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/hatagenpei_history_1797601432578.jpg';"
+             alt="昔の金沢の和室で家族みんなで旗源平を楽しむ様子">
+        <figcaption>雪のふる金沢のお正月、畳のうえでサイコロをふって大もりあがり！</figcaption>
+      </figure>
+    </div>
+
+    <p style="margin-top:14px; font-weight:800; font-size:14.5px;">🎲 おもしろい！ 旗源平ならではのサイコロの<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>ごえ</rt></ruby>（例）</p>
+    <div class="dice-calls">
+      <div class="call-card">
+        <span class="call-pips">1 と 5</span>
+        <div class="call-name">「ウメガイチ！」</div>
+        <div class="call-desc">いちばん良い目！ 加賀前田家の家紋「<ruby>梅鉢<rt>うめばち</rt></ruby>」にちなんで「前田家が一番」という意味。中旗を1本ゲット＆もう1回！</div>
+      </div>
+      <div class="call-card">
+        <span class="call-pips">1 と 1</span>
+        <div class="call-name">「チンチンカモカモ！」</div>
+        <div class="call-desc">1のゾロ目。仲良しの言葉で、小旗を2本もらえて、もう1回サイコロをふれます！</div>
+      </div>
+      <div class="call-card bad">
+        <span class="call-pips">4 と 2</span>
+        <div class="call-name">「シノニ…」</div>
+        <div class="call-desc">いちばん残念な目。とっていた相手の中旗を1本かえさなければなりません。</div>
+      </div>
+    </div>
+
+    <div class="callout genji" style="margin-top:14px;">
+      <strong>「キャップ源平」ではこうアレンジ！</strong><br>
+      伝統の<strong>「源氏と平家」「17本の旗のくみあわせ（小旗10・中旗5・大旗1・纏1）」「纏をめぐる攻防」</strong>はそのまま受けつぎ、
+      身近な<strong>ペットボトルキャップのおはじきバトル</strong>にして、だれでもすぐ直感的にあそべるようにしました！
+    </div>
+  </section>
+
+  <!-- ==================== 2. PIECES & FACTIONS ==================== -->
+  <section class="section" id="pieces">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <h2>
+        <span class="sec-sub">FACTIONS &amp; BOTTLE CAPS</span>
+        <ruby>陣営<rt>じんえい</rt></ruby>とキャップのしゅるい（各17こ・計210点）
+      </h2>
+    </div>
+
+    <div class="faction-pair">
+      <div class="f-box genji">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#fff" stroke="#274c77" stroke-width="4"/>
+          <g fill="#274c77">
+            <path d="M32 10 C37 18 37 28 32 34 C27 28 27 18 32 10 Z"/>
+            <path d="M19 18 C27 22 30 30 29 36 C22 33 17 26 19 18 Z"/>
+            <path d="M45 18 C47 26 42 33 35 36 C34 30 37 22 45 18 Z"/>
+            <path d="M12 40 C20 35 28 38 31 43 C24 46 16 46 12 40 Z"/>
+            <path d="M52 40 C48 46 40 46 33 43 C36 38 44 35 52 40 Z"/>
+            <path d="M32 54 C27 48 28 42 32 39 C36 42 37 48 32 54 Z"/>
+          </g>
+        </svg>
+        <div>
+          <h3><ruby>源氏<rt>げんじ</rt></ruby>（白・左側）</h3>
+          <p>家紋：<ruby>笹竜胆<rt>ささりんどう</rt></ruby>風。<br>1人 vs CPUでは<strong>あなた</strong>のチームです！</p>
+        </div>
+      </div>
+      <div class="f-box heike">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#b92d2d" stroke="#7d1919" stroke-width="4"/>
+          <g fill="#fff8ec">
+            <path d="M32 34 C24 22 14 14 12 22 C10 29 19 36 28 38 Z"/>
+            <path d="M32 34 C40 22 50 14 52 22 C54 29 45 36 36 38 Z"/>
+            <path d="M30 38 C20 38 14 44 18 49 C22 53 28 47 31 42 Z"/>
+            <path d="M34 38 C44 38 50 44 46 49 C42 53 36 47 33 42 Z"/>
+            <ellipse cx="32" cy="36" rx="2.8" ry="11"/>
+            <circle cx="28" cy="21" r="1.8"/>
+            <circle cx="36" cy="21" r="1.8"/>
+          </g>
+        </svg>
+        <div>
+          <h3><ruby>平家<rt>へいけ</rt></ruby>（赤・右側）</h3>
+          <p>家紋：<ruby>揚羽蝶<rt>あげはちょう</rt></ruby>風。<br>1人 vs CPUでは<strong>CPU</strong>のチームです！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-card matoi">
+        <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+          <circle cx="35" cy="37" r="28" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="28" fill="#f2c14e" stroke="#6d4a08" stroke-width="2"/>
+          <circle cx="35" cy="35" r="22" fill="#c93333"/>
+          <circle cx="35" cy="35" r="19" fill="none" stroke="#f7d574" stroke-width="2"/>
+          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="16" font-weight="900">纏</text>
+          <text x="35" y="47" text-anchor="middle" fill="#fff8ec" font-size="10" font-weight="900">100</text>
+        </svg>
+        <h3><ruby>纏<rt>まとい</rt></ruby></h3>
+        <div class="cap-pts">100点</div>
+        <div class="cap-count">× 1こ（もっとも重い）</div>
+        <div class="cap-note">チームの大将！ おとされたら大ピンチ（纏先取なら即負け）。</div>
+      </div>
+      <div class="cap-card">
+        <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+          <circle cx="35" cy="37" r="24" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="24" fill="#2e8b7d" stroke="#1e3a5f" stroke-width="1.6"/>
+          <circle cx="35" cy="35" r="19" fill="#ffffff"/>
+          <circle cx="35" cy="35" r="16.5" fill="none" stroke="rgba(46,139,125,0.6)" stroke-width="1.5"/>
+          <text x="35" y="33" text-anchor="middle" fill="#1e3a5f" font-size="14" font-weight="900">大</text>
+          <text x="35" y="45" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="800">50</text>
+        </svg>
+        <h3><ruby>大旗<rt>おおばた</rt></ruby></h3>
+        <div class="cap-pts">50点</div>
+        <div class="cap-count">× 1こ（重い）</div>
+        <div class="cap-note">パワーが高く、あいてを強くはじき飛ばせるエース駒。</div>
+      </div>
+      <div class="cap-card">
+        <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+          <circle cx="35" cy="37" r="20" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="20" fill="#8b1e24" stroke="#5a1010" stroke-width="1.5"/>
+          <circle cx="35" cy="35" r="15.8" fill="#c93333"/>
+          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="11.5" font-weight="900">中</text>
+          <text x="35" y="44" text-anchor="middle" fill="#fff8ec" font-size="9.5" font-weight="800">10</text>
+        </svg>
+        <h3><ruby>中旗<rt>ちゅうばた</rt></ruby></h3>
+        <div class="cap-pts">10点</div>
+        <div class="cap-count">× 5こ（ふつう）</div>
+        <div class="cap-note">攻めにも守りにも使いやすい、バランスのよい主力。</div>
+      </div>
+      <div class="cap-card">
+        <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+          <circle cx="35" cy="37" r="16" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="16" fill="#7c93ad" stroke="#1e3a5f" stroke-width="1.4"/>
+          <circle cx="35" cy="35" r="12.4" fill="#ffffff"/>
+          <text x="35" y="39" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="900">1</text>
+        </svg>
+        <h3><ruby>小旗<rt>こばた</rt></ruby></h3>
+        <div class="cap-pts">1点</div>
+        <div class="cap-count">× 10こ（軽い）</div>
+        <div class="cap-note">おとされても1点だけ！ 盾にしたり、特攻させたり大活躍。</div>
+      </div>
+    </div>
+
+    <!-- Field diagram SVG -->
+    <svg class="svg-diagram" viewBox="0 0 760 220" role="img" aria-label="フィールドの見方">
+      <rect x="0" y="0" width="760" height="220" fill="#c2a577"/>
+      <text x="380" y="20" text-anchor="middle" fill="#4b3216" font-size="12" font-weight="800">▼ 白わくの外は「場外（じょうがい）」 ▼</text>
+      <rect x="44" y="32" width="672" height="156" fill="#f6f0e3" stroke="#ffffff" stroke-width="6"/>
+      <rect x="47" y="35" width="333" height="150" fill="rgba(39,76,119,0.08)"/>
+      <rect x="380" y="35" width="333" height="150" fill="rgba(185,45,45,0.08)"/>
+      <line x1="380" y1="36" x2="380" y2="184" stroke="#5a4936" stroke-width="3" stroke-dasharray="9 8" opacity="0.5"/>
+      <text x="210" y="72" text-anchor="middle" fill="#274c77" font-size="20" font-weight="900">源氏陣地（白）</text>
+      <text x="210" y="95" text-anchor="middle" fill="#4b6480" font-size="12" font-weight="700">最初はここに17こ並べる</text>
+      <text x="550" y="72" text-anchor="middle" fill="#b92d2d" font-size="20" font-weight="900">平家陣地（赤）</text>
+      <text x="550" y="95" text-anchor="middle" fill="#8b4848" font-size="12" font-weight="700">最初はここに17こ並べる</text>
+      <!-- Center rule note -->
+      <rect x="275" y="132" width="210" height="36" rx="18" fill="rgba(255,255,255,0.9)" stroke="#c9922c" stroke-width="1.5"/>
+      <text x="380" y="155" text-anchor="middle" fill="#5a4010" font-size="12" font-weight="800">試合中は中央線をこえてOK！</text>
+      <!-- Out of bounds example -->
+      <circle cx="716" cy="110" r="14" fill="#e06d6d" stroke="#7d1919" stroke-width="1.5"/>
+      <circle cx="716" cy="110" r="3" fill="#fff"/>
+      <text x="650" y="206" text-anchor="middle" fill="#3f260c" font-size="12" font-weight="900">※キャップの「中心」が白わくを出たら場外！</text>
+    </svg>
+  </section>
+
+  <!-- ==================== 3. HOW TO PLAY ==================== -->
+  <section class="section" id="howto">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <h2>
+        <span class="sec-sub">HOW TO PLAY</span>
+        あそびかた（3ステップ）
+      </h2>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-badge">1</div>
+        <div>
+          <h3><ruby>陣形<rt>じんけい</rt></ruby>をならべる（はいちフェーズ）</h3>
+          <p>
+            自分の陣地（点線より内側・白わくの中）で、17このキャップをドラッグ＆ドロップして好きな場所に並べます。
+            キャップどうしが重ならないよう自動で調整されます。<strong>「ランダム」「リセット」</strong>ボタンも使えます。<br>
+            ※1人 vs CPUでは、平家CPUは選んだ強さに応じて自動で並びます。準備ができたら<strong>「いざ、勝負！（開始）」</strong>をおします！
+          </p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-badge">2</div>
+        <div>
+          <h3>サイコロで<ruby>先攻<rt>せんこう</rt></ruby>をきめて、こうごにはじく（対局フェーズ）</h3>
+          <p>
+            先攻が「🎲 サイコロ」のときは、白（源氏）と赤（平家）のサイコロがまわって先攻が決まります。<br>
+            自分のばんになったら、<strong>自分のキャップを1こえらび、うしろへひっぱってはなします</strong>（おはじき／スリングショット操作）。
+            ひっぱる長さで強さがかわり、緑（よわい）→ 黄（ふつう）→ 赤（つよい！）のガイド線が出ます。少しだけひいてはなすと<strong>キャンセル</strong>できます。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px;">
+      <figure class="illust-frame">
+        <img src="images/how-to-flick.jpg"
+             onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/how_to_flick_v2_1797601452933.jpg';"
+             alt="キャップを後ろに引っ張って弾く操作イラスト">
+        <figcaption>すすませたい方向と「はんたい」にひっぱってはなそう！</figcaption>
+      </figure>
+      <div>
+        <div class="step-item" style="margin-bottom:12px;">
+          <div class="step-badge">3</div>
+          <div>
+            <h3>白わくの外へおとして得点！</h3>
+            <p>
+              すべてのキャップが完全に止まったら次のばんへうつります。
+              <strong>キャップの中心が白わくの外に出たら「場外」</strong>になり、その点数が<strong>あいてチーム</strong>に入ります。
+            </p>
+          </div>
+        </div>
+        <div class="callout heike">
+          <strong>⚠️ <ruby>自爆<rt>じばく</rt></ruby>に注意！</strong><br>
+          いきおい余って<strong>自分のキャップ</strong>が白わくの外に出てしまったときも、あいての得点になってしまいます！
+        </div>
+        <div class="callout">
+          <strong>🏆 勝ち負けのきまり：</strong><br>
+          ・<strong><ruby>纏<rt>まとい</rt></ruby>をとったら勝ち</strong>：あいての纏（100点）を先に場外へおとした方の勝ち！<br>
+          ・<strong>じかんの合計点</strong>：制限時間（60 / 120 / 180秒）が終わったとき点数が多い方の勝ち！<br>
+          ※どちらのルールでも、あいてのキャップ17こをぜんぶおとせば勝ちです。
+        </div>
+      </div>
+    </div>
+
+    <figure class="illust-frame" style="margin-top:14px;">
+      <img src="images/how-to-win.jpg"
+           onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/how_to_win_v2_1797601446910.jpg';"
+           alt="纏キャップを場外に落として喜ぶ2人の子ども">
+      <figcaption>あいての「纏（まとい）」を白わくの外へおとしたら、しょうぶあり！</figcaption>
+    </figure>
+  </section>
+
+  <!-- ==================== 4. SETTINGS & CPU ==================== -->
+  <section class="section" id="settings">
+    <div class="sec-head">
+      <span class="sec-num">4</span>
+      <h2>
+        <span class="sec-sub">GAME MODES &amp; OPTIONS</span>
+        設定オプションとCPUのつよさ
+      </h2>
+    </div>
+
+    <div class="rule-grid">
+      <div class="rule-box">
+        <h3>👥 対戦けいしき</h3>
+        <ul>
+          <li><strong>1人 vs CPU</strong>（初期設定）：源氏（あなた）と平家CPUで勝負！</li>
+          <li><strong>1対1（個人戦）</strong>：2人でこうごに勝負。</li>
+          <li><strong>チーム交代制</strong>：各2〜4人で名前を入れて順番に打てます。</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>🤖 CPUのつよさ</h3>
+        <ul>
+          <li><strong>よわい</strong>：ランダム配置。ねらいに大きなブレがあり低学年向け。</li>
+          <li><strong>ふつう</strong>：標準陣形。枠近くの駒を狙い、ほどよく守ります。</li>
+          <li><strong>つよい</strong>：防御陣形。纏への射線を読んで<strong>迎撃・ブロック・回避</strong>する本格AI！</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>✨ すべりやすさ＆広さ</h3>
+        <ul>
+          <li><strong>低（ツルツル）</strong>：机のうえ。よくすべる！</li>
+          <li><strong>中（ふつう）</strong>：模造紙。バランス◎（初期設定）。</li>
+          <li><strong>高（とまりやすい）</strong>：シートのうえ。</li>
+          <li><strong>広さ</strong>：幅600〜1200px / 高さ350〜700px で自由に変更OK。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. TIPS ==================== -->
+  <section class="section" id="tips">
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <h2>
+        <span class="sec-sub">PRO TIPS</span>
+        強くなる！ 勝つためのコツ
+      </h2>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>🛡 コツ1：纏は白わくから離して守ろう</h3>
+        <p>白わくのギリギリに置くと一撃でおとされてしまいます。上下左右のわくから離れた場所に置き、前に小旗・中旗の壁を作ると安心です。</p>
+      </div>
+      <div class="tip-card">
+        <h3>💨 コツ2：ピンチのときは纏をにがそう！</h3>
+        <p>あいてのキャップが纏のすぐ近くまでせまってきたら、あいてをはじき返すか、<strong>纏じしんを安全な内側へにがす</strong>のも立派な作戦です。</p>
+      </div>
+      <div class="tip-card">
+        <h3>🎯 コツ3：ちからかげんを工夫しよう</h3>
+        <p>いつも100%で打つと、あいてをおとしたあとに自分も一緒に落ちがちです。70〜80%くらいの強さで「あいてだけ落とす」のが上級者！</p>
+      </div>
+      <div class="tip-card">
+        <h3>⚖ コツ4：小旗を盾や先発隊につかおう</h3>
+        <p>小旗はおとされても1点だけ。あいての強い射線のあいだに小旗をすべり込ませてブロックしたり、壁をくずす係に大活躍させよう！</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <p>ルールがわかったら、さっそく遊んでみよう！</p>
+    <a class="btn primary" href="index.html">🎮 キャップ源平をプレイする</a>
+  </div>
+
+  <p class="credit">
+    キャップ源平（GENPEI BOTTLE CAP BATTLE）― 金沢の伝統遊戯「旗源平」をアレンジした教育・レクリエーション用ゲーム
+  </p>
+</main>
+
+</body>
+</html>
