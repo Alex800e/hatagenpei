@@ -218,6 +218,33 @@
     border: 1px solid var(--line);
   }
 
+  .sub-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin: 8px 0 5px;
+  }
+  .sub-label:first-child {
+    margin-top: 0;
+  }
+
+  .cpu-auto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: var(--heike-soft);
+    border: 1.5px dashed var(--heike-border);
+    color: var(--heike);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  #game-canvas.cpu-turn {
+    cursor: not-allowed;
+  }
+
   .team-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -898,10 +925,42 @@
           <span class="c-main">1対1（個人戦）</span>
           <span class="c-sub">2人でこうごに勝負</span>
         </button>
+        <button type="button" class="choice-btn" data-value="cpu">
+          <span class="c-main">1人 vs CPU</span>
+          <span class="c-sub">源氏 vs 平家CPU</span>
+        </button>
         <button type="button" class="choice-btn" data-value="team">
           <span class="c-main">チーム交代制</span>
           <span class="c-sub">各2〜4人でじゅんばん</span>
         </button>
+      </div>
+      <div id="cpu-panel" class="sub-panel hidden">
+        <div class="sub-label">てばん（あなたが源氏・白）</div>
+        <div class="choice-row" id="cpu-order-choices">
+          <button type="button" class="choice-btn active" data-value="first">
+            <span class="c-main">先攻（源氏から）</span>
+            <span class="c-sub">あなたが先に打つ</span>
+          </button>
+          <button type="button" class="choice-btn" data-value="second">
+            <span class="c-main">後攻（CPUから）</span>
+            <span class="c-sub">CPUが先に打つ</span>
+          </button>
+        </div>
+        <div class="sub-label">CPUのつよさ</div>
+        <div class="choice-row" id="cpu-level-choices">
+          <button type="button" class="choice-btn" data-value="easy">
+            <span class="c-main">よわい</span>
+            <span class="c-sub">低学年向け・やさしめ</span>
+          </button>
+          <button type="button" class="choice-btn active" data-value="normal">
+            <span class="c-main">ふつう</span>
+            <span class="c-sub">わく近くを狙う</span>
+          </button>
+          <button type="button" class="choice-btn" data-value="hard">
+            <span class="c-main">つよい</span>
+            <span class="c-sub">高得点・防御じゅうし</span>
+          </button>
+        </div>
       </div>
       <div id="team-panel" class="sub-panel hidden">
         <div class="choice-row" id="team-size-choices">
@@ -1068,10 +1127,11 @@
       <button type="button" class="ctrl-btn genji" id="btn-reset-genji">↺ 源氏リセット</button>
     </div>
     <button type="button" class="ctrl-btn go" id="btn-start-match">いざ、勝負！（開始）</button>
-    <div class="ctrl-group">
+    <div class="ctrl-group" id="heike-place-group">
       <button type="button" class="ctrl-btn heike" id="btn-rand-heike">🎲 平家ランダム</button>
       <button type="button" class="ctrl-btn heike" id="btn-reset-heike">↺ 平家リセット</button>
     </div>
+    <div class="cpu-auto-badge hidden" id="cpu-place-badge">🤖 平家CPU：自動はいち済み</div>
   </div>
 
   <!-- Battle Hint Bar -->
@@ -1141,6 +1201,12 @@
     low:    { label: '低（ツルツル）', drag: 0.68, coulomb: 75,  bg: '#faf6ee' },
     medium: { label: '中（模造紙）',   drag: 1.15, coulomb: 130, bg: '#f6f0e3' },
     high:   { label: '高（シート上）', drag: 1.95, coulomb: 240, bg: '#efe8d8' },
+  };
+
+  const CPU_LEVELS = {
+    easy:   { label: 'よわい', angleErr: 0.32,  powerErr: 0.28, topK: 6 },
+    normal: { label: 'ふつう', angleErr: 0.085, powerErr: 0.11, topK: 3 },
+    hard:   { label: 'つよい', angleErr: 0.022, powerErr: 0.04, topK: 1 },
   };
 
   /* ==================== SOUND (Web Audio API) ==================== */
@@ -1236,6 +1302,8 @@
   /* ==================== STATE ==================== */
   const config = {
     mode: '1v1',
+    cpuOrder: 'first', // 'first' (player/genji) | 'second' (cpu/heike)
+    cpuLevel: 'normal', // 'easy' | 'normal' | 'hard'
     teamSize: 2,
     names: {
       genji: ['げんじ1', 'げんじ2', 'げんじ3', 'げんじ4'],
@@ -1249,7 +1317,7 @@
   };
 
   const state = {
-    phase: 'setup', // 'setup' | 'place' | 'aim' | 'moving' | 'gameover'
+    phase: 'setup', // 'setup' | 'place' | 'aim' | 'cpu' | 'moving' | 'gameover'
     turn: 'genji',
     playerIdx: { genji: 0, heike: 0 },
     scores: { genji: 0, heike: 0 },
@@ -1264,6 +1332,13 @@
     dragCap: null,
     dragOffset: { x: 0, y: 0 },
     aimPos: { x: 0, y: 0 },
+    // cpu turn state
+    cpu: {
+      stage: 'idle', // 'idle' | 'thinking' | 'telegraph'
+      timer: 0,
+      duration: 0,
+      plan: null,
+    },
     // visual fx
     falling: [],
     popups: [],
@@ -1282,6 +1357,7 @@
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d');
 
+  const cpuPanel = document.getElementById('cpu-panel');
   const teamPanel = document.getElementById('team-panel');
   const teamInputs = document.getElementById('team-inputs');
   const timePanel = document.getElementById('time-panel');
@@ -1306,6 +1382,8 @@
   const btnSound = document.getElementById('btn-sound');
 
   const placementControls = document.getElementById('placement-controls');
+  const heikePlaceGroup = document.getElementById('heike-place-group');
+  const cpuPlaceBadge = document.getElementById('cpu-place-badge');
   const battleControls = document.getElementById('battle-controls');
   const battleHint = document.getElementById('battle-hint');
   const toastEl = document.getElementById('toast');
@@ -1323,7 +1401,13 @@
   const factionLabel = f => (f === 'genji' ? '源氏（白）' : '平家（赤）');
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
+  const isCpuMode = () => config.mode === 'cpu';
+  const isCpuTurn = () => config.mode === 'cpu' && state.turn === 'heike';
+
   function getCurrentPlayerName(faction) {
+    if (config.mode === 'cpu') {
+      return faction === 'genji' ? 'あなた（源氏）' : `平家CPU（${CPU_LEVELS[config.cpuLevel].label}）`;
+    }
     if (config.mode === '1v1') return faction === 'genji' ? '源氏' : '平家';
     const idx = state.playerIdx[faction] % config.teamSize;
     const raw = (config.names[faction][idx] || '').trim();
@@ -1423,7 +1507,16 @@
 
   bindChoiceGroup('mode-choices', val => {
     config.mode = val;
+    cpuPanel.classList.toggle('hidden', val !== 'cpu');
     teamPanel.classList.toggle('hidden', val !== 'team');
+  });
+
+  bindChoiceGroup('cpu-order-choices', val => {
+    config.cpuOrder = val;
+  });
+
+  bindChoiceGroup('cpu-level-choices', val => {
+    config.cpuLevel = val;
   });
 
   bindChoiceGroup('team-size-choices', val => {
@@ -1557,6 +1650,56 @@
     return caps;
   }
 
+  function buildDefenseFormation(faction) {
+    // Hard CPU defensive formation: Matoi & Large kept away from white borders in safe rear-center,
+    // shielded by Medium inner arc and a dense two-row Small wall in front.
+    const half = config.fieldW / 2;
+    const h = config.fieldH;
+    const dir = faction === 'genji' ? 1 : -1;
+    const base = faction === 'genji' ? 0 : config.fieldW;
+    const fx = ratio => base + dir * (half * ratio);
+    const caps = [];
+
+    // 1 Matoi & 1 Large well away from all 4 white borders, staggered to avoid direct double-KO line
+    caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.35), h * 0.44));
+    caps.push(createCap(faction, TYPE_MAP.large, fx(0.39), h * 0.63));
+
+    // 5 Medium forming protective inner arc around the rear core
+    const medPos = [
+      [0.52, 0.24],
+      [0.57, 0.39],
+      [0.59, 0.54],
+      [0.56, 0.69],
+      [0.50, 0.81],
+    ];
+    for (const [rx, ry] of medPos) {
+      caps.push(createCap(faction, TYPE_MAP.medium, fx(rx), h * ry));
+    }
+
+    // 10 Small forming a thick front wall (6 front + 4 reinforcing second row)
+    for (let i = 0; i < 6; i++) {
+      const y = h * (0.15 + (0.70 * i) / 5);
+      caps.push(createCap(faction, TYPE_MAP.small, fx(0.84), y));
+    }
+    for (let i = 0; i < 4; i++) {
+      const y = h * (0.23 + (0.54 * i) / 3);
+      caps.push(createCap(faction, TYPE_MAP.small, fx(0.73), y));
+    }
+    return caps;
+  }
+
+  function setCpuFormation() {
+    if (config.cpuLevel === 'easy') {
+      setFactionFormation('heike', true);
+    } else if (config.cpuLevel === 'hard') {
+      state.caps = state.caps.filter(c => c.faction !== 'heike');
+      state.caps.push(...buildDefenseFormation('heike'));
+      resolvePlacementOverlaps('heike', null, 28);
+    } else {
+      setFactionFormation('heike', false);
+    }
+  }
+
   function setFactionFormation(faction, randomize = false) {
     state.caps = state.caps.filter(c => c.faction !== faction);
     if (!randomize) {
@@ -1636,6 +1779,11 @@
     state.confetti = [];
     state.dragCap = null;
     state.activePointerId = null;
+    state.cpu.stage = 'idle';
+    state.cpu.timer = 0;
+    state.cpu.duration = 0;
+    state.cpu.plan = null;
+    canvas.classList.remove('cpu-turn');
   }
 
   function enterPlacement(useDefault = true) {
@@ -1647,17 +1795,45 @@
     if (useDefault) {
       state.caps = [];
       setFactionFormation('genji', false);
-      setFactionFormation('heike', false);
+      if (isCpuMode()) setCpuFormation();
+      else setFactionFormation('heike', false);
     } else {
       loadSnapshot();
     }
     state.phase = 'place';
     placementControls.classList.remove('hidden');
+    heikePlaceGroup.classList.toggle('hidden', isCpuMode());
+    cpuPlaceBadge.classList.toggle('hidden', !isCpuMode());
+    if (isCpuMode()) {
+      cpuPlaceBadge.textContent = `🤖 平家CPU（${CPU_LEVELS[config.cpuLevel].label}）：自動はいち済み`;
+    }
     battleControls.classList.add('hidden');
     timerBox.classList.toggle('hidden', config.rule !== 'time');
     timerBox.classList.remove('urgent');
     timerBox.textContent = formatTime(config.timeLimit);
     updateHUD();
+  }
+
+  function beginTurn(isFirstTurn = false) {
+    if (isCpuTurn()) {
+      state.phase = 'cpu';
+      state.cpu.stage = 'thinking';
+      state.cpu.duration = 0.8 + Math.random() * 0.4; // 0.8 - 1.2s
+      state.cpu.timer = state.cpu.duration;
+      state.cpu.plan = null;
+      canvas.classList.add('cpu-turn');
+      updateHUD();
+      showToast(isFirstTurn ? '平家CPU からスタート！' : '平家CPU のばん！', 'heike', isFirstTurn ? 1200 : 800);
+    } else {
+      state.phase = 'aim';
+      canvas.classList.remove('cpu-turn');
+      updateHUD();
+      showToast(
+        isFirstTurn ? `${getCurrentPlayerName(state.turn)} からスタート！` : `${getCurrentPlayerName(state.turn)} のばん！`,
+        state.turn,
+        isFirstTurn ? 1300 : 850
+      );
+    }
   }
 
   function startMatch(fromSnapshot = false) {
@@ -1671,14 +1847,13 @@
       resolvePlacementOverlaps('heike', null, 20);
       saveSnapshot();
     }
-    state.phase = 'aim';
+    state.turn = isCpuMode() && config.cpuOrder === 'second' ? 'heike' : 'genji';
     placementControls.classList.add('hidden');
     battleControls.classList.remove('hidden');
     timerBox.classList.toggle('hidden', config.rule !== 'time');
     timerBox.classList.remove('urgent');
     timerBox.textContent = formatTime(state.timeLeft);
-    updateHUD();
-    showToast(`${getCurrentPlayerName('genji')} からスタート！`, 'genji', 1300);
+    beginTurn(true);
   }
 
   function advanceTurn() {
@@ -1728,9 +1903,7 @@
     }
     state.turn = otherFaction(state.turn);
     state.turnMatoiOut = { genji: false, heike: false };
-    state.phase = 'aim';
-    updateHUD();
-    showToast(`${getCurrentPlayerName(state.turn)} のばん！`, state.turn, 850);
+    beginTurn(false);
   }
 
   function finishByScore(reason) {
@@ -1743,14 +1916,17 @@
     state.phase = 'gameover';
     state.dragCap = null;
     state.activePointerId = null;
+    state.cpu.stage = 'idle';
+    state.cpu.plan = null;
+    canvas.classList.remove('cpu-turn');
     updateHUD();
     sfx.victory();
 
     if (winner === 'genji') {
-      resultBanner.textContent = '源氏（白）のかち！';
+      resultBanner.textContent = isCpuMode() ? 'あなた（源氏）のかち！' : '源氏（白）のかち！';
       resultBanner.className = 'result-banner genji';
     } else if (winner === 'heike') {
-      resultBanner.textContent = '平家（赤）のかち！';
+      resultBanner.textContent = isCpuMode() ? '平家CPU のかち！' : '平家（赤）のかち！';
       resultBanner.className = 'result-banner heike';
     } else {
       resultBanner.textContent = 'ひきわけ！';
@@ -1815,24 +1991,39 @@
     scoreGenjiEl.textContent = state.scores.genji;
     scoreHeikeEl.textContent = state.scores.heike;
 
-    genjiPlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('genji')}` : '1P';
-    heikePlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('heike')}` : '2P';
+    if (isCpuMode()) {
+      genjiPlayerLabel.textContent = 'あなた';
+      heikePlayerLabel.textContent = `🤖 CPU（${CPU_LEVELS[config.cpuLevel].label}）`;
+    } else {
+      genjiPlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('genji')}` : '1P';
+      heikePlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('heike')}` : '2P';
+    }
 
     renderCounts(countsGenjiEl, 'genji');
     renderCounts(countsHeikeEl, 'heike');
 
     hudGenji.classList.toggle('active-turn', state.phase === 'aim' && state.turn === 'genji');
-    hudHeike.classList.toggle('active-turn', state.phase === 'aim' && state.turn === 'heike');
+    hudHeike.classList.toggle('active-turn', (state.phase === 'aim' || state.phase === 'cpu') && state.turn === 'heike');
 
     if (state.phase === 'place') {
       turnBadge.textContent = 'はいちフェーズ';
       turnBadge.className = 'turn-badge place';
-      turnSub.textContent = '自陣の中でドラッグしてならべよう';
+      turnSub.textContent = isCpuMode() ? '左の源氏陣地をドラッグしてならべよう' : '自陣の中でドラッグしてならべよう';
     } else if (state.phase === 'aim') {
-      turnBadge.textContent = `${factionLabel(state.turn)}のばん`;
+      turnBadge.textContent = isCpuMode() ? 'あなたのばん' : `${factionLabel(state.turn)}のばん`;
       turnBadge.className = `turn-badge ${state.turn}`;
       turnSub.textContent = config.mode === 'team' ? `プレイヤー：${getCurrentPlayerName(state.turn)}` : 'キャップをひっぱってはなそう';
       battleHint.textContent = `${getCurrentPlayerName(state.turn)}のばん：自分のキャップをうしろへひっぱってはなそう！（少しだけひくとキャンセル）`;
+    } else if (state.phase === 'cpu') {
+      turnBadge.textContent = '🤖 平家CPUのばん';
+      turnBadge.className = 'turn-badge heike';
+      if (state.cpu.stage === 'telegraph') {
+        turnSub.textContent = 'ねらいをさだめた！';
+        battleHint.textContent = '🤖 CPUがはじきます…';
+      } else {
+        turnSub.textContent = '考え中...';
+        battleHint.textContent = '🤖 CPUが考え中... しばらくまってね';
+      }
     } else if (state.phase === 'moving') {
       turnBadge.textContent = `${factionLabel(state.turn)}がショット！`;
       turnBadge.className = `turn-badge ${state.turn}`;
@@ -1880,7 +2071,7 @@
     const pos = pointerToField(e);
 
     if (state.phase === 'place') {
-      const cap = findNearestCap(pos, () => true, 8);
+      const cap = findNearestCap(pos, c => !isCpuMode() || c.faction === 'genji', 8);
       if (!cap) return;
       state.activePointerId = e.pointerId;
       state.dragCap = cap;
@@ -2369,18 +2560,20 @@
     ctx.restore();
   }
 
-  function drawAimGuide(cap) {
-    const dx = cap.x - state.aimPos.x;
-    const dy = cap.y - state.aimPos.y;
+  function drawAimGuide(cap, aimPos = state.aimPos, opts = {}) {
+    const dx = cap.x - aimPos.x;
+    const dy = cap.y - aimPos.y;
     const dist = Math.hypot(dx, dy);
+    const alpha = opts.alpha !== undefined ? opts.alpha : 1;
 
     ctx.save();
+    ctx.globalAlpha = alpha;
     ctx.translate(MARGIN, MARGIN);
 
     // Pull-back tether
     ctx.beginPath();
     ctx.moveTo(cap.x, cap.y);
-    ctx.lineTo(state.aimPos.x, state.aimPos.y);
+    ctx.lineTo(aimPos.x, aimPos.y);
     ctx.lineWidth = 3;
     ctx.strokeStyle = 'rgba(43, 36, 29, 0.35)';
     ctx.setLineDash([4, 4]);
@@ -2455,7 +2648,9 @@
 
     // Power % tag
     const pct = Math.round(power * 100);
-    const label = power < 0.35 ? `よわい ${pct}%` : power < 0.75 ? `ふつう ${pct}%` : `つよい！ ${pct}%`;
+    const label = opts.isCpu
+      ? `CPU ${pct}%`
+      : power < 0.35 ? `よわい ${pct}%` : power < 0.75 ? `ふつう ${pct}%` : `つよい！ ${pct}%`;
     ctx.font = '900 12px sans-serif';
     ctx.textAlign = 'center';
     const tx = kx;
@@ -2549,6 +2744,303 @@
     // Aim guide on top
     if (state.phase === 'aim' && state.dragCap) {
       drawAimGuide(state.dragCap);
+    } else if (state.phase === 'cpu' && state.cpu.stage === 'telegraph' && state.cpu.plan) {
+      const plan = state.cpu.plan;
+      const elapsed = Math.max(0, state.cpu.duration - state.cpu.timer);
+      const ease = Math.min(1, elapsed / 0.14);
+      const ax = plan.cap.x + (plan.aimX - plan.cap.x) * (0.35 + 0.65 * ease);
+      const ay = plan.cap.y + (plan.aimY - plan.cap.y) * (0.35 + 0.65 * ease);
+      drawAimGuide(plan.cap, { x: ax, y: ay }, { alpha: 0.48, isCpu: true });
+    }
+  }
+
+  /* ==================== CPU AI ==================== */
+  function distToNearestEdge(x, y) {
+    return Math.min(x, config.fieldW - x, y, config.fieldH - y);
+  }
+
+  function nearestEdgeDir(x, y) {
+    const dl = x;
+    const dr = config.fieldW - x;
+    const dt = y;
+    const db = config.fieldH - y;
+    const m = Math.min(dl, dr, dt, db);
+    if (m === dl) return { x: -1, y: 0 };
+    if (m === dr) return { x: 1, y: 0 };
+    if (m === dt) return { x: 0, y: -1 };
+    return { x: 0, y: 1 };
+  }
+
+  function simulateCpuShot(shooterId, vx, vy) {
+    const fric = FRICTION_PRESETS[config.friction];
+    const w = config.fieldW;
+    const h = config.fieldH;
+    const sim = state.caps.map(c => ({
+      id: c.id,
+      faction: c.faction,
+      typeId: c.type.id,
+      points: c.type.points,
+      r: c.r,
+      mass: c.mass,
+      x: c.x,
+      y: c.y,
+      vx: c.id === shooterId ? vx : 0,
+      vy: c.id === shooterId ? vy : 0,
+      out: false,
+      initEdge: distToNearestEdge(c.x, c.y),
+    }));
+
+    let hitEnemy = false;
+    const stepDt = 0.024;
+    const sub = 2;
+    const subDt = stepDt / sub;
+    const expFactor = Math.exp(-fric.drag * subDt);
+    const maxSteps = 95;
+
+    for (let step = 0; step < maxSteps; step++) {
+      for (let s = 0; s < sub; s++) {
+        let anyMoving = false;
+        for (let i = 0; i < sim.length; i++) {
+          const c = sim[i];
+          if (c.out || (c.vx === 0 && c.vy === 0)) continue;
+          c.x += c.vx * subDt;
+          c.y += c.vy * subDt;
+          if (c.x < 0 || c.x > w || c.y < 0 || c.y > h) {
+            c.out = true;
+            c.vx = 0;
+            c.vy = 0;
+            continue;
+          }
+          c.vx *= expFactor;
+          c.vy *= expFactor;
+          const sp = Math.hypot(c.vx, c.vy);
+          if (sp <= STOP_SPEED) {
+            c.vx = 0;
+            c.vy = 0;
+          } else {
+            const ns = Math.max(0, sp - fric.coulomb * subDt);
+            c.vx = (c.vx / sp) * ns;
+            c.vy = (c.vy / sp) * ns;
+            if (ns > STOP_SPEED) anyMoving = true;
+          }
+        }
+
+        // Collisions (check moving caps against all active caps)
+        for (let i = 0; i < sim.length; i++) {
+          const a = sim[i];
+          if (a.out) continue;
+          const aMoving = a.vx !== 0 || a.vy !== 0;
+          for (let j = i + 1; j < sim.length; j++) {
+            const b = sim[j];
+            if (b.out || (!aMoving && b.vx === 0 && b.vy === 0)) continue;
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            const minD = a.r + b.r;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= minD * minD) continue;
+            let d = Math.sqrt(d2);
+            if (d < 0.0001) { dx = 1; dy = 0; d = 1; }
+            const nx = dx / d;
+            const ny = dy / d;
+            const invMa = 1 / a.mass;
+            const invMb = 1 / b.mass;
+            const invSum = invMa + invMb;
+            const corr = (minD - d) / invSum;
+            a.x -= nx * corr * invMa;
+            a.y -= ny * corr * invMa;
+            b.x += nx * corr * invMb;
+            b.y += ny * corr * invMb;
+
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn > 0) continue;
+            const jImp = (-(1 + RESTITUTION) * vn) / invSum;
+            a.vx -= jImp * nx * invMa;
+            a.vy -= jImp * ny * invMa;
+            b.vx += jImp * nx * invMb;
+            b.vy += jImp * ny * invMb;
+            if ((a.id === shooterId && b.faction === 'genji') || (b.id === shooterId && a.faction === 'genji')) {
+              hitEnemy = true;
+            }
+          }
+        }
+        if (!anyMoving && s === sub - 1) {
+          step = maxSteps;
+          break;
+        }
+      }
+    }
+
+    return { sim, hitEnemy };
+  }
+
+  function evaluateCpuSim(result, shooter) {
+    const level = config.cpuLevel;
+    const isMatoiRule = config.rule === 'matoi';
+    const { sim, hitEnemy } = result;
+    const typeVal = { matoi: 140, large: 65, medium: 20, small: 6 };
+
+    let score = hitEnemy ? 8 : -15;
+    let enemyMatoiOut = false;
+    let ownMatoiOut = false;
+
+    for (const c of sim) {
+      if (c.faction === 'genji') {
+        if (c.out) {
+          if (c.typeId === 'matoi') enemyMatoiOut = true;
+          const mult = level === 'hard' ? 4.2 : level === 'normal' ? 2.6 : 1.0;
+          score += typeVal[c.typeId] * mult;
+        } else {
+          const endEdge = distToNearestEdge(c.x, c.y);
+          const pushed = c.initEdge - endEdge;
+          if (pushed > 4) {
+            const w = level === 'hard' ? (typeVal[c.typeId] * 0.018) : level === 'normal' ? (0.45 + typeVal[c.typeId] * 0.008) : 0.12;
+            score += pushed * w;
+          }
+        }
+      } else {
+        if (c.out) {
+          if (c.typeId === 'matoi') ownMatoiOut = true;
+          const selfMult = level === 'hard' ? 5.2 : level === 'normal' ? 3.2 : 0.65;
+          const bigExtra = (c.typeId === 'matoi' || c.typeId === 'large') ? (level === 'hard' ? 180 : 90) : 0;
+          score -= typeVal[c.typeId] * selfMult + bigExtra;
+        } else if (level === 'hard' && (c.typeId === 'matoi' || c.typeId === 'large')) {
+          const endEdge = distToNearestEdge(c.x, c.y);
+          if (endEdge < 55) score -= (55 - endEdge) * (c.typeId === 'matoi' ? 1.8 : 0.8);
+        }
+      }
+    }
+
+    if (isMatoiRule) {
+      if (enemyMatoiOut && !ownMatoiOut) score += level === 'easy' ? 1800 : 12000;
+      else if (ownMatoiOut && !enemyMatoiOut) score -= level === 'easy' ? 900 : 14000;
+      else if (enemyMatoiOut && ownMatoiOut) score -= level === 'easy' ? 0 : 1000;
+    }
+
+    // Prefer not risking Matoi as the shooter when another cap works similarly well
+    if (shooter.type.id === 'matoi' && level !== 'easy') score -= level === 'hard' ? 22 : 10;
+    return score;
+  }
+
+  function chooseCpuShot() {
+    const mine = state.caps.filter(c => c.faction === 'heike');
+    const enemies = state.caps.filter(c => c.faction === 'genji');
+    if (mine.length === 0 || enemies.length === 0) return null;
+
+    const level = config.cpuLevel;
+    const isMatoiRule = config.rule === 'matoi';
+
+    // Rank enemy targets by relevance
+    const rankedEnemies = enemies.slice().sort((a, b) => {
+      const ea = distToNearestEdge(a.x, a.y);
+      const eb = distToNearestEdge(b.x, b.y);
+      if (level === 'normal') return ea - eb;
+      if (level === 'hard') {
+        const va = (isMatoiRule && a.type.id === 'matoi' ? 500 : a.type.points) / (ea + 60);
+        const vb = (isMatoiRule && b.type.id === 'matoi' ? 500 : b.type.points) / (eb + 60);
+        return vb - va;
+      }
+      return Math.random() - 0.5;
+    }).slice(0, Math.min(enemies.length, 6));
+
+    // Build ~28-36 candidate shots
+    const candidates = [];
+    const shuffledMine = mine.slice().sort(() => Math.random() - 0.5);
+    const maxCandidates = 36;
+
+    for (const target of rankedEnemies) {
+      // Pick closest 3 shooters to this target (plus 1 heavier cap if available)
+      const near = shuffledMine.slice().sort((a, b) =>
+        Math.hypot(a.x - target.x, a.y - target.y) - Math.hypot(b.x - target.x, b.y - target.y)
+      );
+      const pick = near.slice(0, 3);
+      for (const shooter of pick) {
+        if (candidates.length >= maxCandidates) break;
+        const dx = target.x - shooter.x;
+        const dy = target.y - shooter.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1) continue;
+        const dirX = dx / dist;
+        const dirY = dy / dist;
+
+        // Direct shot
+        const baseAngle = Math.atan2(dy, dx);
+        const edgeD = distToNearestEdge(target.x, target.y);
+        const powerStrong = clamp(0.62 + (dist + edgeD * 0.4) / 900, 0.55, 1.0);
+        candidates.push({ shooter, angle: baseAngle, power: powerStrong });
+
+        // Cut shot toward nearest white border (if geometrically feasible)
+        if (candidates.length < maxCandidates && level !== 'easy') {
+          const ed = nearestEdgeDir(target.x, target.y);
+          if (ed.x * dirX + ed.y * dirY > 0.25) {
+            const gx = target.x - ed.x * (shooter.r + target.r);
+            const gy = target.y - ed.y * (shooter.r + target.r);
+            const cutAngle = Math.atan2(gy - shooter.y, gx - shooter.x);
+            candidates.push({ shooter, angle: cutAngle, power: Math.min(1.0, powerStrong + 0.08) });
+          }
+        }
+      }
+      if (candidates.length >= maxCandidates) break;
+    }
+
+    // Evaluate each candidate with lightweight physics sim
+    const scored = candidates.map(cand => {
+      const speed = MIN_SPEED + cand.power * (MAX_SPEED - MIN_SPEED);
+      const vx = Math.cos(cand.angle) * speed;
+      const vy = Math.sin(cand.angle) * speed;
+      const res = simulateCpuShot(cand.shooter.id, vx, vy);
+      return { ...cand, score: evaluateCpuSim(res, cand.shooter) };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const cfg = CPU_LEVELS[level];
+    const poolSize = Math.min(scored.length, cfg.topK);
+    const chosen = scored[Math.floor(Math.random() * poolSize)];
+
+    // Apply difficulty-based random jitter to angle and power
+    const finalAngle = chosen.angle + (Math.random() * 2 - 1) * cfg.angleErr;
+    const finalPower = clamp(chosen.power + (Math.random() * 2 - 1) * cfg.powerErr, 0.22, 1.0);
+    const pullDist = MIN_PULL + finalPower * (MAX_PULL - MIN_PULL);
+    const finalSpeed = MIN_SPEED + finalPower * (MAX_SPEED - MIN_SPEED);
+
+    return {
+      cap: chosen.cap || chosen.shooter,
+      aimX: chosen.shooter.x - Math.cos(finalAngle) * pullDist,
+      aimY: chosen.shooter.y - Math.sin(finalAngle) * pullDist,
+      vx: Math.cos(finalAngle) * finalSpeed,
+      vy: Math.sin(finalAngle) * finalSpeed,
+      power: finalPower,
+    };
+  }
+
+  function updateCpu(dt) {
+    state.cpu.timer -= dt;
+    if (state.cpu.stage === 'thinking' && state.cpu.timer <= 0) {
+      const plan = chooseCpuShot();
+      if (!plan) {
+        advanceTurn();
+        return;
+      }
+      state.cpu.plan = plan;
+      state.cpu.stage = 'telegraph';
+      state.cpu.duration = 0.4;
+      state.cpu.timer = 0.4;
+      updateHUD();
+    } else if (state.cpu.stage === 'telegraph' && state.cpu.timer <= 0) {
+      const plan = state.cpu.plan;
+      state.cpu.stage = 'idle';
+      state.cpu.plan = null;
+      canvas.classList.remove('cpu-turn');
+      if (plan && state.caps.includes(plan.cap)) {
+        plan.cap.vx = plan.vx;
+        plan.cap.vy = plan.vy;
+        sfx.flick(plan.power);
+        state.phase = 'moving';
+        updateHUD();
+      } else {
+        advanceTurn();
+      }
     }
   }
 
@@ -2561,14 +3053,14 @@
       state.pulseTime += dt;
 
       // Timer in time-limit mode
-      if (config.rule === 'time' && (state.phase === 'aim' || state.phase === 'moving')) {
+      if (config.rule === 'time' && (state.phase === 'aim' || state.phase === 'cpu' || state.phase === 'moving')) {
         state.timeLeft -= dt;
         if (state.timeLeft <= 0) {
           state.timeLeft = 0;
           state.timeExpired = true;
           timerBox.textContent = '00:00';
           timerBox.classList.add('urgent');
-          if (state.phase === 'aim') {
+          if (state.phase === 'aim' || state.phase === 'cpu') {
             finishByScore('じかんぎれ！合計点で勝負あり！');
           }
         } else {
@@ -2577,7 +3069,9 @@
         }
       }
 
-      if (state.phase === 'moving') {
+      if (state.phase === 'cpu') {
+        updateCpu(dt);
+      } else if (state.phase === 'moving') {
         stepPhysics(dt);
       }
 
@@ -2633,6 +3127,9 @@
 
   document.getElementById('btn-back-setup').addEventListener('click', () => {
     state.phase = 'setup';
+    state.cpu.stage = 'idle';
+    state.cpu.plan = null;
+    canvas.classList.remove('cpu-turn');
     resultModal.classList.add('hidden');
     gameScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
@@ -2642,6 +3139,9 @@
   document.getElementById('btn-rearrange').addEventListener('click', () => enterPlacement(false));
   document.getElementById('btn-result-setup').addEventListener('click', () => {
     state.phase = 'setup';
+    state.cpu.stage = 'idle';
+    state.cpu.plan = null;
+    canvas.classList.remove('cpu-turn');
     resultModal.classList.add('hidden');
     gameScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
