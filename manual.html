@@ -194,7 +194,8 @@
     margin: 0;
   }
 
-  .illust-frame img {
+  .illust-frame img,
+  .illust-frame svg {
     display: block;
     width: 100%;
     height: auto;
@@ -580,9 +581,169 @@
       ペットボトルのキャップをはじくおはじきバトルにアレンジしたゲームです！
     </p>
     <figure class="illust-frame">
-      <img src="images/cap-genpei-cover.jpg"
-           onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/cap_genpei_cover_v3_1797601487706.jpg';"
-           alt="キャップ源平で楽しく対戦する2人の子ども">
+      <svg viewBox="0 0 800 380" role="img" aria-label="キャップ源平で楽しく対戦する2人の子ども">
+        <defs>
+          <linearGradient id="bgWall1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf7ea"/>
+            <stop offset="100%" stop-color="#f2e4c9"/>
+          </linearGradient>
+          <linearGradient id="wood1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d7b681"/>
+            <stop offset="50%" stop-color="#c69f65"/>
+            <stop offset="100%" stop-color="#b58b50"/>
+          </linearGradient>
+          <linearGradient id="sun1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#fff8d6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Room background -->
+        <rect width="800" height="380" fill="url(#bgWall1)"/>
+        <polygon points="0,0 320,0 560,380 0,380" fill="url(#sun1)"/>
+        <!-- Left child (Genji - Indigo shirt) -->
+        <g transform="translate(108, 128)">
+          <ellipse cx="0" cy="115" rx="64" ry="52" fill="#2e6299" stroke="#1e3f63" stroke-width="3"/>
+          <path d="M-24,72 Q0,88 24,72" fill="#f7d3b5" stroke="#5b3d28" stroke-width="2"/>
+          <rect x="-12" y="52" width="24" height="24" rx="8" fill="#f7d3b5"/>
+          <circle cx="0" cy="16" r="46" fill="#f9d8bc" stroke="#5b3d28" stroke-width="3"/>
+          <!-- Hair -->
+          <path d="M-47,12 C-48,-24 -22,-42 4,-38 C32,-34 48,-16 46,12 C38,-4 26,-10 14,-6 C6,-14 -8,-14 -18,-6 C-28,-12 -38,-4 -47,12 Z" fill="#3a2a20"/>
+          <path d="M-28,-24 L-36,-38 L-16,-30 M6,-36 L14,-48 L22,-32" fill="#3a2a20"/>
+          <!-- Face -->
+          <circle cx="-13" cy="18" r="4.5" fill="#2b1e16"/>
+          <circle cx="-11.5" cy="16.5" r="1.6" fill="#fff"/>
+          <circle cx="17" cy="18" r="4.5" fill="#2b1e16"/>
+          <circle cx="18.5" cy="16.5" r="1.6" fill="#fff"/>
+          <ellipse cx="-24" cy="27" rx="7" ry="4" fill="#f29f8d" opacity="0.55"/>
+          <ellipse cx="26" cy="27" rx="7" ry="4" fill="#f29f8d" opacity="0.55"/>
+          <path d="M-4,31 Q6,41 16,31 Z" fill="#d96b6b" stroke="#5b3d28" stroke-width="2"/>
+        </g>
+        <!-- Right child (Heike - Coral-red shirt) -->
+        <g transform="translate(692, 128)">
+          <ellipse cx="0" cy="115" rx="62" ry="50" fill="#d14343" stroke="#7d1f1f" stroke-width="3"/>
+          <rect x="-12" y="52" width="24" height="24" rx="8" fill="#f7d3b5"/>
+          <!-- Ponytail -->
+          <ellipse cx="48" cy="24" rx="18" ry="26" transform="rotate(-18 48 24)" fill="#4a3122"/>
+          <circle cx="40" cy="6" r="7" fill="#f2c14e" stroke="#8f6012" stroke-width="2"/>
+          <circle cx="0" cy="16" r="45" fill="#f9d8bc" stroke="#5b3d28" stroke-width="3"/>
+          <!-- Hair -->
+          <path d="M-45,14 C-46,-22 -24,-40 0,-40 C26,-40 46,-20 46,16 C36,-2 22,-8 10,-6 C2,-12 -10,-12 -20,-6 C-30,-8 -38,0 -45,14 Z" fill="#4a3122"/>
+          <!-- Face -->
+          <circle cx="-17" cy="18" r="4.5" fill="#2b1e16"/>
+          <circle cx="-15.5" cy="16.5" r="1.6" fill="#fff"/>
+          <circle cx="13" cy="18" r="4.5" fill="#2b1e16"/>
+          <circle cx="14.5" cy="16.5" r="1.6" fill="#fff"/>
+          <ellipse cx="-26" cy="27" rx="7" ry="4" fill="#f29f8d" opacity="0.55"/>
+          <ellipse cx="24" cy="27" rx="7" ry="4" fill="#f29f8d" opacity="0.55"/>
+          <path d="M-16,31 Q-6,41 4,31 Z" fill="#d96b6b" stroke="#5b3d28" stroke-width="2"/>
+        </g>
+        <!-- Wooden Table (perspective trapezoid) -->
+        <polygon points="0,200 800,200 800,380 0,380" fill="url(#wood1)"/>
+        <g stroke="#8e6835" stroke-width="1.5" opacity="0.22">
+          <line x1="0" y1="228" x2="800" y2="228"/>
+          <line x1="0" y1="264" x2="800" y2="264"/>
+          <line x1="0" y1="302" x2="800" y2="302"/>
+          <line x1="0" y1="342" x2="800" y2="342"/>
+        </g>
+        <!-- White-bordered Play Mat -->
+        <polygon points="145,214 655,214 708,358 92,358" fill="rgba(55,35,10,0.22)" transform="translate(0,6)"/>
+        <polygon points="145,214 655,214 708,358 92,358" fill="#f8f2e4" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+        <polygon points="149,218 400,218 400,354 98,354" fill="rgba(39,76,119,0.08)"/>
+        <polygon points="400,218 651,218 702,354 400,354" fill="rgba(185,45,45,0.08)"/>
+        <line x1="400" y1="220" x2="400" y2="352" stroke="#5a4936" stroke-width="3" stroke-dasharray="10 8" opacity="0.55"/>
+        <!-- Genji Caps (Left) -->
+        <g>
+          <!-- Matoi -->
+          <ellipse cx="188" cy="286" rx="22" ry="13" fill="#d49b27" stroke="#6e4b08" stroke-width="2"/>
+          <ellipse cx="188" cy="282" rx="17" ry="9.5" fill="#ffffff" stroke="#d49b27" stroke-width="1.5"/>
+          <text x="188" y="286" text-anchor="middle" fill="#7a520a" font-size="11" font-weight="900">纏</text>
+          <!-- Large -->
+          <ellipse cx="242" cy="286" rx="18" ry="10.5" fill="#2e8b7d" stroke="#1e3a5f" stroke-width="1.6"/>
+          <ellipse cx="242" cy="282.5" rx="14" ry="7.8" fill="#ffffff"/>
+          <text x="242" y="286" text-anchor="middle" fill="#1e3a5f" font-size="9.5" font-weight="900">大</text>
+          <!-- Medium (5) -->
+          <g fill="#274c77" stroke="#162d47" stroke-width="1.2">
+            <ellipse cx="278" cy="242" rx="14" ry="8"/><ellipse cx="294" cy="264" rx="14" ry="8"/>
+            <ellipse cx="298" cy="286" rx="14" ry="8"/><ellipse cx="294" cy="308" rx="14" ry="8"/>
+            <ellipse cx="278" cy="332" rx="14" ry="8"/>
+          </g>
+          <g fill="#ffffff">
+            <ellipse cx="278" cy="239.5" rx="10.5" ry="5.5"/><ellipse cx="294" cy="261.5" rx="10.5" ry="5.5"/>
+            <ellipse cx="298" cy="283.5" rx="10.5" ry="5.5"/><ellipse cx="294" cy="305.5" rx="10.5" ry="5.5"/>
+            <ellipse cx="278" cy="329.5" rx="10.5" ry="5.5"/>
+          </g>
+          <!-- Small (front rows) -->
+          <g fill="#7c93ad" stroke="#1e3a5f" stroke-width="1">
+            <ellipse cx="332" cy="238" rx="10.5" ry="6"/><ellipse cx="342" cy="256" rx="10.5" ry="6"/>
+            <ellipse cx="348" cy="276" rx="10.5" ry="6"/><ellipse cx="348" cy="296" rx="10.5" ry="6"/>
+            <ellipse cx="342" cy="316" rx="10.5" ry="6"/><ellipse cx="332" cy="334" rx="10.5" ry="6"/>
+            <ellipse cx="364" cy="248" rx="10.5" ry="6"/><ellipse cx="370" cy="272" rx="10.5" ry="6"/>
+            <ellipse cx="370" cy="298" rx="10.5" ry="6"/><ellipse cx="364" cy="324" rx="10.5" ry="6"/>
+          </g>
+          <g fill="#ffffff">
+            <ellipse cx="332" cy="236" rx="8" ry="4"/><ellipse cx="342" cy="254" rx="8" ry="4"/>
+            <ellipse cx="348" cy="274" rx="8" ry="4"/><ellipse cx="348" cy="294" rx="8" ry="4"/>
+            <ellipse cx="342" cy="314" rx="8" ry="4"/><ellipse cx="332" cy="332" rx="8" ry="4"/>
+            <ellipse cx="364" cy="246" rx="8" ry="4"/><ellipse cx="370" cy="270" rx="8" ry="4"/>
+            <ellipse cx="370" cy="296" rx="8" ry="4"/><ellipse cx="364" cy="322" rx="8" ry="4"/>
+          </g>
+        </g>
+        <!-- Heike Caps (Right) -->
+        <g>
+          <!-- Matoi -->
+          <ellipse cx="612" cy="286" rx="22" ry="13" fill="#f2c14e" stroke="#6e4b08" stroke-width="2"/>
+          <ellipse cx="612" cy="282" rx="17" ry="9.5" fill="#c93333" stroke="#f7d574" stroke-width="1.5"/>
+          <text x="612" y="286" text-anchor="middle" fill="#fff8ec" font-size="11" font-weight="900">纏</text>
+          <!-- Large -->
+          <ellipse cx="558" cy="286" rx="18" ry="10.5" fill="#f08a3c" stroke="#7d1919" stroke-width="1.6"/>
+          <ellipse cx="558" cy="282.5" rx="14" ry="7.8" fill="#c93333"/>
+          <text x="558" y="286" text-anchor="middle" fill="#fff8ec" font-size="9.5" font-weight="900">大</text>
+          <!-- Medium (5) -->
+          <g fill="#8b1e24" stroke="#5a1010" stroke-width="1.2">
+            <ellipse cx="522" cy="242" rx="14" ry="8"/><ellipse cx="506" cy="264" rx="14" ry="8"/>
+            <ellipse cx="502" cy="286" rx="14" ry="8"/><ellipse cx="506" cy="308" rx="14" ry="8"/>
+            <ellipse cx="522" cy="332" rx="14" ry="8"/>
+          </g>
+          <g fill="#d13b3b">
+            <ellipse cx="522" cy="239.5" rx="10.5" ry="5.5"/><ellipse cx="506" cy="261.5" rx="10.5" ry="5.5"/>
+            <ellipse cx="502" cy="283.5" rx="10.5" ry="5.5"/><ellipse cx="506" cy="305.5" rx="10.5" ry="5.5"/>
+            <ellipse cx="522" cy="329.5" rx="10.5" ry="5.5"/>
+          </g>
+          <!-- Small (front rows) -->
+          <g fill="#e06d6d" stroke="#7d1919" stroke-width="1">
+            <ellipse cx="468" cy="238" rx="10.5" ry="6"/><ellipse cx="458" cy="256" rx="10.5" ry="6"/>
+            <ellipse cx="452" cy="276" rx="10.5" ry="6"/><ellipse cx="452" cy="296" rx="10.5" ry="6"/>
+            <ellipse cx="458" cy="316" rx="10.5" ry="6"/><ellipse cx="468" cy="334" rx="10.5" ry="6"/>
+            <ellipse cx="436" cy="248" rx="10.5" ry="6"/><ellipse cx="430" cy="272" rx="10.5" ry="6"/>
+            <ellipse cx="430" cy="298" rx="10.5" ry="6"/><ellipse cx="436" cy="324" rx="10.5" ry="6"/>
+          </g>
+          <g fill="#c93333">
+            <ellipse cx="468" cy="236" rx="8" ry="4"/><ellipse cx="458" cy="254" rx="8" ry="4"/>
+            <ellipse cx="452" cy="274" rx="8" ry="4"/><ellipse cx="452" cy="294" rx="8" ry="4"/>
+            <ellipse cx="458" cy="314" rx="8" ry="4"/><ellipse cx="468" cy="332" rx="8" ry="4"/>
+            <ellipse cx="436" cy="246" rx="8" ry="4"/><ellipse cx="430" cy="270" rx="8" ry="4"/>
+            <ellipse cx="430" cy="296" rx="8" ry="4"/><ellipse cx="436" cy="322" rx="8" ry="4"/>
+          </g>
+        </g>
+        <!-- Hands resting / flicking -->
+        <g>
+          <path d="M126,216 Q178,210 220,234 Q236,242 228,252 Q214,256 196,246 L124,234 Z" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+          <path d="M674,216 Q622,210 580,234 Q564,242 572,252 Q586,256 604,246 L676,234 Z" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+        </g>
+        <!-- Center VS Badge -->
+        <g transform="translate(400, 122)">
+          <circle r="38" fill="#fffdf8" stroke="#c9922c" stroke-width="4"/>
+          <text x="0" y="-4" text-anchor="middle" fill="#274c77" font-size="16" font-weight="900">源氏</text>
+          <text x="0" y="18" text-anchor="middle" fill="#b92d2d" font-size="16" font-weight="900">平家</text>
+        </g>
+        <!-- Sparkles -->
+        <g fill="#f2c14e">
+          <path d="M292,102 L296,112 L306,116 L296,120 L292,130 L288,120 L278,116 L288,112 Z"/>
+          <path d="M510,92 L513,100 L521,103 L513,106 L510,114 L507,106 L499,103 L507,100 Z"/>
+          <circle cx="342" cy="84" r="4"/>
+          <circle cx="458" cy="158" r="4"/>
+        </g>
+      </svg>
       <figcaption>白の源氏と赤の平家にわかれて、17このキャップでいざ勝負！</figcaption>
     </figure>
     <div class="quick-meta">
@@ -618,9 +779,140 @@
         </div>
       </div>
       <figure class="illust-frame">
-        <img src="images/hatagenpei-history.jpg"
-             onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/hatagenpei_history_1797601432578.jpg';"
-             alt="昔の金沢の和室で家族みんなで旗源平を楽しむ様子">
+        <svg viewBox="0 0 640 380" role="img" aria-label="昔の金沢の和室で家族みんなで旗源平を楽しむ様子">
+          <!-- Shoji & Snowy Garden -->
+          <rect width="640" height="380" fill="#efe2c6"/>
+          <!-- Open window to snowy Kanazawa garden -->
+          <rect x="64" y="28" width="230" height="190" fill="#dcebf4" stroke="#8b663e" stroke-width="6"/>
+          <!-- Snow hills & bamboo fence -->
+          <rect x="67" y="138" width="224" height="44" fill="#c9b086"/>
+          <path d="M67,178 Q140,162 210,178 Q255,186 291,172 L291,215 L67,215 Z" fill="#ffffff"/>
+          <!-- Pine tree with snow -->
+          <path d="M126,142 L134,92 L110,66" stroke="#5c4028" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="106" cy="70" rx="34" ry="18" fill="#3f6e4b"/>
+          <ellipse cx="106" cy="64" rx="28" ry="10" fill="#ffffff"/>
+          <ellipse cx="152" cy="96" rx="36" ry="17" fill="#3f6e4b"/>
+          <ellipse cx="152" cy="90" rx="30" ry="9" fill="#ffffff"/>
+          <!-- Stone lantern (Toro) -->
+          <g transform="translate(226, 130)" fill="#8c9499">
+            <polygon points="-20,10 0,-6 20,10"/>
+            <rect x="-10" y="10" width="20" height="14" fill="#b4bcc2"/>
+            <rect x="-14" y="24" width="28" height="6"/>
+            <rect x="-6" y="30" width="12" height="22"/>
+            <rect x="-16" y="52" width="32" height="6"/>
+          </g>
+          <!-- Snowflakes -->
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="96" cy="44" r="2.5"/><circle cx="176" cy="52" r="2"/><circle cx="248" cy="48" r="2.5"/>
+            <circle cx="268" cy="86" r="2"/><circle cx="198" cy="112" r="2.5"/><circle cx="104" cy="116" r="2"/>
+          </g>
+          <!-- Shoji panel right -->
+          <rect x="294" y="28" width="96" height="190" fill="#fbf6ea" stroke="#8b663e" stroke-width="5"/>
+          <g stroke="#b89870" stroke-width="2">
+            <line x1="326" y1="28" x2="326" y2="218"/><line x1="358" y1="28" x2="358" y2="218"/>
+            <line x1="294" y1="76" x2="390" y2="76"/><line x1="294" y1="124" x2="390" y2="124"/><line x1="294" y1="172" x2="390" y2="172"/>
+          </g>
+          <!-- Hanging scroll (Kakejiku) on right wall -->
+          <rect x="448" y="42" width="118" height="150" fill="#d9c6a3" stroke="#8c6c46" stroke-width="3"/>
+          <rect x="462" y="58" width="90" height="114" fill="#fffaf0"/>
+          <text x="507" y="102" text-anchor="middle" fill="#2b241d" font-size="24" font-weight="900">旗</text>
+          <text x="507" y="132" text-anchor="middle" fill="#274c77" font-size="22" font-weight="900">源</text>
+          <text x="507" y="160" text-anchor="middle" fill="#b92d2d" font-size="22" font-weight="900">平</text>
+          <!-- Tatami floor -->
+          <rect x="0" y="218" width="640" height="162" fill="#d8cf9e"/>
+          <line x1="0" y1="218" x2="640" y2="218" stroke="#6f653f" stroke-width="4"/>
+          <line x1="0" y1="296" x2="640" y2="296" stroke="#6f653f" stroke-width="4"/>
+          <!-- Family (Kimono figures) -->
+          <!-- Mother -->
+          <g transform="translate(158, 178)">
+            <ellipse cx="0" cy="68" rx="46" ry="38" fill="#526a9c" stroke="#2c3d61" stroke-width="2.5"/>
+            <rect x="-24" y="64" width="48" height="16" rx="4" fill="#e6b84d"/>
+            <circle cx="0" cy="6" r="30" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+            <circle cx="0" cy="-24" r="14" fill="#32231a"/>
+            <path d="M-31,4 C-32,-22 -14,-30 0,-30 C16,-30 32,-22 31,4 C18,-8 -18,-8 -31,4 Z" fill="#32231a"/>
+            <path d="M-12,8 Q-8,3 -4,8 M4,8 Q8,3 12,8" stroke="#2b1e16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M-6,18 Q0,24 6,18" stroke="#c85a5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Father -->
+          <g transform="translate(476, 172)">
+            <ellipse cx="0" cy="72" rx="50" ry="42" fill="#8b6343" stroke="#4f3520" stroke-width="2.5"/>
+            <polygon points="-14,34 0,68 14,34" fill="#637b4b"/>
+            <circle cx="0" cy="4" r="31" fill="#f4cfa8" stroke="#5b3d28" stroke-width="2.5"/>
+            <path d="M-32,2 C-32,-24 -12,-32 2,-30 C20,-28 32,-18 32,2 C18,-10 -18,-10 -32,2 Z" fill="#2c211a"/>
+            <path d="M-12,8 Q-8,3 -4,8 M4,8 Q8,3 12,8" stroke="#2b1e16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M-7,19 Q0,25 7,19" stroke="#5b3d28" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Girl -->
+          <g transform="translate(262, 196)">
+            <ellipse cx="0" cy="54" rx="34" ry="28" fill="#eb8273" stroke="#963d31" stroke-width="2.5"/>
+            <circle cx="0" cy="4" r="24" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+            <path d="M-25,6 C-26,-16 -12,-24 0,-24 C12,-24 26,-16 25,6 C14,-6 -14,-6 -25,6 Z" fill="#3a281d"/>
+            <circle cx="-8" cy="6" r="2.6" fill="#2b1e16"/><circle cx="8" cy="6" r="2.6" fill="#2b1e16"/>
+            <path d="M-5,14 Q0,20 5,14 Z" fill="#d96b6b"/>
+          </g>
+          <!-- Boy -->
+          <g transform="translate(382, 196)">
+            <ellipse cx="0" cy="54" rx="34" ry="28" fill="#3b7bb8" stroke="#1f466b" stroke-width="2.5"/>
+            <circle cx="0" cy="4" r="24" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+            <path d="M-25,4 C-26,-16 -12,-26 0,-24 C12,-26 26,-16 25,4 C14,-6 -14,-6 -25,4 Z" fill="#332319"/>
+            <circle cx="-8" cy="6" r="2.6" fill="#2b1e16"/><circle cx="8" cy="6" r="2.6" fill="#2b1e16"/>
+            <path d="M-5,14 Q0,20 5,14 Z" fill="#d96b6b"/>
+          </g>
+          <!-- Low wooden table -->
+          <polygon points="108,244 532,244 584,344 56,344" fill="#c79558" stroke="#6f4820" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="78" y="344" width="18" height="24" fill="#7d5225"/>
+          <rect x="544" y="344" width="18" height="24" fill="#7d5225"/>
+          <!-- White Genji Flags Stand (Left) -->
+          <g transform="translate(150, 290)">
+            <rect x="0" y="18" width="110" height="14" rx="3" fill="#e0c292" stroke="#7d5225" stroke-width="2"/>
+            <g stroke="#6b4423" stroke-width="2">
+              <line x1="16" y1="18" x2="16" y2="-28"/><line x1="36" y1="18" x2="36" y2="-28"/>
+              <line x1="56" y1="18" x2="56" y2="-28"/><line x1="76" y1="18" x2="76" y2="-28"/>
+              <line x1="96" y1="18" x2="96" y2="-28"/>
+            </g>
+            <g fill="#ffffff" stroke="#274c77" stroke-width="1.4">
+              <rect x="16" y="-26" width="15" height="22"/><rect x="36" y="-26" width="15" height="22"/>
+              <rect x="56" y="-26" width="15" height="22"/><rect x="76" y="-26" width="15" height="22"/>
+              <rect x="96" y="-26" width="15" height="22"/>
+            </g>
+          </g>
+          <!-- Red Heike Flags Stand (Right) -->
+          <g transform="translate(380, 290)">
+            <rect x="0" y="18" width="110" height="14" rx="3" fill="#e0c292" stroke="#7d5225" stroke-width="2"/>
+            <g stroke="#6b4423" stroke-width="2">
+              <line x1="16" y1="18" x2="16" y2="-28"/><line x1="36" y1="18" x2="36" y2="-28"/>
+              <line x1="56" y1="18" x2="56" y2="-28"/><line x1="76" y1="18" x2="76" y2="-28"/>
+              <line x1="96" y1="18" x2="96" y2="-28"/>
+            </g>
+            <g fill="#c93333" stroke="#7d1919" stroke-width="1.4">
+              <rect x="1" y="-26" width="15" height="22"/><rect x="21" y="-26" width="15" height="22"/>
+              <rect x="41" y="-26" width="15" height="22"/><rect x="61" y="-26" width="15" height="22"/>
+              <rect x="81" y="-26" width="15" height="22"/>
+            </g>
+          </g>
+          <!-- Two Ornate Matoi Standards -->
+          <g transform="translate(300, 224)">
+            <line x1="0" y1="54" x2="0" y2="-2" stroke="#6b4423" stroke-width="3"/>
+            <circle cx="0" cy="-6" r="11" fill="#f2c14e" stroke="#8f6012" stroke-width="2"/>
+            <path d="M-10,6 L-13,28 M-5,6 L-6,30 M0,6 L0,31 M5,6 L6,30 M10,6 L13,28" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(340, 224)">
+            <line x1="0" y1="54" x2="0" y2="-2" stroke="#6b4423" stroke-width="3"/>
+            <polygon points="0,-18 11,-6 0,6 -11,-6" fill="#f2c14e" stroke="#8f6012" stroke-width="2"/>
+            <path d="M-10,6 L-13,28 M-5,6 L-6,30 M0,6 L0,31 M5,6 L6,30 M10,6 L13,28" stroke="#c93333" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Two Dice showing 1 and 5 (Umegaichi!) -->
+          <g transform="translate(292, 304) rotate(-10)">
+            <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#ffffff" stroke="#5b3d28" stroke-width="2"/>
+            <circle cx="0" cy="0" r="4.5" fill="#c93333"/>
+          </g>
+          <g transform="translate(344, 308) rotate(12)">
+            <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#ffffff" stroke="#5b3d28" stroke-width="2"/>
+            <circle cx="-7" cy="-7" r="2.8" fill="#2b241d"/><circle cx="7" cy="-7" r="2.8" fill="#2b241d"/>
+            <circle cx="0" cy="0" r="2.8" fill="#2b241d"/>
+            <circle cx="-7" cy="7" r="2.8" fill="#2b241d"/><circle cx="7" cy="7" r="2.8" fill="#2b241d"/>
+          </g>
+        </svg>
         <figcaption>雪のふる金沢のお正月、畳のうえでサイコロをふって大もりあがり！</figcaption>
       </figure>
     </div>
@@ -815,9 +1107,54 @@
 
     <div class="two-col" style="margin-top:14px;">
       <figure class="illust-frame">
-        <img src="images/how-to-flick.jpg"
-             onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/how_to_flick_v2_1797601452933.jpg';"
-             alt="キャップを後ろに引っ張って弾く操作イラスト">
+        <svg viewBox="0 0 640 360" role="img" aria-label="キャップを後ろに引っ張って弾く操作イラスト">
+          <!-- Wood & Play Mat -->
+          <rect width="640" height="360" fill="#c6a572"/>
+          <rect x="0" y="0" width="520" height="320" fill="#f7f1e3"/>
+          <path d="M520,0 L520,320 L0,320" fill="none" stroke="#ffffff" stroke-width="10"/>
+          <rect x="0" y="0" width="515" height="315" fill="rgba(39,76,119,0.05)"/>
+          <text x="580" y="160" text-anchor="middle" fill="#4f3314" font-size="14" font-weight="900">場外</text>
+          <text x="580" y="180" text-anchor="middle" fill="#6e4b22" font-size="11" font-weight="700">（そと）</text>
+          <!-- Pull-back tether -->
+          <line x1="128" y1="224" x2="264" y2="176" stroke="#4a3c2f" stroke-width="4" stroke-dasharray="6 6" opacity="0.55"/>
+          <!-- Power ring -->
+          <circle cx="264" cy="176" r="40" fill="none" stroke="#d98a16" stroke-width="6" stroke-dasharray="185 80" stroke-linecap="round"/>
+          <!-- Forward dotted aiming arrow -->
+          <line x1="306" y1="161" x2="438" y2="114" stroke="#d98a16" stroke-width="6" stroke-dasharray="12 9" stroke-linecap="round"/>
+          <polygon points="452,109 428,103 436,125" fill="#d98a16"/>
+          <!-- White Genji Cap -->
+          <circle cx="267" cy="180" r="32" fill="rgba(30,20,10,0.22)"/>
+          <circle cx="264" cy="176" r="32" fill="#274c77" stroke="#162d47" stroke-width="2"/>
+          <circle cx="264" cy="176" r="25" fill="#ffffff"/>
+          <text x="264" y="174" text-anchor="middle" fill="#1e3a5f" font-size="15" font-weight="900">中</text>
+          <text x="264" y="190" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="800">10</text>
+          <!-- Target Red Heike Cap near white border -->
+          <circle cx="485" cy="100" r="24" fill="rgba(30,20,10,0.22)"/>
+          <circle cx="482" cy="96" r="24" fill="#e06d6d" stroke="#7d1919" stroke-width="2"/>
+          <circle cx="482" cy="96" r="18.5" fill="#c93333"/>
+          <text x="482" y="102" text-anchor="middle" fill="#fff8ec" font-size="15" font-weight="900">1</text>
+          <!-- Knock-out hint arrow -->
+          <path d="M510,86 L556,70" stroke="#c93333" stroke-width="4" stroke-dasharray="5 5"/>
+          <polygon points="566,66 549,64 554,78" fill="#c93333"/>
+          <!-- Pull knob & finger -->
+          <circle cx="128" cy="224" r="11" fill="#d98a16" stroke="#ffffff" stroke-width="3"/>
+          <g transform="translate(116, 232) rotate(-26)">
+            <rect x="-14" y="0" width="28" height="62" rx="14" fill="#f9d8bc" stroke="#5b3d28" stroke-width="2.5"/>
+            <ellipse cx="0" cy="12" rx="8" ry="6" fill="#fcebe0"/>
+          </g>
+          <!-- Power tag -->
+          <rect x="78" y="254" width="102" height="28" rx="14" fill="#ffffff" stroke="#d98a16" stroke-width="2"/>
+          <text x="129" y="272" text-anchor="middle" fill="#b36d08" font-size="13" font-weight="900">ふつう 68%</text>
+          <!-- Callout pills -->
+          <g font-size="13" font-weight="900">
+            <rect x="26" y="156" width="166" height="30" rx="15" fill="#274c77"/>
+            <text x="109" y="176" text-anchor="middle" fill="#ffffff">① うしろへひっぱる</text>
+            <rect x="246" y="54" width="156" height="30" rx="15" fill="#d98a16"/>
+            <text x="324" y="74" text-anchor="middle" fill="#ffffff">② はなしてはじく！</text>
+            <rect x="394" y="24" width="176" height="30" rx="15" fill="#b92d2d"/>
+            <text x="482" y="44" text-anchor="middle" fill="#ffffff">③ 白わくの外へおとす</text>
+          </g>
+        </svg>
         <figcaption>すすませたい方向と「はんたい」にひっぱってはなそう！</figcaption>
       </figure>
       <div>
@@ -845,9 +1182,68 @@
     </div>
 
     <figure class="illust-frame" style="margin-top:14px;">
-      <img src="images/how-to-win.jpg"
-           onerror="this.onerror=null;this.src='file:///C:/Users/letsn/.gemini/antigravity/brain/185a77ae-80f8-43cc-b54d-cef335a81eee/how_to_win_v2_1797601446910.jpg';"
-           alt="纏キャップを場外に落として喜ぶ2人の子ども">
+      <svg viewBox="0 0 800 280" role="img" aria-label="纏キャップを場外に落として喜ぶシーン">
+        <defs>
+          <linearGradient id="winBg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f7f1e3"/>
+            <stop offset="56%" stop-color="#f7f1e3"/>
+            <stop offset="56%" stop-color="#c39e67"/>
+            <stop offset="100%" stop-color="#ae854c"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="280" fill="url(#winBg)"/>
+        <rect x="0" y="0" width="448" height="280" fill="rgba(185,45,45,0.06)"/>
+        <!-- White border vertical -->
+        <line x1="448" y1="0" x2="448" y2="280" stroke="#ffffff" stroke-width="12"/>
+        <text x="418" y="254" text-anchor="end" fill="#6b5642" font-size="13" font-weight="800">白わくの内側</text>
+        <text x="476" y="254" text-anchor="start" fill="#472d12" font-size="14" font-weight="900">場外（そと）！</text>
+        <!-- Motion trail for white cap -->
+        <path d="M120,164 L320,164" stroke="#274c77" stroke-width="5" stroke-dasharray="14 10" opacity="0.35"/>
+        <!-- White attacker cap staying safely inside -->
+        <circle cx="348" cy="170" r="34" fill="rgba(30,20,10,0.22)"/>
+        <circle cx="344" cy="164" r="34" fill="#2e8b7d" stroke="#1e3a5f" stroke-width="2"/>
+        <circle cx="344" cy="164" r="27" fill="#ffffff"/>
+        <text x="344" y="162" text-anchor="middle" fill="#1e3a5f" font-size="18" font-weight="900">大</text>
+        <text x="344" y="180" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="800">50</text>
+        <!-- Impact burst -->
+        <g transform="translate(410, 152)" stroke="#f2c14e" stroke-width="4" stroke-linecap="round">
+          <line x1="-18" y1="-22" x2="-30" y2="-38"/><line x1="4" y1="-26" x2="8" y2="-46"/>
+          <line x1="22" y1="-16" x2="38" y2="-28"/><line x1="-14" y1="24" x2="-24" y2="40"/>
+          <line x1="12" y1="26" x2="22" y2="42"/>
+        </g>
+        <!-- Knocked-out Red Matoi flying outside -->
+        <path d="M440,148 Q510,118 572,134" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 7" opacity="0.75"/>
+        <g transform="translate(598, 138) rotate(14)">
+          <circle cx="4" cy="14" r="40" fill="rgba(30,15,5,0.26)"/>
+          <circle cx="0" cy="0" r="40" fill="#f2c14e" stroke="#6e4b08" stroke-width="3"/>
+          <circle cx="0" cy="0" r="32" fill="#c93333"/>
+          <circle cx="0" cy="0" r="27" fill="none" stroke="#f7d574" stroke-width="2.5"/>
+          <text x="0" y="-2" text-anchor="middle" fill="#fff8ec" font-size="23" font-weight="900">纏</text>
+          <text x="0" y="18" text-anchor="middle" fill="#fff8ec" font-size="13" font-weight="900">100</text>
+        </g>
+        <!-- Floating +100 popup -->
+        <g transform="translate(598, 66)">
+          <rect x="-86" y="-22" width="172" height="44" rx="22" fill="#274c77" stroke="#ffffff" stroke-width="3"/>
+          <text x="0" y="7" text-anchor="middle" fill="#fff8e6" font-size="19" font-weight="900">＋100点！纏！</text>
+        </g>
+        <!-- Victory ribbon -->
+        <g transform="translate(216, 72)">
+          <rect x="-120" y="-24" width="240" height="48" rx="24" fill="#c98e24" stroke="#ffffff" stroke-width="3"/>
+          <text x="0" y="7" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">🎉 しょうぶあり！</text>
+        </g>
+        <!-- Confetti -->
+        <g>
+          <rect x="76" y="42" width="12" height="7" rx="2" transform="rotate(24 76 42)" fill="#274c77"/>
+          <rect x="134" y="114" width="10" height="6" rx="2" transform="rotate(-18 134 114)" fill="#f2c14e"/>
+          <rect x="356" y="38" width="12" height="7" rx="2" transform="rotate(35 356 38)" fill="#c93333"/>
+          <rect x="498" y="36" width="11" height="7" rx="2" transform="rotate(-28 498 36)" fill="#ffffff"/>
+          <rect x="712" y="54" width="12" height="7" rx="2" transform="rotate(18 712 54)" fill="#274c77"/>
+          <rect x="734" y="168" width="11" height="6" rx="2" transform="rotate(-32 734 168)" fill="#f2c14e"/>
+          <rect x="684" y="218" width="12" height="7" rx="2" transform="rotate(26 684 218)" fill="#c93333"/>
+          <rect x="524" y="206" width="10" height="6" rx="2" transform="rotate(-15 524 206)" fill="#ffffff"/>
+          <rect x="218" y="216" width="12" height="7" rx="2" transform="rotate(14 218 216)" fill="#f2c14e"/>
+        </g>
+      </svg>
       <figcaption>あいての「纏（まとい）」を白わくの外へおとしたら、しょうぶあり！</figcaption>
     </figure>
   </section>
