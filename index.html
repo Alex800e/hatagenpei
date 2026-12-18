@@ -245,6 +245,99 @@
     cursor: not-allowed;
   }
 
+  /* Dice Modal */
+  .dice-card {
+    background: var(--card);
+    border: 3px solid var(--gold);
+    border-radius: 26px;
+    padding: 26px 32px 22px;
+    text-align: center;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+    max-width: 360px;
+    width: 100%;
+  }
+
+  .dice-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  .dice-cube {
+    width: 122px;
+    height: 122px;
+    margin: 0 auto 14px;
+    border-radius: 24px;
+    border: 4px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), inset 0 3px 8px rgba(255, 255, 255, 0.45);
+    transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease;
+  }
+
+  .dice-cube.genji {
+    background: linear-gradient(145deg, #ffffff 0%, #e1ebf7 100%);
+    border-color: var(--genji);
+    color: var(--genji);
+  }
+
+  .dice-cube.heike {
+    background: linear-gradient(145deg, #cf3737 0%, #9c1f1f 100%);
+    border-color: #f3d27a;
+    color: #fff8ec;
+  }
+
+  .dice-cube.rolling {
+    animation: dice-bounce 0.22s infinite alternate ease-in-out;
+  }
+
+  .dice-cube.landed {
+    animation: dice-pop 0.35s ease-out;
+  }
+
+  @keyframes dice-bounce {
+    from { transform: translateY(0) rotate(-14deg) scale(0.95); }
+    to   { transform: translateY(-14px) rotate(14deg) scale(1.04); }
+  }
+
+  @keyframes dice-pop {
+    0%   { transform: scale(0.8); }
+    55%  { transform: scale(1.14); }
+    100% { transform: scale(1); }
+  }
+
+  .dice-cube .d-kanji {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .dice-cube .d-sub {
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  .dice-result-text {
+    font-size: 18px;
+    font-weight: 900;
+    min-height: 28px;
+    margin: 4px 0 6px;
+  }
+  .dice-result-text.genji { color: var(--genji); }
+  .dice-result-text.heike { color: var(--heike); }
+
+  .dice-hint {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
   .team-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -934,19 +1027,25 @@
           <span class="c-sub">各2〜4人でじゅんばん</span>
         </button>
       </div>
-      <div id="cpu-panel" class="sub-panel hidden">
-        <div class="sub-label">てばん（あなたが源氏・白）</div>
-        <div class="choice-row" id="cpu-order-choices">
-          <button type="button" class="choice-btn active" data-value="first">
-            <span class="c-main">先攻（源氏から）</span>
-            <span class="c-sub">あなたが先に打つ</span>
+      <div class="sub-panel">
+        <div class="sub-label">先攻（てばん）のきめかた</div>
+        <div class="choice-row" id="first-turn-choices">
+          <button type="button" class="choice-btn active" data-value="genji">
+            <span class="c-main" id="ft-genji-main">源氏（白）</span>
+            <span class="c-sub" id="ft-genji-sub">源氏からスタート</span>
           </button>
-          <button type="button" class="choice-btn" data-value="second">
-            <span class="c-main">後攻（CPUから）</span>
-            <span class="c-sub">CPUが先に打つ</span>
+          <button type="button" class="choice-btn" data-value="dice">
+            <span class="c-main">🎲 サイコロ</span>
+            <span class="c-sub">ランダムできめる</span>
+          </button>
+          <button type="button" class="choice-btn" data-value="heike">
+            <span class="c-main" id="ft-heike-main">平家（赤）</span>
+            <span class="c-sub" id="ft-heike-sub">平家からスタート</span>
           </button>
         </div>
-        <div class="sub-label">CPUのつよさ</div>
+      </div>
+      <div id="cpu-panel" class="sub-panel hidden">
+        <div class="sub-label">CPUのつよさ（あなた：源氏 ／ CPU：平家）</div>
         <div class="choice-row" id="cpu-level-choices">
           <button type="button" class="choice-btn" data-value="easy">
             <span class="c-main">よわい</span>
@@ -958,7 +1057,7 @@
           </button>
           <button type="button" class="choice-btn" data-value="hard">
             <span class="c-main">つよい</span>
-            <span class="c-sub">高得点・防御じゅうし</span>
+            <span class="c-sub">攻防・回避の本格AI</span>
           </button>
         </div>
       </div>
@@ -1143,6 +1242,19 @@
 <!-- Toast -->
 <div id="toast"></div>
 
+<!-- ==================== DICE MODAL ==================== -->
+<div class="modal-backdrop hidden" id="dice-modal">
+  <div class="dice-card">
+    <p class="dice-title">🎲 先攻（せんこう）をきめるよ！</p>
+    <div class="dice-cube genji rolling" id="dice-cube">
+      <span class="d-kanji" id="dice-kanji">源</span>
+      <span class="d-sub" id="dice-sub">源氏（白）</span>
+    </div>
+    <div class="dice-result-text" id="dice-result-text">コロコロ…</div>
+    <p class="dice-hint" id="dice-hint">どちらが出るかな？</p>
+  </div>
+</div>
+
 <!-- ==================== RESULT MODAL ==================== -->
 <div class="modal-backdrop hidden" id="result-modal">
   <div class="modal">
@@ -1302,7 +1414,7 @@
   /* ==================== STATE ==================== */
   const config = {
     mode: '1v1',
-    cpuOrder: 'first', // 'first' (player/genji) | 'second' (cpu/heike)
+    firstTurn: 'genji', // 'genji' | 'heike' | 'dice'
     cpuLevel: 'normal', // 'easy' | 'normal' | 'hard'
     teamSize: 2,
     names: {
@@ -1333,6 +1445,7 @@
     dragOffset: { x: 0, y: 0 },
     aimPos: { x: 0, y: 0 },
     // cpu turn state
+    lastPlayerCapId: null,
     cpu: {
       stage: 'idle', // 'idle' | 'thinking' | 'telegraph'
       timer: 0,
@@ -1358,6 +1471,14 @@
   const ctx = canvas.getContext('2d');
 
   const cpuPanel = document.getElementById('cpu-panel');
+  const ftGenjiSub = document.getElementById('ft-genji-sub');
+  const ftHeikeSub = document.getElementById('ft-heike-sub');
+  const diceModal = document.getElementById('dice-modal');
+  const diceCube = document.getElementById('dice-cube');
+  const diceKanji = document.getElementById('dice-kanji');
+  const diceSub = document.getElementById('dice-sub');
+  const diceResultText = document.getElementById('dice-result-text');
+  const diceHint = document.getElementById('dice-hint');
   const teamPanel = document.getElementById('team-panel');
   const teamInputs = document.getElementById('team-inputs');
   const timePanel = document.getElementById('time-panel');
@@ -1509,10 +1630,17 @@
     config.mode = val;
     cpuPanel.classList.toggle('hidden', val !== 'cpu');
     teamPanel.classList.toggle('hidden', val !== 'team');
+    if (val === 'cpu') {
+      ftGenjiSub.textContent = 'あなたが先に打つ';
+      ftHeikeSub.textContent = 'CPUが先に打つ';
+    } else {
+      ftGenjiSub.textContent = '源氏からスタート';
+      ftHeikeSub.textContent = '平家からスタート';
+    }
   });
 
-  bindChoiceGroup('cpu-order-choices', val => {
-    config.cpuOrder = val;
+  bindChoiceGroup('first-turn-choices', val => {
+    config.firstTurn = val;
   });
 
   bindChoiceGroup('cpu-level-choices', val => {
@@ -1779,11 +1907,13 @@
     state.confetti = [];
     state.dragCap = null;
     state.activePointerId = null;
+    state.lastPlayerCapId = null;
     state.cpu.stage = 'idle';
     state.cpu.timer = 0;
     state.cpu.duration = 0;
     state.cpu.plan = null;
     canvas.classList.remove('cpu-turn');
+    cancelDiceRoll();
   }
 
   function enterPlacement(useDefault = true) {
@@ -1836,6 +1966,78 @@
     }
   }
 
+  let diceRollTimer = null;
+  let diceCloseTimer = null;
+  let diceOnFinish = null;
+
+  function cancelDiceRoll() {
+    clearTimeout(diceRollTimer);
+    clearTimeout(diceCloseTimer);
+    diceRollTimer = null;
+    diceCloseTimer = null;
+    diceOnFinish = null;
+    diceModal.classList.add('hidden');
+  }
+
+  function setDiceFace(faction) {
+    diceCube.classList.toggle('genji', faction === 'genji');
+    diceCube.classList.toggle('heike', faction === 'heike');
+    diceKanji.textContent = faction === 'genji' ? '源' : '平';
+    diceSub.textContent = faction === 'genji' ? '源氏（白）' : '平家（赤）';
+  }
+
+  function rollFirstTurnDice(onDone) {
+    cancelDiceRoll();
+    state.phase = 'dice';
+    const winner = Math.random() < 0.5 ? 'genji' : 'heike';
+    let face = Math.random() < 0.5 ? 'genji' : 'heike';
+    setDiceFace(face);
+    diceCube.classList.remove('landed');
+    diceCube.classList.add('rolling');
+    diceResultText.textContent = 'コロコロ…';
+    diceResultText.className = 'dice-result-text';
+    diceHint.textContent = 'どちらが出るかな？';
+    diceModal.classList.remove('hidden');
+
+    const totalTicks = 13;
+    let tick = 0;
+    const step = () => {
+      tick++;
+      face = tick === totalTicks ? winner : otherFaction(face);
+      setDiceFace(face);
+      if (tick < totalTicks) {
+        sfx.clack(0.22);
+        const delay = 55 + tick * tick * 1.1; // smooth deceleration
+        diceRollTimer = setTimeout(step, delay);
+      } else {
+        diceCube.classList.remove('rolling');
+        diceCube.classList.add('landed');
+        sfx.drop(50);
+        const name = getCurrentPlayerName(winner);
+        diceResultText.textContent = `${winner === 'genji' ? '源氏（白）' : '平家（赤）'}が出た！`;
+        diceResultText.className = `dice-result-text ${winner}`;
+        diceHint.textContent = `先攻は ${name}！ クリックですぐ開始`;
+        const finish = () => {
+          const cb = diceOnFinish;
+          cancelDiceRoll();
+          if (cb) cb(winner);
+        };
+        diceOnFinish = onDone;
+        diceCloseTimer = setTimeout(finish, 1050);
+      }
+    };
+    diceRollTimer = setTimeout(step, 60);
+  }
+
+  diceModal.addEventListener('click', () => {
+    if (diceOnFinish) {
+      const winner = diceCube.classList.contains('genji') ? 'genji' : 'heike';
+      const cb = diceOnFinish;
+      cancelDiceRoll();
+      cb(winner);
+    }
+  });
+
   function startMatch(fromSnapshot = false) {
     sfx.ensure();
     resultModal.classList.add('hidden');
@@ -1847,13 +2049,22 @@
       resolvePlacementOverlaps('heike', null, 20);
       saveSnapshot();
     }
-    state.turn = isCpuMode() && config.cpuOrder === 'second' ? 'heike' : 'genji';
     placementControls.classList.add('hidden');
     battleControls.classList.remove('hidden');
     timerBox.classList.toggle('hidden', config.rule !== 'time');
     timerBox.classList.remove('urgent');
     timerBox.textContent = formatTime(state.timeLeft);
-    beginTurn(true);
+
+    if (config.firstTurn === 'dice') {
+      updateHUD();
+      rollFirstTurnDice(winner => {
+        state.turn = winner;
+        beginTurn(true);
+      });
+    } else {
+      state.turn = config.firstTurn;
+      beginTurn(true);
+    }
   }
 
   function advanceTurn() {
@@ -2014,11 +2225,23 @@
       turnBadge.className = `turn-badge ${state.turn}`;
       turnSub.textContent = config.mode === 'team' ? `プレイヤー：${getCurrentPlayerName(state.turn)}` : 'キャップをひっぱってはなそう';
       battleHint.textContent = `${getCurrentPlayerName(state.turn)}のばん：自分のキャップをうしろへひっぱってはなそう！（少しだけひくとキャンセル）`;
+    } else if (state.phase === 'dice') {
+      turnBadge.textContent = '🎲 サイコロ中';
+      turnBadge.className = 'turn-badge place';
+      turnSub.textContent = '先攻をきめています…';
+      battleHint.textContent = 'サイコロで先攻をきめています…';
     } else if (state.phase === 'cpu') {
       turnBadge.textContent = '🤖 平家CPUのばん';
       turnBadge.className = 'turn-badge heike';
       if (state.cpu.stage === 'telegraph') {
-        turnSub.textContent = 'ねらいをさだめた！';
+        const intent = state.cpu.plan && state.cpu.plan.intent;
+        turnSub.textContent = intent === 'evade'
+          ? '💨 まといをにがす！'
+          : intent === 'block'
+          ? '🛡 まもりをかためる！'
+          : intent === 'intercept'
+          ? '⚔ あぶない敵をむかえうつ！'
+          : '⚔ ねらいをさだめた！';
         battleHint.textContent = '🤖 CPUがはじきます…';
       } else {
         turnSub.textContent = '考え中...';
@@ -2120,6 +2343,7 @@
         const speed = MIN_SPEED + power * (MAX_SPEED - MIN_SPEED);
         cap.vx = (dx / dist) * speed;
         cap.vy = (dy / dist) * speed;
+        if (cap.faction === 'genji') state.lastPlayerCapId = cap.id;
         sfx.flick(power);
         state.phase = 'moving';
         updateHUD();
@@ -2748,8 +2972,8 @@
       const plan = state.cpu.plan;
       const elapsed = Math.max(0, state.cpu.duration - state.cpu.timer);
       const ease = Math.min(1, elapsed / 0.14);
-      const ax = plan.cap.x + (plan.aimX - plan.cap.x) * (0.35 + 0.65 * ease);
-      const ay = plan.cap.y + (plan.aimY - plan.cap.y) * (0.35 + 0.65 * ease);
+      const ax = plan.cap.x + (plan.aimX - plan.cap.x) * (0.48 + 0.52 * ease);
+      const ay = plan.cap.y + (plan.aimY - plan.cap.y) * (0.48 + 0.52 * ease);
       drawAimGuide(plan.cap, { x: ax, y: ay }, { alpha: 0.48, isCpu: true });
     }
   }
@@ -2769,6 +2993,105 @@
     if (m === dr) return { x: 1, y: 0 };
     if (m === dt) return { x: 0, y: -1 };
     return { x: 0, y: 1 };
+  }
+
+  function rayDistToWall(x, y, dx, dy) {
+    let t = Infinity;
+    if (dx > 0.0001) t = Math.min(t, (config.fieldW - x) / dx);
+    else if (dx < -0.0001) t = Math.min(t, -x / dx);
+    if (dy > 0.0001) t = Math.min(t, (config.fieldH - y) / dy);
+    else if (dy < -0.0001) t = Math.min(t, -y / dy);
+    return t;
+  }
+
+  function speedForDistance(targetDist) {
+    const fric = FRICTION_PRESETS[config.friction];
+    const k = fric.drag;
+    const c = fric.coulomb;
+    let lo = MIN_SPEED;
+    let hi = MAX_SPEED;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) * 0.5;
+      const d = mid / k - (c / (k * k)) * Math.log(1 + (k * mid) / c);
+      if (d < targetDist) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) * 0.5;
+  }
+
+  function powerForDistance(targetDist) {
+    const sp = speedForDistance(Math.max(10, targetDist));
+    return clamp((sp - MIN_SPEED) / (MAX_SPEED - MIN_SPEED), 0.16, 1.0);
+  }
+
+  function isLineBlocked(caps, a, b, padFactor = 0.78) {
+    const abx = b.x - a.x;
+    const aby = b.y - a.y;
+    const abLenSq = abx * abx + aby * aby;
+    if (abLenSq < 1) return false;
+    for (let i = 0; i < caps.length; i++) {
+      const o = caps[i];
+      if (o.out || o.id === a.id || o.id === b.id) continue;
+      const t = ((o.x - a.x) * abx + (o.y - a.y) * aby) / abLenSq;
+      if (t <= 0.03 || t >= 0.97) continue;
+      const px = a.x + abx * t;
+      const py = a.y + aby * t;
+      const minD = o.r + a.r * padFactor;
+      const dx = o.x - px;
+      const dy = o.y - py;
+      if (dx * dx + dy * dy < minD * minD) return true;
+    }
+    return false;
+  }
+
+  function computeVipThreat(caps, vip, enemies, lastEnemyId) {
+    if (!vip || vip.out) return 0;
+    const edgeD = distToNearestEdge(vip.x, vip.y);
+    let threat = 0;
+    // Border proximity danger (steep near the white border)
+    if (edgeD < 155) {
+      const r = (155 - edgeD) / 155;
+      threat += r * r * 260;
+    }
+    const ed = nearestEdgeDir(vip.x, vip.y);
+    for (let i = 0; i < enemies.length; i++) {
+      const e = enemies[i];
+      if (e.out) continue;
+      const dx = vip.x - e.x;
+      const dy = vip.y - e.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 1) continue;
+      const nx = dx / d;
+      const ny = dy / d;
+      const blocked = isLineBlocked(caps, e, vip, 0.72);
+      const prox = clamp(1 - d / 820, 0.14, 1.0);
+      const stalker = e.id === lastEnemyId ? 1.45 : 1.0;
+      if (!blocked) {
+        const align = Math.max(0, nx * ed.x + ny * ed.y);
+        const wallD = rayDistToWall(vip.x, vip.y, nx, ny);
+        const knock = 26000 / (wallD + 85);
+        threat += (85 + align * 135 + knock) * prox * stalker;
+      } else if (d < 185) {
+        threat += 26 * prox * stalker;
+      }
+    }
+    return threat;
+  }
+
+  function assessDefenseThreat(caps, faction, lastEnemyId) {
+    const enemyFaction = otherFaction(faction);
+    const enemies = caps.filter(c => !c.out && c.faction === enemyFaction);
+    let matoi = null;
+    let large = null;
+    for (const c of caps) {
+      if (c.out || c.faction !== faction) continue;
+      const tid = c.typeId || c.type.id;
+      if (tid === 'matoi') matoi = c;
+      else if (tid === 'large') large = c;
+    }
+    const matoiThreat = computeVipThreat(caps, matoi, enemies, lastEnemyId);
+    const largeThreat = computeVipThreat(caps, large, enemies, lastEnemyId);
+    return { matoiThreat, largeThreat, total: matoiThreat + largeThreat * 0.35 };
   }
 
   function simulateCpuShot(shooterId, vx, vy) {
@@ -2795,7 +3118,7 @@
     const sub = 2;
     const subDt = stepDt / sub;
     const expFactor = Math.exp(-fric.drag * subDt);
-    const maxSteps = 95;
+    const maxSteps = 90;
 
     for (let step = 0; step < maxSteps; step++) {
       for (let s = 0; s < sub; s++) {
@@ -2875,13 +3198,14 @@
     return { sim, hitEnemy };
   }
 
-  function evaluateCpuSim(result, shooter) {
+  function evaluateCpuSim(result, shooter, intent, baseDefense) {
     const level = config.cpuLevel;
     const isMatoiRule = config.rule === 'matoi';
     const { sim, hitEnemy } = result;
     const typeVal = { matoi: 140, large: 65, medium: 20, small: 6 };
 
-    let score = hitEnemy ? 8 : -15;
+    const isDefensiveMove = intent === 'block' || intent === 'evade';
+    let score = hitEnemy ? 10 : (isDefensiveMove ? 0 : -18);
     let enemyMatoiOut = false;
     let ownMatoiOut = false;
 
@@ -2895,31 +3219,47 @@
           const endEdge = distToNearestEdge(c.x, c.y);
           const pushed = c.initEdge - endEdge;
           if (pushed > 4) {
-            const w = level === 'hard' ? (typeVal[c.typeId] * 0.018) : level === 'normal' ? (0.45 + typeVal[c.typeId] * 0.008) : 0.12;
+            const w = level === 'hard' ? (typeVal[c.typeId] * 0.02) : level === 'normal' ? (0.45 + typeVal[c.typeId] * 0.008) : 0.12;
             score += pushed * w;
           }
         }
       } else {
         if (c.out) {
           if (c.typeId === 'matoi') ownMatoiOut = true;
-          const selfMult = level === 'hard' ? 5.2 : level === 'normal' ? 3.2 : 0.65;
-          const bigExtra = (c.typeId === 'matoi' || c.typeId === 'large') ? (level === 'hard' ? 180 : 90) : 0;
+          const selfMult = level === 'hard' ? 5.4 : level === 'normal' ? 3.2 : 0.65;
+          const bigExtra = (c.typeId === 'matoi' || c.typeId === 'large') ? (level === 'hard' ? 220 : 95) : 0;
           score -= typeVal[c.typeId] * selfMult + bigExtra;
-        } else if (level === 'hard' && (c.typeId === 'matoi' || c.typeId === 'large')) {
-          const endEdge = distToNearestEdge(c.x, c.y);
-          if (endEdge < 55) score -= (55 - endEdge) * (c.typeId === 'matoi' ? 1.8 : 0.8);
         }
       }
     }
 
+    // Immediate win / loss checks
     if (isMatoiRule) {
       if (enemyMatoiOut && !ownMatoiOut) score += level === 'easy' ? 1800 : 12000;
       else if (ownMatoiOut && !enemyMatoiOut) score -= level === 'easy' ? 900 : 14000;
       else if (enemyMatoiOut && ownMatoiOut) score -= level === 'easy' ? 0 : 1000;
     }
 
-    // Prefer not risking Matoi as the shooter when another cap works similarly well
-    if (shooter.type.id === 'matoi' && level !== 'easy') score -= level === 'hard' ? 22 : 10;
+    // Defense awareness: reward reducing danger to our Matoi & Large (intercept, block, or evade)
+    if (level !== 'easy') {
+      const afterDefense = assessDefenseThreat(sim, 'heike', state.lastPlayerCapId);
+      const threatDelta = baseDefense.total - afterDefense.total;
+      const defWeight = level === 'hard'
+        ? (isMatoiRule ? 1.75 : 0.95)
+        : (isMatoiRule ? 0.78 : 0.42);
+      score += threatDelta * defWeight;
+
+      // On hard, also reward creating pressure on the opponent's Matoi
+      if (level === 'hard' && isMatoiRule) {
+        const enemyPressure = assessDefenseThreat(sim, 'genji', shooter.id).matoiThreat;
+        score += enemyPressure * 0.18;
+      }
+    }
+
+    // Only penalize using Matoi as a shooter when it is NOT currently in danger
+    if (shooter.type.id === 'matoi' && level !== 'easy' && baseDefense.matoiThreat < 140) {
+      score -= level === 'hard' ? 24 : 10;
+    }
     return score;
   }
 
@@ -2930,8 +3270,113 @@
 
     const level = config.cpuLevel;
     const isMatoiRule = config.rule === 'matoi';
+    const ownMatoi = mine.find(c => c.type.id === 'matoi') || null;
+    const ownLarge = mine.find(c => c.type.id === 'large') || null;
+    const baseDefense = assessDefenseThreat(state.caps, 'heike', state.lastPlayerCapId);
 
-    // Rank enemy targets by relevance
+    const candidates = [];
+    const shuffledMine = mine.slice().sort(() => Math.random() - 0.5);
+
+    // ---- 1. Identify enemies threatening our Matoi (clear line of sight / close / stalker) ----
+    const threateningEnemies = [];
+    if (ownMatoi && level !== 'easy') {
+      for (const e of enemies) {
+        const d = Math.hypot(ownMatoi.x - e.x, ownMatoi.y - e.y);
+        const blocked = isLineBlocked(state.caps, e, ownMatoi, 0.72);
+        const stalker = e.id === state.lastPlayerCapId ? 1.5 : 1.0;
+        const urgency = ((blocked ? 25 : 160) / (d + 80)) * stalker;
+        if (!blocked || d < 220) threateningEnemies.push({ enemy: e, blocked, d, urgency });
+      }
+      threateningEnemies.sort((a, b) => b.urgency - a.urgency);
+    }
+
+    // ---- 2. Intercept candidates (knock away the enemy threatening our Matoi) ----
+    if (level !== 'easy' && threateningEnemies.length > 0 && baseDefense.matoiThreat > 85) {
+      const topThreats = threateningEnemies.slice(0, 2);
+      for (const th of topThreats) {
+        const target = th.enemy;
+        const near = shuffledMine
+          .filter(c => c.type.id !== 'matoi' || baseDefense.matoiThreat < 140)
+          .sort((a, b) => Math.hypot(a.x - target.x, a.y - target.y) - Math.hypot(b.x - target.x, b.y - target.y))
+          .slice(0, 3);
+        for (const shooter of near) {
+          const dx = target.x - shooter.x;
+          const dy = target.y - shooter.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 1) continue;
+          const angle = Math.atan2(dy, dx);
+          const p = clamp(0.68 + dist / 850, 0.62, 1.0);
+          candidates.push({ shooter, angle, power: p, intent: 'intercept' });
+          // Slight sideways deflection so we don't accidentally knock it into our own Matoi
+          if (level === 'hard') {
+            const ed = nearestEdgeDir(target.x, target.y);
+            if (ed.x * (dx / dist) + ed.y * (dy / dist) > 0.15) {
+              const gx = target.x - ed.x * (shooter.r + target.r);
+              const gy = target.y - ed.y * (shooter.r + target.r);
+              candidates.push({ shooter, angle: Math.atan2(gy - shooter.y, gx - shooter.x), power: p, intent: 'intercept' });
+            }
+          }
+        }
+      }
+    }
+
+    // ---- 3. Block / Guard candidates (slide a small/medium cap between threat and Matoi) ----
+    if (ownMatoi && level !== 'easy' && baseDefense.matoiThreat > 95) {
+      const blockers = mine.filter(c => c.type.id === 'small' || c.type.id === 'medium');
+      const unblocked = threateningEnemies.filter(t => !t.blocked).slice(0, level === 'hard' ? 2 : 1);
+      for (const th of unblocked) {
+        const e = th.enemy;
+        const dx = e.x - ownMatoi.x;
+        const dy = e.y - ownMatoi.y;
+        const d = Math.hypot(dx, dy);
+        if (d < ownMatoi.r + e.r + 42) continue;
+        const offsets = level === 'hard' ? [ownMatoi.r + 42, ownMatoi.r + 82] : [ownMatoi.r + 56];
+        for (const off of offsets) {
+          if (off >= d - e.r - 18) continue;
+          const gx = clamp(ownMatoi.x + (dx / d) * off, 40, config.fieldW - 40);
+          const gy = clamp(ownMatoi.y + (dy / d) * off, 40, config.fieldH - 40);
+          const nearBlockers = blockers
+            .slice()
+            .sort((a, b) => Math.hypot(a.x - gx, a.y - gy) - Math.hypot(b.x - gx, b.y - gy))
+            .slice(0, 2);
+          for (const shooter of nearBlockers) {
+            const sd = Math.hypot(gx - shooter.x, gy - shooter.y);
+            if (sd < 28) continue;
+            const angle = Math.atan2(gy - shooter.y, gx - shooter.x);
+            candidates.push({ shooter, angle, power: powerForDistance(sd), intent: 'block' });
+          }
+        }
+      }
+    }
+
+    // ---- 4. Evade / Escape candidates (move Matoi/Large away from border & threat) ----
+    const addEvadeCandidates = (vip, threatVal) => {
+      if (!vip) return;
+      const edgeD = distToNearestEdge(vip.x, vip.y);
+      if (edgeD >= 150 && threatVal < 130) return;
+      // Primary safe direction: toward interior center (slightly biased to own half)
+      const safeX = config.fieldW * 0.56;
+      const safeY = config.fieldH * 0.50;
+      const baseAngle = Math.atan2(safeY - vip.y, safeX - vip.x);
+      const angles = level === 'hard'
+        ? [baseAngle, baseAngle - 0.55, baseAngle + 0.55, baseAngle - 1.15, baseAngle + 1.15]
+        : [baseAngle, baseAngle - 0.7, baseAngle + 0.7];
+      const dists = level === 'hard' ? [110, 190] : [135];
+      for (const a of angles) {
+        for (const dist of dists) {
+          const tx = vip.x + Math.cos(a) * dist;
+          const ty = vip.y + Math.sin(a) * dist;
+          if (tx < 75 || tx > config.fieldW - 75 || ty < 75 || ty > config.fieldH - 75) continue;
+          candidates.push({ shooter: vip, angle: a, power: powerForDistance(dist), intent: 'evade' });
+        }
+      }
+    };
+    if (level !== 'easy') {
+      addEvadeCandidates(ownMatoi, baseDefense.matoiThreat);
+      if (level === 'hard') addEvadeCandidates(ownLarge, baseDefense.largeThreat);
+    }
+
+    // ---- 5. Attack candidates (knock out high-value / edge-close enemies) ----
     const rankedEnemies = enemies.slice().sort((a, b) => {
       const ea = distToNearestEdge(a.x, a.y);
       const eb = distToNearestEdge(b.x, b.y);
@@ -2944,53 +3389,51 @@
       return Math.random() - 0.5;
     }).slice(0, Math.min(enemies.length, 6));
 
-    // Build ~28-36 candidate shots
-    const candidates = [];
-    const shuffledMine = mine.slice().sort(() => Math.random() - 0.5);
-    const maxCandidates = 36;
-
+    let attackCount = 0;
+    const maxAttack = level === 'hard' ? 28 : 26;
     for (const target of rankedEnemies) {
-      // Pick closest 3 shooters to this target (plus 1 heavier cap if available)
       const near = shuffledMine.slice().sort((a, b) =>
         Math.hypot(a.x - target.x, a.y - target.y) - Math.hypot(b.x - target.x, b.y - target.y)
-      );
-      const pick = near.slice(0, 3);
-      for (const shooter of pick) {
-        if (candidates.length >= maxCandidates) break;
+      ).slice(0, 3);
+      for (const shooter of near) {
+        if (attackCount >= maxAttack) break;
         const dx = target.x - shooter.x;
         const dy = target.y - shooter.y;
         const dist = Math.hypot(dx, dy);
         if (dist < 1) continue;
         const dirX = dx / dist;
         const dirY = dy / dist;
-
-        // Direct shot
         const baseAngle = Math.atan2(dy, dx);
         const edgeD = distToNearestEdge(target.x, target.y);
         const powerStrong = clamp(0.62 + (dist + edgeD * 0.4) / 900, 0.55, 1.0);
-        candidates.push({ shooter, angle: baseAngle, power: powerStrong });
+        candidates.push({ shooter, angle: baseAngle, power: powerStrong, intent: 'attack' });
+        attackCount++;
 
-        // Cut shot toward nearest white border (if geometrically feasible)
-        if (candidates.length < maxCandidates && level !== 'easy') {
+        if (attackCount < maxAttack && level !== 'easy') {
           const ed = nearestEdgeDir(target.x, target.y);
           if (ed.x * dirX + ed.y * dirY > 0.25) {
             const gx = target.x - ed.x * (shooter.r + target.r);
             const gy = target.y - ed.y * (shooter.r + target.r);
             const cutAngle = Math.atan2(gy - shooter.y, gx - shooter.x);
-            candidates.push({ shooter, angle: cutAngle, power: Math.min(1.0, powerStrong + 0.08) });
+            candidates.push({ shooter, angle: cutAngle, power: Math.min(1.0, powerStrong + 0.08), intent: 'attack' });
+            attackCount++;
+          } else if (level === 'hard' && powerStrong > 0.72) {
+            // Controlled shot to avoid self-KO while still knocking target off
+            candidates.push({ shooter, angle: baseAngle, power: Math.max(0.5, powerStrong - 0.22), intent: 'attack' });
+            attackCount++;
           }
         }
       }
-      if (candidates.length >= maxCandidates) break;
+      if (attackCount >= maxAttack) break;
     }
 
-    // Evaluate each candidate with lightweight physics sim
+    // Evaluate all candidates with lightweight physics sim
     const scored = candidates.map(cand => {
       const speed = MIN_SPEED + cand.power * (MAX_SPEED - MIN_SPEED);
       const vx = Math.cos(cand.angle) * speed;
       const vy = Math.sin(cand.angle) * speed;
       const res = simulateCpuShot(cand.shooter.id, vx, vy);
-      return { ...cand, score: evaluateCpuSim(res, cand.shooter) };
+      return { ...cand, score: evaluateCpuSim(res, cand.shooter, cand.intent, baseDefense) };
     });
 
     scored.sort((a, b) => b.score - a.score);
@@ -3000,12 +3443,13 @@
 
     // Apply difficulty-based random jitter to angle and power
     const finalAngle = chosen.angle + (Math.random() * 2 - 1) * cfg.angleErr;
-    const finalPower = clamp(chosen.power + (Math.random() * 2 - 1) * cfg.powerErr, 0.22, 1.0);
+    const finalPower = clamp(chosen.power + (Math.random() * 2 - 1) * cfg.powerErr, 0.18, 1.0);
     const pullDist = MIN_PULL + finalPower * (MAX_PULL - MIN_PULL);
     const finalSpeed = MIN_SPEED + finalPower * (MAX_SPEED - MIN_SPEED);
 
     return {
-      cap: chosen.cap || chosen.shooter,
+      cap: chosen.shooter,
+      intent: chosen.intent,
       aimX: chosen.shooter.x - Math.cos(finalAngle) * pullDist,
       aimY: chosen.shooter.y - Math.sin(finalAngle) * pullDist,
       vx: Math.cos(finalAngle) * finalSpeed,
@@ -3130,6 +3574,7 @@
     state.cpu.stage = 'idle';
     state.cpu.plan = null;
     canvas.classList.remove('cpu-turn');
+    cancelDiceRoll();
     resultModal.classList.add('hidden');
     gameScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
@@ -3142,6 +3587,7 @@
     state.cpu.stage = 'idle';
     state.cpu.plan = null;
     canvas.classList.remove('cpu-turn');
+    cancelDiceRoll();
     resultModal.classList.add('hidden');
     gameScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
