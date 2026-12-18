@@ -1014,11 +1014,11 @@
     <div class="card">
       <h2 class="card-title"><span class="icon">👥</span><ruby>対戦<rt>たいせん</rt></ruby>けいしき</h2>
       <div class="choice-row" id="mode-choices">
-        <button type="button" class="choice-btn active" data-value="1v1">
+        <button type="button" class="choice-btn" data-value="1v1">
           <span class="c-main">1対1（個人戦）</span>
           <span class="c-sub">2人でこうごに勝負</span>
         </button>
-        <button type="button" class="choice-btn" data-value="cpu">
+        <button type="button" class="choice-btn active" data-value="cpu">
           <span class="c-main">1人 vs CPU</span>
           <span class="c-sub">源氏 vs 平家CPU</span>
         </button>
@@ -1030,21 +1030,21 @@
       <div class="sub-panel">
         <div class="sub-label">先攻（てばん）のきめかた</div>
         <div class="choice-row" id="first-turn-choices">
-          <button type="button" class="choice-btn active" data-value="genji">
+          <button type="button" class="choice-btn" data-value="genji">
             <span class="c-main" id="ft-genji-main">源氏（白）</span>
-            <span class="c-sub" id="ft-genji-sub">源氏からスタート</span>
+            <span class="c-sub" id="ft-genji-sub">あなたが先に打つ</span>
           </button>
-          <button type="button" class="choice-btn" data-value="dice">
+          <button type="button" class="choice-btn active" data-value="dice">
             <span class="c-main">🎲 サイコロ</span>
             <span class="c-sub">ランダムできめる</span>
           </button>
           <button type="button" class="choice-btn" data-value="heike">
             <span class="c-main" id="ft-heike-main">平家（赤）</span>
-            <span class="c-sub" id="ft-heike-sub">平家からスタート</span>
+            <span class="c-sub" id="ft-heike-sub">CPUが先に打つ</span>
           </button>
         </div>
       </div>
-      <div id="cpu-panel" class="sub-panel hidden">
+      <div id="cpu-panel" class="sub-panel">
         <div class="sub-label">CPUのつよさ（あなた：源氏 ／ CPU：平家）</div>
         <div class="choice-row" id="cpu-level-choices">
           <button type="button" class="choice-btn" data-value="easy">
@@ -1413,8 +1413,8 @@
 
   /* ==================== STATE ==================== */
   const config = {
-    mode: '1v1',
-    firstTurn: 'genji', // 'genji' | 'heike' | 'dice'
+    mode: 'cpu',
+    firstTurn: 'dice', // 'genji' | 'heike' | 'dice'
     cpuLevel: 'normal', // 'easy' | 'normal' | 'hard'
     teamSize: 2,
     names: {
