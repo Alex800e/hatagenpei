@@ -535,6 +535,95 @@
     color: var(--ink-soft);
   }
 
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px dashed var(--line);
+  }
+  .card-title-row .card-title {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .cap-custom-panel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #f7f1e3;
+    border: 1.5px dashed var(--gold);
+    border-radius: 12px;
+  }
+  .cap-custom-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .cap-custom-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cap-stepper {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .cap-stepper .st-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .cap-stepper .st-ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .st-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background: #faf5e8;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .st-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fff4d2;
+  }
+  .st-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .st-val {
+    min-width: 30px;
+    font-size: 15px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-custom-foot {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+
   .start-area {
     margin: 2px 0 16px;
     text-align: center;
@@ -1177,16 +1266,16 @@
     <div class="card">
       <h2 class="card-title"><span class="icon">🏆</span><ruby>勝利<rt>しょうり</rt></ruby>ルール</h2>
       <div class="choice-row" id="rule-choices">
-        <button type="button" class="choice-btn active" data-value="matoi">
+        <button type="button" class="choice-btn" data-value="matoi">
           <span class="c-main"><ruby>纏<rt>まとい</rt></ruby>をとったら勝ち</span>
           <span class="c-sub">100点キャップ先取</span>
         </button>
-        <button type="button" class="choice-btn" data-value="time">
+        <button type="button" class="choice-btn active" data-value="time">
           <span class="c-main">じかんの合計点</span>
           <span class="c-sub">おわった時の点数勝負</span>
         </button>
       </div>
-      <div id="time-panel" class="sub-panel hidden">
+      <div id="time-panel" class="sub-panel">
         <div class="choice-row" id="time-choices">
           <button type="button" class="choice-btn" data-value="60"><span class="c-main">60秒</span><span class="c-sub">さくっと</span></button>
           <button type="button" class="choice-btn active" data-value="120"><span class="c-main">120秒</span><span class="c-sub">おすすめ</span></button>
@@ -1241,8 +1330,18 @@
 
     <!-- Cap Legend -->
     <div class="card full">
-      <h2 class="card-title"><span class="icon">🧢</span>キャップのしゅるい（各チーム17こ・合計210点）</h2>
+      <div class="card-title-row">
+        <h2 class="card-title"><span class="icon">🧢</span><span id="cap-summary-text">キャップのしゅるい（各チーム17こ・合計210点）</span></h2>
+        <button type="button" class="mini-btn" id="btn-toggle-cap-custom">⚙ 個数をカスタム</button>
+      </div>
       <div class="legend-grid" id="legend-grid"></div>
+      <div class="cap-custom-panel hidden" id="cap-custom-panel">
+        <div class="cap-custom-grid" id="cap-custom-grid"></div>
+        <div class="cap-custom-foot">
+          <span id="cap-custom-note">※ 各チーム合計 1〜25こ まで設定できます（標準：17こ）</span>
+          <button type="button" class="mini-btn" id="btn-reset-cap-counts">↺ 標準にもどす（17こ）</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1541,12 +1640,17 @@
       genji: ['げんじ1', 'げんじ2', 'げんじ3', 'げんじ4'],
       heike: ['へいけ1', 'へいけ2', 'へいけ3', 'へいけ4'],
     },
-    rule: 'matoi',
+    rule: 'time',
     timeLimit: 120,
     friction: 'medium',
     fieldW: 900,
     fieldH: 520,
+    capCounts: { matoi: 1, large: 1, medium: 5, small: 10 },
   };
+
+  const DEFAULT_CAP_COUNTS = { matoi: 1, large: 1, medium: 5, small: 10 };
+  const CAP_LIMITS = { matoi: 3, large: 5, medium: 10, small: 15 };
+  const MAX_TOTAL_CAPS = 25;
 
   const state = {
     phase: 'setup', // 'setup' | 'place' | 'aim' | 'cpu' | 'moving' | 'gameover'
@@ -1608,6 +1712,11 @@
   const fieldHVal = document.getElementById('field-h-val');
   const sizePreview = document.getElementById('size-preview');
   const legendGrid = document.getElementById('legend-grid');
+  const capSummaryText = document.getElementById('cap-summary-text');
+  const btnToggleCapCustom = document.getElementById('btn-toggle-cap-custom');
+  const capCustomPanel = document.getElementById('cap-custom-panel');
+  const capCustomGrid = document.getElementById('cap-custom-grid');
+  const btnResetCapCounts = document.getElementById('btn-reset-cap-counts');
 
   const hudGenji = document.getElementById('hud-genji');
   const hudHeike = document.getElementById('hud-heike');
@@ -1718,9 +1827,21 @@
     sizePreview.style.height = `${Math.round(h * scale)}px`;
   }
 
+  function getTotalCapCount() {
+    return CAP_TYPES.reduce((sum, t) => sum + config.capCounts[t.id], 0);
+  }
+
+  function getTotalCapPoints() {
+    return CAP_TYPES.reduce((sum, t) => sum + config.capCounts[t.id] * t.points, 0);
+  }
+
   function renderLegend() {
+    const totalCount = getTotalCapCount();
+    const totalPts = getTotalCapPoints();
+    capSummaryText.textContent = `キャップのしゅるい（各チーム${totalCount}こ・合計${totalPts}点）`;
     legendGrid.innerHTML = '';
     CAP_TYPES.forEach(t => {
+      const cnt = config.capCounts[t.id];
       const item = document.createElement('div');
       item.className = 'legend-item';
       const mini = document.createElement('canvas');
@@ -1739,12 +1860,75 @@
       });
       const info = document.createElement('div');
       info.className = 'l-info';
-      info.innerHTML = `<div class="l-name"><ruby>${t.name}<rt>${t.ruby}</rt></ruby></div><div class="l-meta"><strong>${t.points}点</strong> × ${t.count}こ</div>`;
+      info.innerHTML = `<div class="l-name"><ruby>${t.name}<rt>${t.ruby}</rt></ruby></div><div class="l-meta"><strong>${t.points}点</strong> × ${cnt}こ</div>`;
       item.appendChild(mini);
       item.appendChild(info);
       legendGrid.appendChild(item);
     });
   }
+
+  function renderCapCustomControls() {
+    const total = getTotalCapCount();
+    capCustomGrid.innerHTML = '';
+    CAP_TYPES.forEach(t => {
+      const cnt = config.capCounts[t.id];
+      const minVal = (t.id === 'matoi' && config.rule === 'matoi') ? 1 : 0;
+      const maxVal = CAP_LIMITS[t.id];
+      const box = document.createElement('div');
+      box.className = 'cap-stepper';
+      const label = document.createElement('div');
+      label.className = 'st-name';
+      label.textContent = `${t.name}（${t.points}点）`;
+      const ctrl = document.createElement('div');
+      ctrl.className = 'st-ctrl';
+
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.className = 'st-btn';
+      minus.textContent = '−';
+      minus.disabled = cnt <= minVal || total <= 1;
+      minus.addEventListener('click', () => {
+        if (config.capCounts[t.id] > minVal && getTotalCapCount() > 1) {
+          config.capCounts[t.id]--;
+          renderLegend();
+          renderCapCustomControls();
+        }
+      });
+
+      const val = document.createElement('span');
+      val.className = 'st-val';
+      val.textContent = `${cnt}`;
+
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'st-btn';
+      plus.textContent = '＋';
+      plus.disabled = cnt >= maxVal || total >= MAX_TOTAL_CAPS;
+      plus.addEventListener('click', () => {
+        if (config.capCounts[t.id] < maxVal && getTotalCapCount() < MAX_TOTAL_CAPS) {
+          config.capCounts[t.id]++;
+          renderLegend();
+          renderCapCustomControls();
+        }
+      });
+
+      ctrl.append(minus, val, plus);
+      box.append(label, ctrl);
+      capCustomGrid.appendChild(box);
+    });
+  }
+
+  btnToggleCapCustom.addEventListener('click', () => {
+    const opening = capCustomPanel.classList.toggle('hidden') === false;
+    btnToggleCapCustom.textContent = opening ? '✕ カスタムをとじる' : '⚙ 個数をカスタム';
+    if (opening) renderCapCustomControls();
+  });
+
+  btnResetCapCounts.addEventListener('click', () => {
+    config.capCounts = { ...DEFAULT_CAP_COUNTS };
+    renderLegend();
+    renderCapCustomControls();
+  });
 
   bindChoiceGroup('mode-choices', val => {
     config.mode = val;
@@ -1775,6 +1959,11 @@
   bindChoiceGroup('rule-choices', val => {
     config.rule = val;
     timePanel.classList.toggle('hidden', val !== 'time');
+    if (val === 'matoi' && config.capCounts.matoi < 1) {
+      config.capCounts.matoi = 1;
+      renderLegend();
+    }
+    if (!capCustomPanel.classList.contains('hidden')) renderCapCustomControls();
   });
 
   bindChoiceGroup('time-choices', val => {
@@ -1867,71 +2056,99 @@
     }
   }
 
-  function buildDefaultFormation(faction) {
-    // Classic tidy battle line: Matoi in back, Large in front of it, 5 Medium in middle, 10 Small in front/flanks
-    const half = config.fieldW / 2;
+  function placeColumn(caps, faction, type, count, fx, xRatio, yMin, yMax, arcCurve = 0) {
+    if (count <= 0) return;
     const h = config.fieldH;
+    for (let i = 0; i < count; i++) {
+      const t = count === 1 ? 0.5 : i / (count - 1);
+      const y = h * (yMin + (yMax - yMin) * t);
+      const arch = arcCurve * (1 - Math.pow((t - 0.5) * 2, 2));
+      caps.push(createCap(faction, type, fx(xRatio + arch), y));
+    }
+  }
+
+  function buildDefaultFormation(faction) {
+    // Classic tidy battle line adapting cleanly to custom cap counts
+    const half = config.fieldW / 2;
     const dir = faction === 'genji' ? 1 : -1;
     const base = faction === 'genji' ? 0 : config.fieldW;
     const fx = ratio => base + dir * (half * ratio);
     const caps = [];
+    const cnt = config.capCounts;
 
-    // 1 Matoi
-    caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.20), h * 0.5));
-    // 1 Large
-    caps.push(createCap(faction, TYPE_MAP.large, fx(0.41), h * 0.5));
-    // 5 Medium (arc)
-    const medY = [0.18, 0.34, 0.50, 0.66, 0.82];
-    const medX = [0.52, 0.60, 0.63, 0.60, 0.52];
-    for (let i = 0; i < 5; i++) {
-      caps.push(createCap(faction, TYPE_MAP.medium, fx(medX[i]), h * medY[i]));
+    placeColumn(caps, faction, TYPE_MAP.matoi, cnt.matoi, fx, 0.20, 0.28, 0.72, 0);
+    placeColumn(caps, faction, TYPE_MAP.large, cnt.large, fx, 0.40, 0.24, 0.76, 0);
+
+    // Medium: 1 or 2 arcs depending on count
+    if (cnt.medium <= 6) {
+      placeColumn(caps, faction, TYPE_MAP.medium, cnt.medium, fx, 0.52, 0.18, 0.82, 0.11);
+    } else {
+      const front = Math.ceil(cnt.medium / 2);
+      const back = cnt.medium - front;
+      placeColumn(caps, faction, TYPE_MAP.medium, front, fx, 0.58, 0.16, 0.84, 0.07);
+      placeColumn(caps, faction, TYPE_MAP.medium, back, fx, 0.47, 0.22, 0.78, 0.05);
     }
-    // 10 Small (2 staggered front lines: 6 + 4)
-    for (let i = 0; i < 6; i++) {
-      const y = h * (0.14 + (0.72 * i) / 5);
-      caps.push(createCap(faction, TYPE_MAP.small, fx(0.84), y));
-    }
-    for (let i = 0; i < 4; i++) {
-      const y = h * (0.24 + (0.52 * i) / 3);
-      caps.push(createCap(faction, TYPE_MAP.small, fx(0.73), y));
+
+    // Small: staggered front rows
+    if (cnt.small <= 6) {
+      placeColumn(caps, faction, TYPE_MAP.small, cnt.small, fx, 0.82, 0.14, 0.86, 0);
+    } else if (cnt.small <= 12) {
+      const front = Math.ceil(cnt.small * 0.6);
+      const back = cnt.small - front;
+      placeColumn(caps, faction, TYPE_MAP.small, front, fx, 0.84, 0.14, 0.86, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, back, fx, 0.73, 0.22, 0.78, 0);
+    } else {
+      const c1 = Math.ceil(cnt.small / 3);
+      const c2 = Math.ceil((cnt.small - c1) / 2);
+      const c3 = cnt.small - c1 - c2;
+      placeColumn(caps, faction, TYPE_MAP.small, c1, fx, 0.86, 0.13, 0.87, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, c2, fx, 0.76, 0.18, 0.82, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, c3, fx, 0.66, 0.24, 0.76, 0);
     }
     return caps;
   }
 
   function buildDefenseFormation(faction) {
-    // Hard CPU defensive formation: Matoi & Large kept away from white borders in safe rear-center,
-    // shielded by Medium inner arc and a dense two-row Small wall in front.
+    // Hard CPU defensive formation adapting to custom cap counts
     const half = config.fieldW / 2;
     const h = config.fieldH;
     const dir = faction === 'genji' ? 1 : -1;
     const base = faction === 'genji' ? 0 : config.fieldW;
     const fx = ratio => base + dir * (half * ratio);
     const caps = [];
+    const cnt = config.capCounts;
 
-    // 1 Matoi & 1 Large well away from all 4 white borders, staggered to avoid direct double-KO line
-    caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.35), h * 0.44));
-    caps.push(createCap(faction, TYPE_MAP.large, fx(0.39), h * 0.63));
-
-    // 5 Medium forming protective inner arc around the rear core
-    const medPos = [
-      [0.52, 0.24],
-      [0.57, 0.39],
-      [0.59, 0.54],
-      [0.56, 0.69],
-      [0.50, 0.81],
-    ];
-    for (const [rx, ry] of medPos) {
-      caps.push(createCap(faction, TYPE_MAP.medium, fx(rx), h * ry));
+    if (cnt.matoi === 1 && cnt.large === 1) {
+      caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.35), h * 0.44));
+      caps.push(createCap(faction, TYPE_MAP.large, fx(0.39), h * 0.63));
+    } else {
+      placeColumn(caps, faction, TYPE_MAP.matoi, cnt.matoi, fx, 0.34, 0.32, 0.68, 0);
+      placeColumn(caps, faction, TYPE_MAP.large, cnt.large, fx, 0.43, 0.26, 0.74, 0);
     }
 
-    // 10 Small forming a thick front wall (6 front + 4 reinforcing second row)
-    for (let i = 0; i < 6; i++) {
-      const y = h * (0.15 + (0.70 * i) / 5);
-      caps.push(createCap(faction, TYPE_MAP.small, fx(0.84), y));
+    if (cnt.medium <= 6) {
+      placeColumn(caps, faction, TYPE_MAP.medium, cnt.medium, fx, 0.51, 0.22, 0.82, 0.08);
+    } else {
+      const front = Math.ceil(cnt.medium / 2);
+      const back = cnt.medium - front;
+      placeColumn(caps, faction, TYPE_MAP.medium, front, fx, 0.59, 0.18, 0.84, 0.06);
+      placeColumn(caps, faction, TYPE_MAP.medium, back, fx, 0.49, 0.24, 0.78, 0.05);
     }
-    for (let i = 0; i < 4; i++) {
-      const y = h * (0.23 + (0.54 * i) / 3);
-      caps.push(createCap(faction, TYPE_MAP.small, fx(0.73), y));
+
+    if (cnt.small <= 6) {
+      placeColumn(caps, faction, TYPE_MAP.small, cnt.small, fx, 0.82, 0.15, 0.85, 0);
+    } else if (cnt.small <= 12) {
+      const front = Math.ceil(cnt.small * 0.6);
+      const back = cnt.small - front;
+      placeColumn(caps, faction, TYPE_MAP.small, front, fx, 0.84, 0.15, 0.85, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, back, fx, 0.73, 0.23, 0.77, 0);
+    } else {
+      const c1 = Math.ceil(cnt.small / 3);
+      const c2 = Math.ceil((cnt.small - c1) / 2);
+      const c3 = cnt.small - c1 - c2;
+      placeColumn(caps, faction, TYPE_MAP.small, c1, fx, 0.86, 0.14, 0.86, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, c2, fx, 0.76, 0.19, 0.81, 0);
+      placeColumn(caps, faction, TYPE_MAP.small, c3, fx, 0.66, 0.24, 0.76, 0);
     }
     return caps;
   }
@@ -1960,7 +2177,8 @@
     const maxX = faction === 'genji' ? half : config.fieldW;
     const created = [];
     for (const type of CAP_TYPES) {
-      for (let i = 0; i < type.count; i++) {
+      const cnt = config.capCounts[type.id];
+      for (let i = 0; i < cnt; i++) {
         let placed = false;
         let x = (minX + maxX) / 2;
         let y = config.fieldH / 2;
