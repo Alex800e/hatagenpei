@@ -12,9 +12,7 @@
     --gold: #c9922c;
     --gold-deep: #8f6012;
     --genji: #274c77;
-    --genji-soft: #eaf1f9;
     --heike: #b92d2d;
-    --heike-soft: #fceeee;
     --card: #fffdf8;
     --line: #dfd3bc;
   }
@@ -32,7 +30,6 @@
       repeating-linear-gradient(-45deg, rgba(168, 142, 102, 0.04) 0 2px, transparent 2px 16px);
   }
 
-  /* ==================== SCREEN TOOLBAR ==================== */
   .toolbar {
     position: sticky;
     top: 0;
@@ -92,7 +89,6 @@
   .btn.genji { border-color: #8fb1d4; color: var(--genji); background: #f4f8fd; }
   .btn.heike { border-color: #e39696; color: var(--heike); background: #fdf4f4; }
 
-  /* Info Banner */
   .info-wrap {
     max-width: 960px;
     margin: 14px auto 0;
@@ -108,10 +104,8 @@
     line-height: 1.65;
     box-shadow: 0 4px 12px rgba(66, 46, 22, 0.06);
   }
-
   .info-card strong { color: var(--gold-deep); }
 
-  /* ==================== SHEETS PREVIEW ==================== */
   .sheets-container {
     max-width: 960px;
     margin: 18px auto 48px;
@@ -136,10 +130,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
     font-size: 13px;
     font-weight: 800;
-    color: var(--ink-soft);
   }
 
   .page-tag {
@@ -154,7 +146,6 @@
   .page-tag.genji { background: var(--genji); }
   .page-tag.heike { background: var(--heike); }
 
-  /* Exact A4 aspect ratio on screen, exact 210mm x 297mm on print */
   .a4-sheet {
     width: min(100%, 210mm);
     aspect-ratio: 210 / 297;
@@ -162,7 +153,6 @@
     box-shadow: 0 12px 32px rgba(48, 33, 15, 0.18);
     border-radius: 6px;
     overflow: hidden;
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -172,24 +162,25 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: none;
-  }
-
-  .a4-sheet img.sheet-img.loaded {
     display: block;
   }
 
-  .a4-sheet svg.sheet-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .a4-sheet img.sheet-img.loaded + svg.sheet-svg {
+  .missing-box {
     display: none;
+    padding: 28px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .missing-box code {
+    background: #f4ead4;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    color: var(--ink);
   }
 
-  /* ==================== PRINT RULES (EXACT A4 2 PAGES) ==================== */
   @page {
     size: A4 portrait;
     margin: 0;
@@ -252,9 +243,9 @@
       <a class="btn" href="manual.html">📖 あそびかた</a>
     </div>
     <div class="tool-right">
-      <button type="button" class="btn genji" id="btn-dl-genji">⬇ 1P 源氏を保存</button>
-      <button type="button" class="btn heike" id="btn-dl-heike">⬇ 2P 平家を保存</button>
-      <button type="button" class="btn primary" id="btn-print">🖨 A4で2ページ印刷 / PDF保存</button>
+      <a class="btn genji" id="btn-dl-genji" href="images/gengi.jpeg" download="gengi.jpeg">⬇ 1P 源氏を保存</a>
+      <a class="btn heike" id="btn-dl-heike" href="images/heike.jpeg" download="heike.jpeg">⬇ 2P 平家を保存</a>
+      <button type="button" class="btn primary" onclick="window.print()">🖨 A4で2ページ印刷 / PDF保存</button>
     </div>
   </div>
 </nav>
@@ -267,25 +258,31 @@
 </div>
 
 <main class="sheets-container">
-  <!-- ==================== PAGE 1: GENJI ==================== -->
-  <section class="page-block" id="page-genji">
+  <!-- 1ページ目：源氏 -->
+  <section class="page-block">
     <div class="page-caption no-print">
       <span class="page-tag genji">1ページ目：源氏（白・計17個）</span>
     </div>
     <div class="a4-sheet">
-      <img class="sheet-img" id="img-genji" alt="A4印刷用 キャップシール・デザインシート【源氏】">
-      <svg class="sheet-svg" id="svg-genji" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A4印刷用 キャップシール・デザインシート【源氏】"></svg>
+      <img class="sheet-img" id="img-genji" src="images/gengi.jpeg" alt="A4印刷用 キャップシール・デザインシート【源氏】">
+      <div class="missing-box" id="missing-genji">
+        <strong>源氏デザイン画像が見つかりません</strong><br>
+        <code>images/gengi.jpeg</code> をフォルダに入れて再読み込みしてください。
+      </div>
     </div>
   </section>
 
-  <!-- ==================== PAGE 2: HEIKE ==================== -->
-  <section class="page-block" id="page-heike">
+  <!-- 2ページ目：平家 -->
+  <section class="page-block">
     <div class="page-caption no-print">
       <span class="page-tag heike">2ページ目：平家（赤・計17個）</span>
     </div>
     <div class="a4-sheet">
-      <img class="sheet-img" id="img-heike" alt="A4印刷用 キャップシール・デザインシート【平家】">
-      <svg class="sheet-svg" id="svg-heike" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A4印刷用 キャップシール・デザインシート【平家】"></svg>
+      <img class="sheet-img" id="img-heike" src="images/heike.jpeg" alt="A4印刷用 キャップシール・デザインシート【平家】">
+      <div class="missing-box" id="missing-heike">
+        <strong>平家デザイン画像が見つかりません</strong><br>
+        <code>images/heike.jpeg</code> をフォルダに入れて再読み込みしてください。
+      </div>
     </div>
   </section>
 </main>
@@ -294,221 +291,54 @@
 (() => {
   'use strict';
 
-  const SHEETS = {
-    genji: {
-      names: ['Gemini_Generated_Image_b5ceb3523d77db9d', 'gengi', 'genji'],
-      imgEl: document.getElementById('img-genji'),
-      svgEl: document.getElementById('svg-genji'),
-      downloadName: 'cap-genpei-genji-A4',
-      loadedUrl: null,
-      usingExternal: false,
-    },
-    heike: {
-      names: ['Gemini_Generated_Image_d2f82842fb5e589d', 'heike'],
-      imgEl: document.getElementById('img-heike'),
-      svgEl: document.getElementById('svg-heike'),
-      downloadName: 'cap-genpei-heike-A4',
-      loadedUrl: null,
-      usingExternal: false,
-    },
-  };
-
-  /* ==================== BUILT-IN EXACT 30mm A4 FALLBACK SVG ==================== */
-  function crestMarkup(faction, cx, cy, scale) {
-    if (faction === 'genji') {
-      return `<g transform="translate(${cx},${cy}) scale(${scale}) translate(-32,-32)" fill="#274c77">
-        <path d="M32 10 C37 18 37 28 32 34 C27 28 27 18 32 10 Z"/>
-        <path d="M19 18 C27 22 30 30 29 36 C22 33 17 26 19 18 Z"/>
-        <path d="M45 18 C47 26 42 33 35 36 C34 30 37 22 45 18 Z"/>
-        <path d="M12 40 C20 35 28 38 31 43 C24 46 16 46 12 40 Z"/>
-        <path d="M52 40 C48 46 40 46 33 43 C36 38 44 35 52 40 Z"/>
-        <path d="M32 54 C27 48 28 42 32 39 C36 42 37 48 32 54 Z"/>
-      </g>`;
-    }
-    return `<g transform="translate(${cx},${cy}) scale(${scale}) translate(-32,-32)" fill="#c93333">
-      <path d="M32 34 C24 22 14 14 12 22 C10 29 19 36 28 38 Z"/>
-      <path d="M32 34 C40 22 50 14 52 22 C54 29 45 36 36 38 Z"/>
-      <path d="M30 38 C20 38 14 44 18 49 C22 53 28 47 31 42 Z"/>
-      <path d="M34 38 C44 38 50 44 46 49 C42 53 36 47 33 42 Z"/>
-      <ellipse cx="32" cy="36" rx="2.8" ry="11"/>
-    </g>`;
-  }
-
-  function capCircleSvg(faction, kind, cx, cy) {
-    // Outer dashed cut guide: r = 15mm (exact 30mm diameter)
-    // Inner cap design: r = 13.4mm
-    const isG = faction === 'genji';
-    const subTag = isG ? '源 / げん' : '平 / へい';
-    let pts = '1', name = '小旗 (こばた)', ring = isG ? '#6c9bd2' : '#d64545', fill = '#ffffff', textFill = '#1b1b1b';
-    let innerRing = isG ? '#b8d3f2' : '#f3c552';
-
-    if (kind === 'matoi') {
-      pts = '100';
-      name = '纏 (まとい)';
-      ring = '#c9972c';
-      fill = isG ? '#fffaf0' : '#b83227';
-      textFill = isG ? '#b88318' : '#f7d574';
-      innerRing = '#f3d27a';
-    } else if (kind === 'large') {
-      pts = '50';
-      name = '大旗 (おおばた)';
-      ring = isG ? '#2e7bb8' : '#d64545';
-      innerRing = isG ? '#9fc5e8' : '#f3c552';
-    } else if (kind === 'medium') {
-      pts = '10';
-      name = '中旗 (ちゅうばた)';
-      ring = isG ? '#4a8ec9' : '#d64545';
-      innerRing = isG ? '#b2d3f2' : '#f3c552';
-    }
-
-    const crown = kind === 'matoi'
-      ? `<path d="M${cx-3.2},${cy-9.6} L${cx-2.4},${cy-11.6} L${cx},${cy-10.3} L${cx+2.4},${cy-11.6} L${cx+3.2},${cy-9.6} Z" fill="#e5ae32" stroke="#8f6012" stroke-width="0.35"/>`
-      : '';
-    const subFill = kind === 'matoi' && !isG ? '#fff4d6' : '#333333';
-    const crestColorFix = kind === 'matoi' && !isG
-      ? crestMarkup(faction, cx, cy + 5.2, 0.14).replace('#c93333', '#f7d574')
-      : crestMarkup(faction, cx, cy + 5.2, 0.14);
-
-    return `<g>
-      <circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="#888888" stroke-width="0.35" stroke-dasharray="1.4 1.1"/>
-      <circle cx="${cx}" cy="${cy}" r="13.5" fill="${ring}"/>
-      <circle cx="${cx}" cy="${cy}" r="11.6" fill="${fill}" stroke="${innerRing}" stroke-width="0.7"/>
-      ${crown}
-      <text x="${cx}" y="${cy - 1.2}" text-anchor="middle" fill="${textFill}" font-size="${kind === 'matoi' ? 7.2 : 8.2}" font-weight="900" font-family="sans-serif">${pts}</text>
-      <text x="${cx}" y="${cy + 2.1}" text-anchor="middle" fill="${subFill}" font-size="2.35" font-weight="800" font-family="sans-serif">${name}</text>
-      ${crestColorFix}
-      <text x="${cx}" y="${cy + 10.2}" text-anchor="middle" fill="${subFill}" font-size="2.2" font-weight="800" font-family="sans-serif">${subTag}</text>
-    </g>`;
-  }
-
-  function renderFallbackSvg(faction) {
-    const isG = faction === 'genji';
-    const headerBg = isG ? '#274c77' : '#a82328';
-    const fName = isG ? '源氏' : '平家';
-    const cols = [29, 67, 105, 143, 181];
-
-    let parts = [];
-    parts.push(`<rect width="210" height="297" fill="#ffffff"/>`);
-    // Header Banner
-    parts.push(`<rect x="10" y="9" width="190" height="26" rx="4" fill="${headerBg}"/>`);
-    parts.push(`<text x="105" y="20" text-anchor="middle" fill="#ffffff" font-size="6.4" font-weight="900" font-family="sans-serif">A4印刷用 キャップシール・デザインシート【${fName}】</text>`);
-    parts.push(`<text x="105" y="29" text-anchor="middle" fill="#f7f2e7" font-size="4.0" font-weight="700" font-family="sans-serif">丸型（直径30mm）／キャップ天面に貼れる・円内に収まるデザイン（計17個）</text>`);
-
-    parts.push(`<text x="105" y="45" text-anchor="middle" fill="#1d1d1d" font-size="5" font-weight="900" font-family="sans-serif">【キャップ源平】切ってキャップに貼れる！ 原寸サイズ（直径30mm）・計17個</text>`);
-
-    // Row 1: Matoi & Large
-    parts.push(`<rect x="12" y="57" width="4" height="4" fill="${headerBg}"/>`);
-    parts.push(`<text x="18.5" y="61" fill="#1d1d1d" font-size="5.2" font-weight="900" font-family="sans-serif">纏（100点）[1個]</text>`);
-    parts.push(capCircleSvg(faction, 'matoi', 58, 84));
-    parts.push(`<text x="58" y="105.5" text-anchor="middle" fill="#1d1d1d" font-size="4.4" font-weight="800" font-family="sans-serif">纏（100点）×1</text>`);
-
-    parts.push(`<rect x="112" y="57" width="4" height="4" fill="${headerBg}"/>`);
-    parts.push(`<text x="118.5" y="61" fill="#1d1d1d" font-size="5.2" font-weight="900" font-family="sans-serif">大旗（50点）[1個]</text>`);
-    parts.push(capCircleSvg(faction, 'large', 152, 84));
-    parts.push(`<text x="152" y="105.5" text-anchor="middle" fill="#1d1d1d" font-size="4.4" font-weight="800" font-family="sans-serif">大旗（50点）×1</text>`);
-
-    // Row 2: Medium x5
-    parts.push(`<rect x="12" y="118" width="4" height="4" fill="${headerBg}"/>`);
-    parts.push(`<text x="18.5" y="122" fill="#1d1d1d" font-size="5.2" font-weight="900" font-family="sans-serif">中旗（10点）[5個]</text>`);
-    cols.forEach(x => parts.push(capCircleSvg(faction, 'medium', x, 144)));
-    parts.push(`<text x="105" y="165.5" text-anchor="middle" fill="#1d1d1d" font-size="4.4" font-weight="800" font-family="sans-serif">中旗（10点）×5</text>`);
-
-    // Row 3 & 4: Small x10
-    parts.push(`<rect x="12" y="178" width="4" height="4" fill="${headerBg}"/>`);
-    parts.push(`<text x="18.5" y="182" fill="#1d1d1d" font-size="5.2" font-weight="900" font-family="sans-serif">小旗（1点）[10個]</text>`);
-    cols.forEach(x => parts.push(capCircleSvg(faction, 'small', x, 204)));
-    cols.forEach(x => parts.push(capCircleSvg(faction, 'small', x, 241)));
-    parts.push(`<text x="105" y="263" text-anchor="middle" fill="#1d1d1d" font-size="4.4" font-weight="800" font-family="sans-serif">小旗（1点）×10</text>`);
-
-    // Footer note
-    parts.push(`<text x="105" y="284" text-anchor="middle" fill="#2b241d" font-size="4.5" font-weight="800" font-family="sans-serif">${fName} 計17個（小旗10、中旗5、大旗1、纏1）／ A4原寸（100%）で印刷してください</text>`);
-
-    SHEETS[faction].svgEl.innerHTML = parts.join('');
-  }
-
-  /* ==================== AUTO-LOAD USER DESIGN IMAGES ==================== */
-  function tryLoadSheetImage(faction) {
-    const s = SHEETS[faction];
-    const exts = ['jpeg', 'jpg', 'png', 'webp'];
-    const candidates = [];
-    for (const name of s.names) {
-      for (const ext of exts) {
-        candidates.push(`images/${name}.${ext}`);
-        candidates.push(`${name}.${ext}`);
-      }
-    }
-
+  function setupFallback(imgId, dlId, missingId, candidates) {
+    const img = document.getElementById(imgId);
+    const dl = document.getElementById(dlId);
+    const missing = document.getElementById(missingId);
     let idx = 0;
-    const probe = new Image();
-    const next = () => {
-      if (idx >= candidates.length) {
-        s.usingExternal = false;
-        s.loadedUrl = null;
-        return;
+
+    img.addEventListener('load', () => {
+      img.style.display = 'block';
+      missing.style.display = 'none';
+      const src = img.getAttribute('src');
+      dl.href = src;
+      dl.download = src.split('/').pop();
+    });
+
+    img.addEventListener('error', () => {
+      idx++;
+      if (idx < candidates.length) {
+        img.src = candidates[idx];
+      } else {
+        img.style.display = 'none';
+        missing.style.display = 'block';
       }
-      const url = candidates[idx++];
-      probe.onload = () => {
-        s.usingExternal = true;
-        s.loadedUrl = url;
-        s.imgEl.src = url;
-        s.imgEl.classList.add('loaded');
-      };
-      probe.onerror = next;
-      probe.src = url;
-    };
-    next();
+    });
   }
 
-  /* ==================== DOWNLOAD SHEET ==================== */
-  function downloadSheet(faction) {
-    const s = SHEETS[faction];
-    if (s.usingExternal && s.loadedUrl) {
-      const a = document.createElement('a');
-      a.href = s.loadedUrl;
-      const ext = s.loadedUrl.startsWith('data:image/jpeg') || s.loadedUrl.endsWith('.jpg') || s.loadedUrl.endsWith('.jpeg') ? 'jpg' : 'png';
-      a.download = `${s.downloadName}.${ext}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      return;
-    }
+  setupFallback('img-genji', 'btn-dl-genji', 'missing-genji', [
+    'images/gengi.jpeg',
+    'images/gengi.jpg',
+    'images/gengi.png',
+    'images/genji.jpeg',
+    'images/genji.jpg',
+    'images/genji.png',
+    'images/Gemini_Generated_Image_b5ceb3523d77db9d.jpg',
+    'images/Gemini_Generated_Image_b5ceb3523d77db9d.png',
+    'gengi.jpeg',
+    'gengi.jpg',
+    'genji.jpeg',
+  ]);
 
-    // Export built-in A4 SVG at crisp 200 DPI (1654 x 2339 px) PNG
-    const svgClone = s.svgEl.cloneNode(true);
-    svgClone.setAttribute('width', '1654');
-    svgClone.setAttribute('height', '2339');
-    const xml = new XMLSerializer().serializeToString(svgClone);
-    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = 1654;
-      c.height = 2339;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `${s.downloadName}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    };
-    img.src = url;
-  }
-
-  /* ==================== INIT ==================== */
-  renderFallbackSvg('genji');
-  renderFallbackSvg('heike');
-  tryLoadSheetImage('genji');
-  tryLoadSheetImage('heike');
-
-  document.getElementById('btn-dl-genji').addEventListener('click', () => downloadSheet('genji'));
-  document.getElementById('btn-dl-heike').addEventListener('click', () => downloadSheet('heike'));
-  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  setupFallback('img-heike', 'btn-dl-heike', 'missing-heike', [
+    'images/heike.jpeg',
+    'images/heike.jpg',
+    'images/heike.png',
+    'images/Gemini_Generated_Image_d2f82842fb5e589d.jpg',
+    'images/Gemini_Generated_Image_d2f82842fb5e589d.png',
+    'heike.jpeg',
+    'heike.jpg',
+  ]);
 })();
 </script>
 </body>
