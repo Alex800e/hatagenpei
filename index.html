@@ -1027,6 +1027,62 @@
     border-color: var(--gold);
     background: #fff8e6;
   }
+
+  /* ==================== CREATOR SNS FOOTER ==================== */
+  .creator-footer {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(66, 46, 22, 0.05);
+  }
+
+  .creator-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .sns-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sns-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .sns-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .sns-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(43, 36, 29, 0.12);
+  }
+
+  .sns-btn.x:hover { border-color: #111; background: #f6f6f6; }
+  .sns-btn.ig:hover { border-color: #d62976; background: #fff5f9; }
+  .sns-btn.note:hover { border-color: #2cb696; background: #f1fbf8; }
 </style>
 </head>
 <body>
@@ -1179,6 +1235,25 @@
       <div class="legend-grid" id="legend-grid"></div>
     </div>
   </section>
+
+  <!-- ★ 制作者SNSリンク：下記の href をご自身のURLに書き換えてください ★ -->
+  <footer class="creator-footer" aria-label="制作者のSNSリンク">
+    <p class="creator-title">制作者のSNS・記事（最新情報や開発メモ）</p>
+    <div class="sns-links">
+      <a class="sns-btn x" href="https://x.com/your_x_id" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）を開く">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>X</span>
+      </a>
+      <a class="sns-btn ig" href="https://www.instagram.com/your_instagram_id/" target="_blank" rel="noopener noreferrer" aria-label="Instagramを開く">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#d62976" stroke="none"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="sns-btn note" href="https://note.com/your_note_id" target="_blank" rel="noopener noreferrer" aria-label="noteを開く">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#2cb696"/><path d="M8.5 16.5V8.2h2.3v1.1c.6-.8 1.5-1.3 2.6-1.3 1.9 0 3.1 1.2 3.1 3.3v5.2h-2.4v-4.6c0-1.1-.5-1.7-1.5-1.7-1 0-1.7.7-1.7 1.9v4.4H8.5z" fill="#fff"/></svg>
+        <span>note</span>
+      </a>
+    </div>
+  </footer>
 </main>
 
 <!-- ==================== GAME SCREEN ==================== -->
