@@ -28,7 +28,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Noto Sans", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", "Leelawadee UI", "Nirmala UI", sans-serif;
     color: var(--ink);
     line-height: 1.75;
     background-color: var(--washi);
@@ -90,7 +90,29 @@
 
   .nav-actions {
     display: flex;
+    align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .lang-select {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
   }
 
   .btn {
@@ -596,16 +618,34 @@
 <nav class="top-nav">
   <div class="top-nav-inner">
     <div class="nav-links">
-      <a href="#history">1. 旗源平の歴史</a>
-      <a href="#pieces">2. 駒と陣営</a>
-      <a href="#howto">3. あそびかた</a>
-      <a href="#settings">4. 設定とCPU</a>
-      <a href="#tips">5. 勝つコツ</a>
+      <a href="#history" data-i18n="nav1">1. 旗源平の歴史</a>
+      <a href="#pieces" data-i18n="nav2">2. 駒と陣営</a>
+      <a href="#howto" data-i18n="nav3">3. あそびかた</a>
+      <a href="#settings" data-i18n="nav4">4. 設定とCPU</a>
+      <a href="#tips" data-i18n="nav5">5. 勝つコツ</a>
     </div>
     <div class="nav-actions">
-      <a class="btn" href="print-caps.html">🖨 キャップ印刷</a>
-      <button type="button" class="btn" onclick="window.print()">🖨 印刷する</button>
-      <a class="btn primary" href="index.html">🎮 ゲームをはじめる</a>
+      <span class="lang-wrap">
+        <label for="lang-select-manual">🌐 Language</label>
+        <select class="lang-select" id="lang-select-manual" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文 (简体)</option>
+          <option value="zh-TW">繁體中文 (台灣)</option>
+          <option value="ko">한국어</option>
+          <option value="th">ภาษาไทย</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+        </select>
+      </span>
+      <a class="btn" href="print-caps.html" data-i18n="btnPrintCaps">🖨 キャップ印刷</a>
+      <button type="button" class="btn" onclick="window.print()" data-i18n="btnPrint">🖨 印刷する</button>
+      <a class="btn primary" href="index.html" data-i18n="btnPlay">🎮 ゲームをはじめる</a>
     </div>
   </div>
 </nav>
@@ -613,10 +653,10 @@
 <main class="wrap">
   <!-- ==================== COVER ==================== -->
   <header class="cover">
-    <div class="cover-kicker">公式あそびかたガイド・ルールブック</div>
-    <h1>キャップ<span class="g"><ruby>源<rt>げん</rt></ruby></span><span class="h"><ruby>平<rt>ぺい</rt></ruby></span></h1>
+    <div class="cover-kicker" data-i18n="coverKicker">公式あそびかたガイド・ルールブック</div>
+    <h1 data-i18n-html="coverTitle">キャップ<span class="g"><ruby>源<rt>げん</rt></ruby></span><span class="h"><ruby>平<rt>ぺい</rt></ruby></span></h1>
     <p class="cover-en">GENPEI BOTTLE CAP BATTLE</p>
-    <p class="cover-lead">
+    <p class="cover-lead" data-i18n-html="coverLead">
       石川県<ruby>金沢市<rt>かなざわし</rt></ruby>に古くから伝わるお正月あそび「<ruby>旗源平<rt>はたげんぺい</rt></ruby>」を、
       ペットボトルのキャップをはじくおはじきバトルにアレンジしたゲームです！
     </p>
@@ -784,13 +824,13 @@
           <circle cx="458" cy="158" r="4"/>
         </g>
       </svg>
-      <figcaption>白の源氏と赤の平家にわかれて、17このキャップでいざ勝負！</figcaption>
+      <figcaption data-i18n="coverCap">白の源氏と赤の平家にわかれて、17このキャップでいざ勝負！</figcaption>
     </figure>
     <div class="quick-meta">
-      <div class="meta-chip">あそべる人数<strong>1人〜8人</strong>（CPU戦あり）</div>
-      <div class="meta-chip">1試合のじかん<strong>約2〜5分</strong></div>
-      <div class="meta-chip">たいしょう<strong>小学生〜おとな</strong></div>
-      <div class="meta-chip">操作<strong>マウス・タッチ</strong>両対応</div>
+      <div class="meta-chip" data-i18n-html="metaPlayers">あそべる人数<strong>1人〜8人</strong>（CPU戦あり）</div>
+      <div class="meta-chip" data-i18n-html="metaTime">1試合のじかん<strong>約2〜5分</strong></div>
+      <div class="meta-chip" data-i18n-html="metaAge">たいしょう<strong>小学生〜おとな</strong></div>
+      <div class="meta-chip" data-i18n-html="metaCtrl">操作<strong>マウス・タッチ</strong>両対応</div>
     </div>
   </header>
 
@@ -800,20 +840,20 @@
       <span class="sec-num">1</span>
       <h2>
         <span class="sec-sub">HISTORY OF HATAGENPEI</span>
-        <ruby>金沢<rt>かなざわ</rt></ruby>の伝統あそび「<ruby>旗源平<rt>はたげんぺい</rt></ruby>」ってなあに？
+        <span data-i18n-html="sec1Title"><ruby>金沢<rt>かなざわ</rt></ruby>の伝統あそび「<ruby>旗源平<rt>はたげんぺい</rt></ruby>」ってなあに？</span>
       </h2>
     </div>
 
     <div class="two-col">
       <div>
-        <p>
+        <p data-i18n-html="histP1">
           <strong><ruby>旗源平<rt>はたげんぺい</rt></ruby></strong>は、石川県<ruby>金沢市<rt>かなざわし</rt></ruby>に<strong><ruby>江戸時代<rt>えどじだい</rt></ruby></strong>から伝わる、お正月の室内あそびです。
         </p>
-        <p>
+        <p data-i18n-html="histP2">
           <ruby>加賀藩<rt>かがはん</rt></ruby>の第12代藩主・<ruby>前田斉広<rt>まえだ なりなが</rt></ruby>のころ（江戸時代末期）、武術の名人であった<strong><ruby>土方常輔<rt>ひじかた つねすけ</rt></ruby></strong>が考えたと伝えられています。
           「平和なときでも、いざというときの心がまえや勇気をわすれないように」という願いをこめて、家族みんなで楽しめるあそびとして広まりました。
         </p>
-        <div class="callout">
+        <div class="callout" data-i18n-html="histOrig">
           <strong>もともとの旗源平のあそびかた：</strong><br>
           <ruby>源氏<rt>げんじ</rt></ruby>（白）と<ruby>平家<rt>へいけ</rt></ruby>（赤）にわかれ、<strong>2このサイコロ</strong>をふって出た目に応じて、あいての旗（小旗10本・中旗5本・大旗1本・纏1本）をうばい合います。最後に<strong>「<ruby>纏<rt>まとい</rt></ruby>」</strong>を先にとったチームが勝ちです！
         </div>
@@ -953,30 +993,30 @@
             <circle cx="-7" cy="7" r="2.8" fill="#2b241d"/><circle cx="7" cy="7" r="2.8" fill="#2b241d"/>
           </g>
         </svg>
-        <figcaption>雪のふる金沢のお正月、畳のうえでサイコロをふって大もりあがり！</figcaption>
+        <figcaption data-i18n="histCap">雪のふる金沢のお正月、畳のうえでサイコロをふって大もりあがり！</figcaption>
       </figure>
     </div>
 
-    <p style="margin-top:14px; font-weight:800; font-size:14.5px;">🎲 おもしろい！ 旗源平ならではのサイコロの<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>ごえ</rt></ruby>（例）</p>
+    <p style="margin-top:14px; font-weight:800; font-size:14.5px;" data-i18n-html="diceCallsHead">🎲 おもしろい！ 旗源平ならではのサイコロの<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>ごえ</rt></ruby>（例）</p>
     <div class="dice-calls">
       <div class="call-card">
-        <span class="call-pips">1 と 5</span>
-        <div class="call-name">「ウメガイチ！」</div>
-        <div class="call-desc">いちばん良い目！ 加賀前田家の家紋「<ruby>梅鉢<rt>うめばち</rt></ruby>」にちなんで「前田家が一番」という意味。中旗を1本ゲット＆もう1回！</div>
+        <span class="call-pips" data-i18n="call1Pips">1 と 5</span>
+        <div class="call-name" data-i18n="call1Name">「ウメガイチ！」</div>
+        <div class="call-desc" data-i18n-html="call1Desc">いちばん良い目！ 加賀前田家の家紋「<ruby>梅鉢<rt>うめばち</rt></ruby>」にちなんで「前田家が一番」という意味。中旗を1本ゲット＆もう1回！</div>
       </div>
       <div class="call-card">
-        <span class="call-pips">1 と 1</span>
-        <div class="call-name">「チンチンカモカモ！」</div>
-        <div class="call-desc">1のゾロ目。仲良しの言葉で、小旗を2本もらえて、もう1回サイコロをふれます！</div>
+        <span class="call-pips" data-i18n="call2Pips">1 と 1</span>
+        <div class="call-name" data-i18n="call2Name">「チンチンカモカモ！」</div>
+        <div class="call-desc" data-i18n="call2Desc">1のゾロ目。仲良しの言葉で、小旗を2本もらえて、もう1回サイコロをふれます！</div>
       </div>
       <div class="call-card bad">
-        <span class="call-pips">4 と 2</span>
-        <div class="call-name">「シノニ…」</div>
-        <div class="call-desc">いちばん残念な目。とっていた相手の中旗を1本かえさなければなりません。</div>
+        <span class="call-pips" data-i18n="call3Pips">4 と 2</span>
+        <div class="call-name" data-i18n="call3Name">「シノニ…」</div>
+        <div class="call-desc" data-i18n="call3Desc">いちばん残念な目。とっていた相手の中旗を1本かえさなければなりません。</div>
       </div>
     </div>
 
-    <div class="callout genji" style="margin-top:14px;">
+    <div class="callout genji" style="margin-top:14px;" data-i18n-html="histArrange">
       <strong>「キャップ源平」ではこうアレンジ！</strong><br>
       伝統の<strong>「源氏と平家」「17本の旗のくみあわせ（小旗10・中旗5・大旗1・纏1）」「纏をめぐる攻防」</strong>はそのまま受けつぎ、
       身近な<strong>ペットボトルキャップのおはじきバトル</strong>にして、だれでもすぐ直感的にあそべるようにしました！
@@ -989,7 +1029,7 @@
       <span class="sec-num">2</span>
       <h2>
         <span class="sec-sub">FACTIONS &amp; BOTTLE CAPS</span>
-        <ruby>陣営<rt>じんえい</rt></ruby>とキャップのしゅるい（各17こ・計210点）
+        <span data-i18n-html="sec2Title"><ruby>陣営<rt>じんえい</rt></ruby>とキャップのしゅるい（各17こ・計210点）</span>
       </h2>
     </div>
 
@@ -1007,8 +1047,8 @@
           </g>
         </svg>
         <div>
-          <h3><ruby>源氏<rt>げんじ</rt></ruby>（白・左側）</h3>
-          <p>家紋：<ruby>笹竜胆<rt>ささりんどう</rt></ruby>風。<br>1人 vs CPUでは<strong>あなた</strong>のチームです！</p>
+          <h3 data-i18n-html="facGenjiTitle"><ruby>源氏<rt>げんじ</rt></ruby>（白・左側）</h3>
+          <p data-i18n-html="facGenjiDesc">家紋：<ruby>笹竜胆<rt>ささりんどう</rt></ruby>風。<br>1人 vs CPUでは<strong>あなた</strong>のチームです！</p>
         </div>
       </div>
       <div class="f-box heike">
@@ -1025,8 +1065,8 @@
           </g>
         </svg>
         <div>
-          <h3><ruby>平家<rt>へいけ</rt></ruby>（赤・右側）</h3>
-          <p>家紋：<ruby>揚羽蝶<rt>あげはちょう</rt></ruby>風。<br>1人 vs CPUでは<strong>CPU</strong>のチームです！</p>
+          <h3 data-i18n-html="facHeikeTitle"><ruby>平家<rt>へいけ</rt></ruby>（赤・右側）</h3>
+          <p data-i18n-html="facHeikeDesc">家紋：<ruby>揚羽蝶<rt>あげはちょう</rt></ruby>風。<br>1人 vs CPUでは<strong>CPU</strong>のチームです！</p>
         </div>
       </div>
     </div>
@@ -1034,17 +1074,17 @@
     <div class="cap-grid">
       <div class="cap-card matoi">
         <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
-          <circle cx="35" cy="37" r="28" fill="rgba(40,25,10,0.2)"/>
-          <circle cx="35" cy="35" r="28" fill="#f2c14e" stroke="#6d4a08" stroke-width="2"/>
-          <circle cx="35" cy="35" r="22" fill="#c93333"/>
-          <circle cx="35" cy="35" r="19" fill="none" stroke="#f7d574" stroke-width="2"/>
-          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="16" font-weight="900">纏</text>
-          <text x="35" y="47" text-anchor="middle" fill="#fff8ec" font-size="10" font-weight="900">100</text>
+          <circle cx="35" cy="37" r="24" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="24" fill="#f2c14e" stroke="#6d4a08" stroke-width="2"/>
+          <circle cx="35" cy="35" r="19" fill="#c93333"/>
+          <circle cx="35" cy="35" r="16.5" fill="none" stroke="#f7d574" stroke-width="1.8"/>
+          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="14" font-weight="900">纏</text>
+          <text x="35" y="45" text-anchor="middle" fill="#fff8ec" font-size="9.5" font-weight="900">100</text>
         </svg>
-        <h3><ruby>纏<rt>まとい</rt></ruby></h3>
-        <div class="cap-pts">100点</div>
-        <div class="cap-count">× 1こ（もっとも重い）</div>
-        <div class="cap-note">チームの大将！ おとされたら大ピンチ（纏先取なら即負け）。</div>
+        <h3 data-i18n-html="cap1Name"><ruby>纏<rt>まとい</rt></ruby></h3>
+        <div class="cap-pts" data-i18n="cap1Pts">100点</div>
+        <div class="cap-count" data-i18n="cap1Cnt">× 1こ</div>
+        <div class="cap-note" data-i18n="cap1Note">チームの大将！ おとされたら大ピンチ（纏先取なら即負け）。</div>
       </div>
       <div class="cap-card">
         <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
@@ -1055,35 +1095,36 @@
           <text x="35" y="33" text-anchor="middle" fill="#1e3a5f" font-size="14" font-weight="900">大</text>
           <text x="35" y="45" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="800">50</text>
         </svg>
-        <h3><ruby>大旗<rt>おおばた</rt></ruby></h3>
-        <div class="cap-pts">50点</div>
-        <div class="cap-count">× 1こ（重い）</div>
-        <div class="cap-note">パワーが高く、あいてを強くはじき飛ばせるエース駒。</div>
+        <h3 data-i18n-html="cap2Name"><ruby>大旗<rt>おおばた</rt></ruby></h3>
+        <div class="cap-pts" data-i18n="cap2Pts">50点</div>
+        <div class="cap-count" data-i18n="cap2Cnt">× 1こ</div>
+        <div class="cap-note" data-i18n="cap2Note">高得点のエース駒！ 守りつつチャンスで攻めよう。</div>
       </div>
       <div class="cap-card">
         <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
-          <circle cx="35" cy="37" r="20" fill="rgba(40,25,10,0.2)"/>
-          <circle cx="35" cy="35" r="20" fill="#8b1e24" stroke="#5a1010" stroke-width="1.5"/>
-          <circle cx="35" cy="35" r="15.8" fill="#c93333"/>
-          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="11.5" font-weight="900">中</text>
-          <text x="35" y="44" text-anchor="middle" fill="#fff8ec" font-size="9.5" font-weight="800">10</text>
+          <circle cx="35" cy="37" r="24" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="24" fill="#8b1e24" stroke="#5a1010" stroke-width="1.5"/>
+          <circle cx="35" cy="35" r="19" fill="#c93333"/>
+          <text x="35" y="33" text-anchor="middle" fill="#fff8ec" font-size="13" font-weight="900">中</text>
+          <text x="35" y="45" text-anchor="middle" fill="#fff8ec" font-size="10" font-weight="800">10</text>
         </svg>
-        <h3><ruby>中旗<rt>ちゅうばた</rt></ruby></h3>
-        <div class="cap-pts">10点</div>
-        <div class="cap-count">× 5こ（ふつう）</div>
-        <div class="cap-note">攻めにも守りにも使いやすい、バランスのよい主力。</div>
+        <h3 data-i18n-html="cap3Name"><ruby>中旗<rt>ちゅうばた</rt></ruby></h3>
+        <div class="cap-pts" data-i18n="cap3Pts">10点</div>
+        <div class="cap-count" data-i18n="cap3Cnt">× 5こ</div>
+        <div class="cap-note" data-i18n="cap3Note">攻めにも守りにも使いやすい、バランスのよい主力。</div>
       </div>
       <div class="cap-card">
         <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
-          <circle cx="35" cy="37" r="16" fill="rgba(40,25,10,0.2)"/>
-          <circle cx="35" cy="35" r="16" fill="#7c93ad" stroke="#1e3a5f" stroke-width="1.4"/>
-          <circle cx="35" cy="35" r="12.4" fill="#ffffff"/>
-          <text x="35" y="39" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="900">1</text>
+          <circle cx="35" cy="37" r="24" fill="rgba(40,25,10,0.2)"/>
+          <circle cx="35" cy="35" r="24" fill="#7c93ad" stroke="#1e3a5f" stroke-width="1.5"/>
+          <circle cx="35" cy="35" r="19" fill="#ffffff"/>
+          <text x="35" y="33" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="900">小</text>
+          <text x="35" y="45" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="900">1</text>
         </svg>
-        <h3><ruby>小旗<rt>こばた</rt></ruby></h3>
-        <div class="cap-pts">1点</div>
-        <div class="cap-count">× 10こ（軽い）</div>
-        <div class="cap-note">おとされても1点だけ！ 盾にしたり、特攻させたり大活躍。</div>
+        <h3 data-i18n-html="cap4Name"><ruby>小旗<rt>こばた</rt></ruby></h3>
+        <div class="cap-pts" data-i18n="cap4Pts">1点</div>
+        <div class="cap-count" data-i18n="cap4Cnt">× 10こ</div>
+        <div class="cap-note" data-i18n="cap4Note">おとされても1点だけ！ 盾にしたり、特攻させたり大活躍。</div>
       </div>
     </div>
 
@@ -1115,7 +1156,7 @@
       <span class="sec-num">3</span>
       <h2>
         <span class="sec-sub">HOW TO PLAY</span>
-        あそびかた（3ステップ）
+        <span data-i18n="sec3Title">あそびかた（3ステップ）</span>
       </h2>
     </div>
 
@@ -1123,8 +1164,8 @@
       <div class="step-item">
         <div class="step-badge">1</div>
         <div>
-          <h3><ruby>陣形<rt>じんけい</rt></ruby>をならべる（はいちフェーズ）</h3>
-          <p>
+          <h3 data-i18n-html="step1Title"><ruby>陣形<rt>じんけい</rt></ruby>をならべる（はいちフェーズ）</h3>
+          <p data-i18n-html="step1Desc">
             自分の陣地（点線より内側・白わくの中）で、17このキャップをドラッグ＆ドロップして好きな場所に並べます。
             キャップどうしが重ならないよう自動で調整されます。<strong>「ランダム」「リセット」</strong>ボタンも使えます。<br>
             ※1人 vs CPUでは、平家CPUは選んだ強さに応じて自動で並びます。準備ができたら<strong>「いざ、勝負！（開始）」</strong>をおします！
@@ -1135,8 +1176,8 @@
       <div class="step-item">
         <div class="step-badge">2</div>
         <div>
-          <h3>サイコロで<ruby>先攻<rt>せんこう</rt></ruby>をきめて、こうごにはじく（対局フェーズ）</h3>
-          <p>
+          <h3 data-i18n-html="step2Title">サイコロで<ruby>先攻<rt>せんこう</rt></ruby>をきめて、こうごにはじく（対局フェーズ）</h3>
+          <p data-i18n-html="step2Desc">
             先攻が「🎲 サイコロ」のときは、白（源氏）と赤（平家）のサイコロがまわって先攻が決まります。<br>
             自分のばんになったら、<strong>自分のキャップを1こえらび、うしろへひっぱってはなします</strong>（おはじき／スリングショット操作）。
             ひっぱる長さで強さがかわり、緑（よわい）→ 黄（ふつう）→ 赤（つよい！）のガイド線が出ます。少しだけひいてはなすと<strong>キャンセル</strong>できます。
@@ -1195,28 +1236,28 @@
             <text x="482" y="44" text-anchor="middle" fill="#ffffff">③ 白わくの外へおとす</text>
           </g>
         </svg>
-        <figcaption>すすませたい方向と「はんたい」にひっぱってはなそう！</figcaption>
+        <figcaption data-i18n="flickCap">すすませたい方向と「はんたい」にひっぱってはなそう！</figcaption>
       </figure>
       <div>
         <div class="step-item" style="margin-bottom:12px;">
           <div class="step-badge">3</div>
           <div>
-            <h3>白わくの外へおとして得点！</h3>
-            <p>
+            <h3 data-i18n="step3Title">白わくの外へおとして得点！</h3>
+            <p data-i18n-html="step3Desc">
               すべてのキャップが完全に止まったら次のばんへうつります。
               <strong>キャップの中心が白わくの外に出たら「場外」</strong>になり、その点数が<strong>あいてチーム</strong>に入ります。
             </p>
           </div>
         </div>
-        <div class="callout heike">
+        <div class="callout heike" data-i18n-html="warnSelfKo">
           <strong>⚠️ <ruby>自爆<rt>じばく</rt></ruby>に注意！</strong><br>
           いきおい余って<strong>自分のキャップ</strong>が白わくの外に出てしまったときも、あいての得点になってしまいます！
         </div>
-        <div class="callout">
+        <div class="callout" data-i18n-html="winRulesBox">
           <strong>🏆 勝ち負けのきまり：</strong><br>
+          ・<strong>じかんの合計点</strong>（初期設定）：制限時間（60 / 120 / 180秒）が終わったとき点数が多い方の勝ち！<br>
           ・<strong><ruby>纏<rt>まとい</rt></ruby>をとったら勝ち</strong>：あいての纏（100点）を先に場外へおとした方の勝ち！<br>
-          ・<strong>じかんの合計点</strong>：制限時間（60 / 120 / 180秒）が終わったとき点数が多い方の勝ち！<br>
-          ※どちらのルールでも、あいてのキャップ17こをぜんぶおとせば勝ちです。
+          ※どちらのルールでも、あいてのキャップをぜんぶおとせば勝ちです。
         </div>
       </div>
     </div>
@@ -1284,7 +1325,7 @@
           <rect x="218" y="216" width="12" height="7" rx="2" transform="rotate(14 218 216)" fill="#f2c14e"/>
         </g>
       </svg>
-      <figcaption>あいての「纏（まとい）」を白わくの外へおとしたら、しょうぶあり！</figcaption>
+      <figcaption data-i18n="winCap">あいての「纏（まとい）」を白わくの外へおとしたら、しょうぶあり！</figcaption>
     </figure>
   </section>
 
@@ -1294,34 +1335,34 @@
       <span class="sec-num">4</span>
       <h2>
         <span class="sec-sub">GAME MODES &amp; OPTIONS</span>
-        設定オプションとCPUのつよさ
+        <span data-i18n="sec4Title">設定オプションとCPUのつよさ</span>
       </h2>
     </div>
 
     <div class="rule-grid">
       <div class="rule-box">
-        <h3>👥 対戦けいしき</h3>
-        <ul>
+        <h3 data-i18n="optModeHead">👥 対戦けいしき</h3>
+        <ul data-i18n-html="optModeList">
           <li><strong>1人 vs CPU</strong>（初期設定）：源氏（あなた）と平家CPUで勝負！</li>
           <li><strong>1対1（個人戦）</strong>：2人でこうごに勝負。</li>
           <li><strong>チーム交代制</strong>：各2〜4人で名前を入れて順番に打てます。</li>
         </ul>
       </div>
       <div class="rule-box">
-        <h3>🤖 CPUのつよさ</h3>
-        <ul>
+        <h3 data-i18n="optCpuHead">🤖 CPUのつよさ</h3>
+        <ul data-i18n-html="optCpuList">
           <li><strong>よわい</strong>：ランダム配置。ねらいに大きなブレがあり低学年向け。</li>
           <li><strong>ふつう</strong>：標準陣形。枠近くの駒を狙い、ほどよく守ります。</li>
           <li><strong>つよい</strong>：防御陣形。纏への射線を読んで<strong>迎撃・ブロック・回避</strong>する本格AI！</li>
         </ul>
       </div>
       <div class="rule-box">
-        <h3>✨ すべりやすさ＆広さ</h3>
-        <ul>
+        <h3 data-i18n="optEnvHead">✨ すべりやすさ＆広さ</h3>
+        <ul data-i18n-html="optEnvList">
           <li><strong>低（ツルツル）</strong>：机のうえ。よくすべる！</li>
           <li><strong>中（ふつう）</strong>：模造紙。バランス◎（初期設定）。</li>
           <li><strong>高（とまりやすい）</strong>：シートのうえ。</li>
-          <li><strong>広さ</strong>：幅600〜1200px / 高さ350〜700px で自由に変更OK。</li>
+          <li><strong>端末自動最適化</strong>：スマホ（縦・横）・タブレット・PCに合わせて自動調整。キャップ個数カスタムも可能！</li>
         </ul>
       </div>
     </div>
@@ -1333,41 +1374,41 @@
       <span class="sec-num">5</span>
       <h2>
         <span class="sec-sub">PRO TIPS</span>
-        強くなる！ 勝つためのコツ
+        <span data-i18n="sec5Title">強くなる！ 勝つためのコツ</span>
       </h2>
     </div>
 
     <div class="tips-grid">
       <div class="tip-card">
-        <h3>🛡 コツ1：纏は白わくから離して守ろう</h3>
-        <p>白わくのギリギリに置くと一撃でおとされてしまいます。上下左右のわくから離れた場所に置き、前に小旗・中旗の壁を作ると安心です。</p>
+        <h3 data-i18n="tip1Title">🛡 コツ1：纏は白わくから離して守ろう</h3>
+        <p data-i18n="tip1Desc">白わくのギリギリに置くと一撃でおとされてしまいます。上下左右のわくから離れた場所に置き、前に小旗・中旗の壁を作ると安心です。</p>
       </div>
       <div class="tip-card">
-        <h3>💨 コツ2：ピンチのときは纏をにがそう！</h3>
-        <p>あいてのキャップが纏のすぐ近くまでせまってきたら、あいてをはじき返すか、<strong>纏じしんを安全な内側へにがす</strong>のも立派な作戦です。</p>
+        <h3 data-i18n="tip2Title">💨 コツ2：ピンチのときは纏をにがそう！</h3>
+        <p data-i18n-html="tip2Desc">あいてのキャップが纏のすぐ近くまでせまってきたら、あいてをはじき返すか、<strong>纏じしんを安全な内側へにがす</strong>のも立派な作戦です。</p>
       </div>
       <div class="tip-card">
-        <h3>🎯 コツ3：ちからかげんを工夫しよう</h3>
-        <p>いつも100%で打つと、あいてをおとしたあとに自分も一緒に落ちがちです。70〜80%くらいの強さで「あいてだけ落とす」のが上級者！</p>
+        <h3 data-i18n="tip3Title">🎯 コツ3：ちからかげんを工夫しよう</h3>
+        <p data-i18n="tip3Desc">いつも100%で打つと、あいてをおとしたあとに自分も一緒に落ちがちです。70〜80%くらいの強さで「あいてだけ落とす」のが上級者！</p>
       </div>
       <div class="tip-card">
-        <h3>⚖ コツ4：小旗を盾や先発隊につかおう</h3>
-        <p>小旗はおとされても1点だけ。あいての強い射線のあいだに小旗をすべり込ませてブロックしたり、壁をくずす係に大活躍させよう！</p>
+        <h3 data-i18n="tip4Title">⚖ コツ4：小旗を盾や先発隊につかおう</h3>
+        <p data-i18n="tip4Desc">小旗はおとされても1点だけ。あいての強い射線のあいだに小旗をすべり込ませてブロックしたり、壁をくずす係に大活躍させよう！</p>
       </div>
     </div>
   </section>
 
   <div class="footer-cta">
-    <p>ルールがわかったら、さっそく遊んでみよう！</p>
+    <p data-i18n="ctaText">ルールがわかったら、さっそく遊んでみよう！</p>
     <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-      <a class="btn primary" href="index.html">🎮 キャップ源平をプレイする</a>
-      <a class="btn" href="print-caps.html">🖨 ボトルキャップ用のデザイン印刷（A4）</a>
+      <a class="btn primary" href="index.html" data-i18n="ctaPlay">🎮 キャップ源平をプレイする</a>
+      <a class="btn" href="print-caps.html" data-i18n="ctaPrint">🖨 ボトルキャップ用のデザイン印刷（A4）</a>
     </div>
   </div>
 
   <!-- 制作者SNSリンク -->
-  <footer class="creator-footer" aria-label="制作者のSNSリンク">
-    <p class="creator-title">制作者のSNS・記事（最新情報や開発メモ）</p>
+  <footer class="creator-footer" aria-label="Creator SNS">
+    <p class="creator-title" data-i18n="creatorTitle">制作者のSNS・記事（最新情報や開発メモ）</p>
     <div class="sns-links">
       <a class="sns-btn x" href="https://x.com/AlexOh09584754" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）を開く">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -1384,10 +1425,435 @@
     </div>
   </footer>
 
-  <p class="credit">
+  <p class="credit" data-i18n="credit">
     キャップ源平（GENPEI BOTTLE CAP BATTLE）― 金沢の伝統遊戯「旗源平」をアレンジした教育・レクリエーション用ゲーム
   </p>
 </main>
 
+<script>
+(() => {
+  'use strict';
+
+  const M = {
+    ja: null, // uses default Japanese HTML markup verbatim!
+    en: {
+      pageTitle: 'Manual | Cap Genpei (GENPEI BOTTLE CAP BATTLE)',
+      nav1: '1. History', nav2: '2. Pieces', nav3: '3. How to Play', nav4: '4. Options & CPU', nav5: '5. Tips',
+      btnPrintCaps: '🖨 Cap Sheets', btnPrint: '🖨 Print', btnPlay: '🎮 Play Game',
+      coverKicker: 'Official Guide & Rulebook',
+      coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: 'Inspired by "Hatagenpei," a traditional New Year game from Kanazawa, Japan—reimagined as a fun 2D bottle-cap flick battle!',
+      coverCap: 'White Genji vs. Red Heike—17 bottle caps per side!',
+      metaPlayers: 'Players<strong>1–8 Players</strong>(vs CPU mode)', metaTime: 'Match Time<strong>2–5 min</strong>', metaAge: 'Ages<strong>Kids to Adults</strong>', metaCtrl: 'Controls<strong>Mouse & Touch</strong>',
+      sec1Title: 'What is Kanazawa’s traditional "Hatagenpei"?',
+      histP1: '<strong>Hatagenpei</strong> is a traditional indoor New Year game passed down in <strong>Kanazawa, Ishikawa</strong> since the <strong>Edo period</strong>.',
+      histP2: 'Created during the late Edo period under the 12th Kaga Domain lord Maeda Narinaga by martial artist <strong>Tsunesuke Hijikata</strong>, it taught families to keep courage and preparedness even in peaceful times.',
+      histOrig: '<strong>Original Hatagenpei Rules:</strong><br>Two teams—<strong>Genji (White)</strong> and <strong>Heike (Red)</strong>—roll <strong>two dice</strong> to capture each other’s flags (10 Small, 5 Medium, 1 Large, 1 Matoi). The first team to capture the opponent’s <strong>Matoi</strong> wins!',
+      histCap: 'In snowy Kanazawa, families rolled dice on tatami mats every New Year!',
+      diceCallsHead: '🎲 Fun Traditional Dice Calls in Hatagenpei',
+      call1Pips: '1 & 5', call1Name: '"Umegaichi!"', call1Desc: 'The best roll! Named after the Maeda clan’s plum-blossom crest ("Maeda is #1"). Take 1 Medium Flag and roll again!',
+      call2Pips: '1 & 1', call2Name: '"Chinchin-kamokamo!"', call2Desc: 'Double ones! Take 2 Small Flags and roll again!',
+      call3Pips: '4 & 2', call3Name: '"Shinoni..."', call3Desc: 'The unluckiest roll—you must return 1 captured Medium Flag.',
+      histArrange: '<strong>How Cap Genpei Adapts It:</strong><br>Keeping the classic <strong>Genji vs. Heike</strong> rivalry, the <strong>17-piece set</strong>, and the <strong>Matoi showdown</strong>, Cap Genpei turns it into an intuitive bottle-cap flicking game anyone can enjoy!',
+      sec2Title: 'Factions & Bottle Caps (17 per side · 210 pts)',
+      facGenjiTitle: 'Genji (White · Left / Bottom)', facGenjiDesc: 'Crest: Gentian (Sasarindou).<br>In 1P vs CPU, this is <strong>your</strong> team!',
+      facHeikeTitle: 'Heike (Red · Right / Top)', facHeikeDesc: 'Crest: Swallowtail (Agehacho).<br>In 1P vs CPU, this is the <strong>CPU</strong> team!',
+      cap1Name: 'Matoi', cap1Pts: '100 pts', cap1Cnt: '× 1', cap1Note: 'Team commander! Losing it is huge (instant loss in Matoi mode).',
+      cap2Name: 'Large Flag', cap2Pts: '50 pts', cap2Cnt: '× 1', cap2Note: 'High-value ace piece—protect it and strike at the right time.',
+      cap3Name: 'Medium Flag', cap3Pts: '10 pts', cap3Cnt: '× 5', cap3Note: 'Balanced core pieces great for both offense and defense.',
+      cap4Name: 'Small Flag', cap4Pts: '1 pt', cap4Cnt: '× 10', cap4Note: 'Worth only 1 pt if lost—perfect as shields or vanguard attackers!',
+      sec3Title: 'How to Play (3 Steps)',
+      step1Title: 'Arrange Your Formation (Placement)',
+      step1Desc: 'Drag and drop your caps anywhere inside your own territory (behind the dashed center line). Overlaps are fixed automatically. Use <strong>Random</strong> or <strong>Reset</strong> anytime, then press <strong>Start Battle!</strong>',
+      step2Title: 'Roll the Dice & Flick in Turns (Battle)',
+      step2Desc: 'With <strong>🎲 Dice</strong> selected, a white/red die decides who goes first. On your turn, <strong>pull one of your caps backward and release</strong> like a slingshot. Green (weak) → Yellow (medium) → Red (strong!). A tiny pull cancels.',
+      flickCap: 'Pull opposite the direction you want to launch, then release!',
+      step3Title: 'Knock Caps Outside the White Border!',
+      step3Desc: 'When all caps stop, the turn switches. Any cap whose <strong>center crosses outside the white border is OUT</strong>, and its points go to the <strong>opponent</strong>.',
+      warnSelfKo: '<strong>⚠️ Watch out for Self-KO!</strong><br>If your own cap flies outside the white border, your opponent scores its points!',
+      winRulesBox: '<strong>🏆 Winning Conditions:</strong><br>• <strong>Timed Score (Default)</strong>: Most points when the timer (60/120/180s) ends wins!<br>• <strong>Capture Matoi</strong>: First to knock out the opponent’s 100pt Matoi wins!<br>* Knocking out all enemy caps always wins.',
+      winCap: 'Knock the opponent’s Matoi outside the white border for a dramatic victory!',
+      sec4Title: 'Settings & CPU Difficulty',
+      optModeHead: '👥 Match Modes',
+      optModeList: '<li><strong>1P vs CPU</strong> (Default): Play as Genji against Heike CPU.</li><li><strong>1 vs 1</strong>: 2 players take turns.</li><li><strong>Team Relay</strong>: 2–4 named players per team.</li>',
+      optCpuHead: '🤖 CPU Difficulty',
+      optCpuList: '<li><strong>Easy</strong>: Random formation with wide aim jitter—great for kids.</li><li><strong>Normal</strong>: Standard formation; targets edge caps and defends moderately.</li><li><strong>Hard</strong>: Defensive formation; reads shot lines to <strong>intercept, block, and evade</strong>!</li>',
+      optEnvHead: '✨ Friction, Size & Custom',
+      optEnvList: '<li><strong>Low / Medium / High</strong>: Choose slick desk, balanced paper, or grippy mat.</li><li><strong>Auto Device Fit</strong>: Automatically adapts for Phone (Portrait/Landscape), Tablet, and PC.</li><li><strong>Custom Counts</strong>: Customize 1–25 caps per team!</li>',
+      sec5Title: 'Pro Tips to Win',
+      tip1Title: '🛡 Tip 1: Keep Matoi Away from the Edge', tip1Desc: 'Place your Matoi safely away from all four white borders with a front wall of Small and Medium caps.',
+      tip2Title: '💨 Tip 2: Evade When in Danger', tip2Desc: 'If an enemy cap closes in on your Matoi, knock it away or <strong>move your Matoi to safety</strong>!',
+      tip3Title: '🎯 Tip 3: Control Your Power', tip3Desc: 'Shooting at 100% often causes self-KOs. Aim for 70–80% to knock the opponent out while staying inside!',
+      tip4Title: '⚖ Tip 4: Use Small Flags as Shields', tip4Desc: 'Small Flags only cost 1 point—slide them into enemy shot lines to block attacks!',
+      ctaText: 'Ready to play? Jump into the battle!', ctaPlay: '🎮 Play Cap Genpei', ctaPrint: '🖨 Printable Bottle Cap Sheets (A4)',
+      creatorTitle: 'Creator SNS & Articles',
+      credit: 'Cap Genpei (GENPEI BOTTLE CAP BATTLE) — Inspired by Kanazawa’s traditional game "Hatagenpei"',
+    },
+    zh: {
+      pageTitle: '玩法手册｜瓶盖源平（GENPEI BOTTLE CAP BATTLE）',
+      nav1: '1. 旗源平历史', nav2: '2. 棋子与阵营', nav3: '3. 玩法步骤', nav4: '4. 设置与CPU', nav5: '5. 制胜技巧',
+      btnPrintCaps: '🖨 瓶盖打印', btnPrint: '🖨 打印手册', btnPlay: '🎮 开始游戏',
+      coverKicker: '官方玩法指南 · 规则手册',
+      coverTitle: '瓶盖<span class="g">源</span><span class="h">平</span>',
+      coverLead: '将日本石川县金泽市自古流传的新年传统游戏“旗源平”，改编为用塑料瓶盖弹射对决的趣味2D游戏！',
+      coverCap: '白方源氏与红方平家，各用17个瓶盖展开对决！',
+      metaPlayers: '游玩人数<strong>1〜8人</strong>（含CPU模式）', metaTime: '单局时长<strong>约2〜5分钟</strong>', metaAge: '适合年龄<strong>小学生〜成人</strong>', metaCtrl: '操作方式<strong>鼠标・触屏</strong>',
+      sec1Title: '金泽传统游戏“旗源平”是什么？',
+      histP1: '<strong>旗源平</strong>是日本石川县金泽市自<strong>江户时代</strong>流传至今的新年室内游戏。',
+      histP2: '相传由江户末期加贺藩武术名家<strong>土方常辅</strong>创制，寄托着“居安思危、不忘勇气”的心愿，成为阖家同乐的传统游戏。',
+      histOrig: '<strong>传统旗源平玩法：</strong><br>分为<strong>源氏（白）</strong>与<strong>平家（红）</strong>两队，掷<strong>两颗骰子</strong>按点数争夺旗帜（小旗10、中旗5、大旗1、缠1），先夺得对方<strong>“缠”</strong>者获胜！',
+      histCap: '大雪纷飞的金泽新年，一家人在榻榻米上掷骰子欢聚一堂！',
+      diceCallsHead: '🎲 旗源平有趣的骰子口号（例）',
+      call1Pips: '1 和 5', call1Name: '“乌梅第一！”', call1Desc: '最好点数！取自加贺前田家梅钵家纹，意为“前田第一”。得1面中旗并再掷一次！',
+      call2Pips: '1 和 1', call2Name: '“亲密一对！”', call2Desc: '双1点！获得2面小旗并再掷一次！',
+      call3Pips: '4 和 2', call3Name: '“不吉利…”', call3Desc: '最遗憾的点数，需退还1面已夺得的中旗。',
+      histArrange: '<strong>“瓶盖源平”的创新改编：</strong><br>保留传统的<strong>红白对决、17枚旗帜构成与缠的攻防</strong>，改为直观有趣的<strong>瓶盖弹射物理对战</strong>！',
+      sec2Title: '阵营与瓶盖种类（每队17个·共210分）',
+      facGenjiTitle: '源氏（白·左/下）', facGenjiDesc: '家纹：笹龙胆风。<br>单人vsCPU模式中为<strong>你的</strong>队伍！',
+      facHeikeTitle: '平家（红·右/上）', facHeikeDesc: '家纹：扬羽蝶风。<br>单人vsCPU模式中为<strong>CPU</strong>队伍！',
+      cap1Name: '缠', cap1Pts: '100分', cap1Cnt: '× 1个', cap1Note: '全队大将！出界损失巨大（缠先取规则下直接落败）。',
+      cap2Name: '大旗', cap2Pts: '50分', cap2Cnt: '× 1个', cap2Note: '高分主力，注意保护并把握进攻时机。',
+      cap3Name: '中旗', cap3Pts: '10分', cap3Cnt: '× 5个', cap3Note: '攻守均衡的中坚力量。',
+      cap4Name: '小旗', cap4Pts: '1分', cap4Cnt: '× 10个', cap4Note: '出界仅失1分！最适合当肉盾和先锋突击。',
+      sec3Title: '玩法说明（3步骤）',
+      step1Title: '摆放阵型（布阵阶段）',
+      step1Desc: '在己方阵地内拖动摆放瓶盖，重叠会自动修正。可使用<strong>随机</strong>或<strong>重置</strong>，准备好后点击<strong>开始对战！</strong>',
+      step2Title: '掷骰决定先手并轮流弹射',
+      step2Desc: '选择<strong>🎲 掷骰子</strong>时随机决定先手。轮到你时<strong>向后拉动己方瓶盖并松开</strong>，颜色表示力度（绿→黄→红），轻拉松开可取消。',
+      flickCap: '朝目标反方向拉动后松开发射！',
+      step3Title: '撞出白框即可得分！',
+      step3Desc: '所有瓶盖停止后换边。<strong>瓶盖中心越过白框即出界</strong>，分数归<strong>对手</strong>所有。',
+      warnSelfKo: '<strong>⚠️ 小心自爆！</strong><br>用力过猛导致<strong>己方瓶盖</strong>出界时，分数也会加给对手！',
+      winRulesBox: '<strong>🏆 胜负规则：</strong><br>・<strong>限时总分战（默认）</strong>：时间结束（60/120/180秒）得分高者胜！<br>・<strong>击落缠即胜</strong>：先将对手100分缠撞出界者胜！<br>※ 无论哪种规则，击落对手全部瓶盖即直接获胜。',
+      winCap: '将对手的“缠”撞出白框外，一击定胜负！',
+      sec4Title: '设置选项与CPU强度',
+      optModeHead: '👥 对战模式',
+      optModeList: '<li><strong>单人 vs CPU</strong>（默认）：源氏（你）对战平家CPU。</li><li><strong>1对1</strong>：2人轮流对战。</li><li><strong>团队轮换</strong>：每队2〜4人输入名字轮流上阵。</li>',
+      optCpuHead: '🤖 CPU强度',
+      optCpuList: '<li><strong>简单</strong>：随机布阵，角度误差大，适合新手。</li><li><strong>普通</strong>：标准阵型，瞄准边缘棋子并适度防守。</li><li><strong>困难</strong>：防御阵型，会识别射界进行<strong>拦截、挡盾与回避</strong>！</li>',
+      optEnvHead: '✨ 摩擦、尺寸与自定义',
+      optEnvList: '<li><strong>低 / 中 / 高</strong>：光滑桌面、平衡纸面、高阻垫面。</li><li><strong>多端自动适配</strong>：自动识别手机（竖/横）、平板与电脑。</li><li><strong>数量自定义</strong>：每队可自定义1〜25个瓶盖！</li>',
+      sec5Title: '进阶制胜技巧',
+      tip1Title: '🛡 技巧1：让缠远离白框', tip1Desc: '把缠放在远离四边白框的位置，并用小旗、中旗在前方筑起防线。',
+      tip2Title: '💨 技巧2：危急时果断转移缠', tip2Desc: '敌方逼近缠时，可迎击敌人或<strong>直接把缠移到安全内侧</strong>！',
+      tip3Title: '🎯 技巧3：控制发射力度', tip3Desc: '满力容易同归于尽，70〜80%的力度往往能只把对手撞出去！',
+      tip4Title: '⚖ 技巧4：善用小旗当护盾', tip4Desc: '小旗仅值1分，滑入敌方射线上可有效阻挡进攻。',
+      ctaText: '了解规则后，立刻开始对决吧！', ctaPlay: '🎮 开始玩瓶盖源平', ctaPrint: '🖨 瓶盖贴纸设计打印（A4）',
+      creatorTitle: '作者社交媒体与文章',
+      credit: '瓶盖源平（GENPEI BOTTLE CAP BATTLE）— 改编自金泽传统游戏“旗源平”',
+    },
+    'zh-TW': {
+      pageTitle: '玩法手冊｜瓶蓋源平（GENPEI BOTTLE CAP BATTLE）',
+      nav1: '1. 旗源平歷史', nav2: '2. 棋子與陣營', nav3: '3. 玩法步驟', nav4: '4. 設定與CPU', nav5: '5. 致勝技巧',
+      btnPrintCaps: '🖨 瓶蓋列印', btnPrint: '🖨 列印手冊', btnPlay: '🎮 開始遊戲',
+      coverKicker: '官方玩法指南・規則手冊',
+      coverTitle: '瓶蓋<span class="g">源</span><span class="h">平</span>',
+      coverLead: '將日本石川縣金澤市自古流傳的新年傳統遊戲「旗源平」，改編為用寶特瓶蓋彈射對決的趣味2D遊戲！',
+      coverCap: '白方源氏與紅方平家，各用17個瓶蓋展開對決！',
+      metaPlayers: '遊玩人數<strong>1〜8人</strong>（含CPU模式）', metaTime: '單局時間<strong>約2〜5分鐘</strong>', metaAge: '適合年齡<strong>小學生〜成人</strong>', metaCtrl: '操作方式<strong>滑鼠・觸控</strong>',
+      sec1Title: '金澤傳統遊戲「旗源平」是什麼？',
+      histP1: '<strong>旗源平</strong>是日本石川縣金澤市自<strong>江戶時代</strong>流傳至今的新年室內遊戲。',
+      histP2: '相傳由江戶末期加賀藩武術名家<strong>土方常輔</strong>創製，寄託「居安思危、不忘勇氣」的心願，成為闔家同樂的傳統遊戲。',
+      histOrig: '<strong>傳統旗源平玩法：</strong><br>分為<strong>源氏（白）</strong>與<strong>平家（紅）</strong>兩隊，擲<strong>兩顆骰子</strong>依點數爭奪旗幟（小旗10、中旗5、大旗1、纏1），先奪得對方<strong>「纏」</strong>者獲勝！',
+      histCap: '大雪紛飛的金澤新年，一家人在榻榻米上擲骰子歡聚一堂！',
+      diceCallsHead: '🎲 旗源平有趣的骰子口號（例）',
+      call1Pips: '1 和 5', call1Name: '「烏梅第一！」', call1Desc: '最好點數！取自加賀前田家梅鉢家紋，意為「前田第一」。得1面中旗並再擲一次！',
+      call2Pips: '1 和 1', call2Name: '「親密一對！」', call2Desc: '雙1點！獲得2面小旗並再擲一次！',
+      call3Pips: '4 和 2', call3Name: '「不吉利…」', call3Desc: '最遺憾的點數，需退還1面已奪得的中旗。',
+      histArrange: '<strong>「瓶蓋源平」的創新改編：</strong><br>保留傳統的<strong>紅白對決、17枚旗幟構成與纏的攻防</strong>，改為直覺有趣的<strong>瓶蓋彈射物理對戰</strong>！',
+      sec2Title: '陣營與瓶蓋種類（每隊17個・共210分）',
+      facGenjiTitle: '源氏（白・左/下）', facGenjiDesc: '家紋：笹龍膽風。<br>單人vsCPU模式中為<strong>你的</strong>隊伍！',
+      facHeikeTitle: '平家（紅・右/上）', facHeikeDesc: '家紋：揚羽蝶風。<br>單人vsCPU模式中為<strong>CPU</strong>隊伍！',
+      cap1Name: '纏', cap1Pts: '100分', cap1Cnt: '× 1個', cap1Note: '全隊大將！出界損失巨大（纏先取規則下直接落敗）。',
+      cap2Name: '大旗', cap2Pts: '50分', cap2Cnt: '× 1個', cap2Note: '高分主力，注意保護並把握進攻時機。',
+      cap3Name: '中旗', cap3Pts: '10分', cap3Cnt: '× 5個', cap3Note: '攻守均衡的中堅力量。',
+      cap4Name: '小旗', cap4Pts: '1分', cap4Cnt: '× 10個', cap4Note: '出界僅失1分！最適合當護盾與先鋒突擊。',
+      sec3Title: '玩法說明（3步驟）',
+      step1Title: '擺放陣型（布陣階段）',
+      step1Desc: '在己方陣地內拖曳擺放瓶蓋，重疊會自動修正。可使用<strong>隨機</strong>或<strong>重設</strong>，準備好後點擊<strong>開始對戰！</strong>',
+      step2Title: '擲骰決定先攻並輪流彈射',
+      step2Desc: '選擇<strong>🎲 擲骰子</strong>時隨機決定先攻。輪到你時<strong>向後拉動己方瓶蓋並放開</strong>，顏色表示力道（綠→黃→紅），輕拉放開可取消。',
+      flickCap: '朝目標反方向拉動後放開發射！',
+      step3Title: '撞出白框即可得分！',
+      step3Desc: '所有瓶蓋停止後換邊。<strong>瓶蓋中心越過白框即出界</strong>，分數歸<strong>對手</strong>所有。',
+      warnSelfKo: '<strong>⚠️ 小心自爆！</strong><br>力道過猛導致<strong>己方瓶蓋</strong>出界時，分數也會加給對手！',
+      winRulesBox: '<strong>🏆 勝負規則：</strong><br>・<strong>限時總分戰（預設）</strong>：時間結束（60/120/180秒）得分高者勝！<br>・<strong>擊落纏即勝</strong>：先將對手100分纏撞出界者勝！<br>※ 無論哪種規則，擊落對手全部瓶蓋即直接獲勝。',
+      winCap: '將對手的「纏」撞出白框外，一擊定勝負！',
+      sec4Title: '設定選項與CPU強度',
+      optModeHead: '👥 對戰模式',
+      optModeList: '<li><strong>單人 vs CPU</strong>（預設）：源氏（你）對戰平家CPU。</li><li><strong>1對1</strong>：2人輪流對戰。</li><li><strong>團隊輪換</strong>：每隊2〜4人輸入名字輪流上陣。</li>',
+      optCpuHead: '🤖 CPU強度',
+      optCpuList: '<li><strong>簡單</strong>：隨機布陣，角度誤差大，適合新手。</li><li><strong>普通</strong>：標準陣型，瞄準邊緣棋子並適度防守。</li><li><strong>困難</strong>：防禦陣型，會判讀射線進行<strong>攔截、擋盾與迴避</strong>！</li>',
+      optEnvHead: '✨ 摩擦、尺寸與自訂',
+      optEnvList: '<li><strong>低 / 中 / 高</strong>：光滑桌面、平衡紙面、高阻墊面。</li><li><strong>裝置自動最佳化</strong>：自動偵測手機（直/橫）、平板與電腦。</li><li><strong>數量自訂</strong>：每隊可自訂1〜25個瓶蓋！</li>',
+      sec5Title: '進階致勝技巧',
+      tip1Title: '🛡 技巧1：讓纏遠離白框', tip1Desc: '把纏放在遠離四邊白框的位置，並用小旗、中旗在前方築起防線。',
+      tip2Title: '💨 技巧2：危急時果斷轉移纏', tip2Desc: '敵方逼近纏時，可迎擊敵人或<strong>直接把纏移到安全內側</strong>！',
+      tip3Title: '🎯 技巧3：控制發射力道', tip3Desc: '滿力容易同歸於盡，70〜80%的力道往往能只把對手撞出去！',
+      tip4Title: '⚖ 技巧4：善用小旗當護盾', tip4Desc: '小旗僅值1分，滑入敵方射線上可有效阻擋進攻。',
+      ctaText: '了解規則後，立刻開始對決吧！', ctaPlay: '🎮 開始玩瓶蓋源平', ctaPrint: '🖨 瓶蓋貼紙設計列印（A4）',
+      creatorTitle: '作者社群與文章',
+      credit: '瓶蓋源平（GENPEI BOTTLE CAP BATTLE）— 改編自金澤傳統遊戲「旗源平」',
+    },
+    ko: {
+      pageTitle: '설명서 | 캡 겐페이 (GENPEI BOTTLE CAP BATTLE)',
+      nav1: '1. 역사', nav2: '2. 캡과 진영', nav3: '3. 놀이 방법', nav4: '4. 설정 & CPU', nav5: '5. 승리 팁',
+      btnPrintCaps: '🖨 캡 인쇄', btnPrint: '🖨 인쇄', btnPlay: '🎮 게임 시작',
+      coverKicker: '공식 가이드 · 규칙서',
+      coverTitle: '캡 <span class="g">겐</span><span class="h">페이</span>',
+      coverLead: '일본 가나자와시의 전통 설놀이 "하타겐페이"를 페트병 뚜껑 튕기기 2D 배틀로 재탄생시킨 게임입니다!',
+      coverCap: '흰색 겐지와 빨강 헤이케, 팀당 17개의 캡으로 승부!',
+      metaPlayers: '인원<strong>1~8명</strong>(CPU 대전)', metaTime: '시간<strong>약 2~5분</strong>', metaAge: '대상<strong>어린이~성인</strong>', metaCtrl: '조작<strong>마우스·터치</strong>',
+      sec1Title: '가나자와 전통 놀이 "하타겐페이"란?',
+      histP1: '<strong>하타겐페이</strong>는 일본 이시카와현 가나자와시에 <strong>에도 시대</strong>부터 전해 내려오는 전통 실내 놀이입니다.',
+      histP2: '에도 말기 무술 명인 <strong>히지카타 쓰네스케</strong>가 "평화로운 때도 용기와 대비를 잊지 말자"는 뜻으로 고안했다고 전해집니다.',
+      histOrig: '<strong>원래 규칙:</strong><br><strong>겐지(흰색)</strong>와 <strong>헤이케(빨강)</strong>로 나뉘어 <strong>주사위 2개</strong>를 굴려 깃발(소기10·중기5·대기1·마토이1)을 빼앗으며, 먼저 상대의 <strong>마토이</strong>를 얻으면 승리합니다!',
+      histCap: '눈 내리는 가나자와 설날, 다다미 위에서 가족과 주사위를 굴리며 즐겼습니다.',
+      diceCallsHead: '🎲 재미있는 전통 주사위 구호',
+      call1Pips: '1 & 5', call1Name: '“우메가이치!”', call1Desc: '최고의 눈! 마에다 가문 문장(매화)에서 유래. 중기 1개 획득 + 한 번 더!',
+      call2Pips: '1 & 1', call2Name: '“친친카모카모!”', call2Desc: '1 더블! 소기 2개 획득 + 한 번 더!',
+      call3Pips: '4 & 2', call3Name: '“시노니…”', call3Desc: '아쉬운 눈. 빼앗은 중기 1개를 돌려줘야 합니다.',
+      histArrange: '<strong>캡 겐페이의 어레인지:</strong><br>전통 <strong>홍백 대결·17개 구성·마토이 공방</strong>을 그대로 살려 누구나 직관적으로 즐기는 병뚜껑 튕기기 게임으로 만들었습니다!',
+      sec2Title: '진영과 캡 종류 (팀당 17개 · 총 210점)',
+      facGenjiTitle: '겐지 (흰색 · 왼쪽/아래)', facGenjiDesc: '문장: 사사린도.<br>1인 vs CPU에서 <strong>당신</strong>의 팀입니다!',
+      facHeikeTitle: '헤이케 (빨강 · 오른쪽/위)', facHeikeDesc: '문장: 아게하초.<br>1인 vs CPU에서 <strong>CPU</strong> 팀입니다!',
+      cap1Name: '마토이', cap1Pts: '100점', cap1Cnt: '× 1개', cap1Note: '팀의 대장! 떨어지면 큰 손실(마토이 선취 시 즉시 패배).',
+      cap2Name: '대기', cap2Pts: '50점', cap2Cnt: '× 1개', cap2Note: '고득점 핵심 캡. 잘 지키며 기회를 노리세요.',
+      cap3Name: '중기', cap3Pts: '10점', cap3Cnt: '× 5개', cap3Note: '공수 균형이 좋은 주력 캡.',
+      cap4Name: '소기', cap4Pts: '1점', cap4Cnt: '× 10개', cap4Note: '떨어져도 1점뿐! 방패나 선발대로 맹활약.',
+      sec3Title: '놀이 방법 (3단계)',
+      step1Title: '진형 배치하기',
+      step1Desc: '자신의 진영 안에서 캡을 드래그해 배치하세요. 겹침은 자동 보정됩니다. 준비되면 <strong>대결 시작!</strong>을 누르세요.',
+      step2Title: '주사위로 선공 결정 후 튕기기',
+      step2Desc: '<strong>🎲 주사위</strong>로 선공을 정한 뒤, 자기 차례에 <strong>캡을 뒤로 당겼다 놓아</strong> 발사합니다. 조금만 당기면 취소됩니다.',
+      flickCap: '나아가고 싶은 방향의 반대로 당겨서 놓으세요!',
+      step3Title: '흰 테두리 밖으로 밀어내 득점!',
+      step3Desc: '모든 캡이 멈추면 다음 차례로 넘어갑니다. <strong>캡 중심이 흰 테두리를 넘으면 아웃</strong>되며 점수는 <strong>상대</strong>에게 갑니다.',
+      warnSelfKo: '<strong>⚠️ 자폭 주의!</strong><br>내 캡이 테두리 밖으로 나가도 상대 점수가 됩니다!',
+      winRulesBox: '<strong>🏆 승리 규칙:</strong><br>• <strong>시간제 점수전 (기본)</strong>: 제한 시간(60/120/180초) 종료 시 높은 점수가 승리!<br>• <strong>마토이 선취</strong>: 상대 마토이(100점)를 먼저 떨어뜨리면 즉시 승리!<br>※ 상대 캡을 모두 떨어뜨려도 승리합니다.',
+      winCap: '상대의 마토이를 테두리 밖으로 날려버리면 승부 결정!',
+      sec4Title: '설정 옵션 & CPU 난이도',
+      optModeHead: '👥 대전 방식',
+      optModeList: '<li><strong>1인 vs CPU</strong> (기본): 겐지(나) vs 헤이케 CPU.</li><li><strong>1 대 1</strong>: 2인 번갈아 대전.</li><li><strong>팀 교대전</strong>: 팀당 2~4명 순서대로 플레이.</li>',
+      optCpuHead: '🤖 CPU 난이도',
+      optCpuList: '<li><strong>쉬움</strong>: 랜덤 배치·큰 오차, 어린이 추천.</li><li><strong>보통</strong>: 표준 진형, 테두리 근처 공략.</li><li><strong>어려움</strong>: 방어 진형, 사선을 읽어 <strong>요격·방패·회피</strong>하는 전략 AI!</li>',
+      optEnvHead: '✨ 마찰 · 자동 최적화',
+      optEnvList: '<li><strong>낮음 / 보통 / 높음</strong>: 책상·종이·매트 마찰력 선택.</li><li><strong>기기 자동 최적화</strong>: 스마트폰(세로/가로)·태블릿·PC 자동 맞춤.</li><li><strong>캡 개수 커스텀</strong>: 팀당 1~25개 자유 설정!</li>',
+      sec5Title: '이기는 팁',
+      tip1Title: '🛡 팁 1: 마토이는 테두리에서 멀리', tip1Desc: '네 면 테두리에서 떨어뜨려 두고 앞에 소기·중기 벽을 세우세요.',
+      tip2Title: '💨 팁 2: 위기엔 마토이 회피!', tip2Desc: '상대가 바짝 다가오면 요격하거나 <strong>마토이를 안전한 안쪽으로 이동</strong>시키세요.',
+      tip3Title: '🎯 팁 3: 힘 조절이 핵심', tip3Desc: '100%로 치면 함께 떨어지기 쉽습니다. 70~80%로 상대만 떨어뜨려 보세요.',
+      tip4Title: '⚖ 팁 4: 소기를 방패로 활용', tip4Desc: '소기는 1점뿐! 상대의 직선 공격 경로에 끼워 넣어 막아보세요.',
+      ctaText: '규칙을 알았다면 바로 대결해 보세요!', ctaPlay: '🎮 캡 겐페이 플레이', ctaPrint: '🖨 병뚜껑 디자인 인쇄 (A4)',
+      creatorTitle: '제작자 SNS 및 글',
+      credit: '캡 겐페이 (GENPEI BOTTLE CAP BATTLE) — 가나자와 전통 놀이 "하타겐페이" 어레인지',
+    },
+    ru: {
+      pageTitle: 'Правила | Кэп Гэмпэй (GENPEI BOTTLE CAP BATTLE)',
+      nav1: '1. История', nav2: '2. Крышки', nav3: '3. Как играть', nav4: '4. Режимы и ИИ', nav5: '5. Советы',
+      btnPrintCaps: '🖨 Печать крышек', btnPrint: '🖨 Печать', btnPlay: '🎮 Играть',
+      coverKicker: 'Официальное руководство и правила',
+      coverTitle: 'Кэп <span class="g">Гэм</span><span class="h">пэй</span>',
+      coverLead: 'Традиционная новогодняя игра «Хатагэмпэй» из Канадзавы (Япония), переосмысленная в весёлую 2D-дуэль крышками от бутылок!',
+      coverCap: 'Белые Гэндзи против красных Хэйкэ — по 17 крышек с каждой стороны!',
+      metaPlayers: 'Игроки<strong>1–8 игроков</strong>(есть ИИ)', metaTime: 'Время партии<strong>2–5 мин</strong>', metaAge: 'Возраст<strong>Для всех</strong>', metaCtrl: 'Управление<strong>Мышь и тач</strong>',
+      sec1Title: 'Что такое традиционная игра «Хатагэмпэй»?',
+      histP1: '<strong>Хатагэмпэй</strong> — старинная новогодняя игра города <strong>Канадзава</strong> (префектура Исикава), известная с <strong>эпохи Эдо</strong>.',
+      histP2: 'Считается, что её создал мастер боевых искусств <strong>Цунэсукэ Хидзиката</strong>, чтобы даже в мирное время семьи не забывали о смелости и готовности.',
+      histOrig: '<strong>Оригинальные правила:</strong><br>Команды <strong>Гэндзи (белые)</strong> и <strong>Хэйкэ (красные)</strong> бросают <strong>два кубика</strong> и забирают флаги соперника (10 малых, 5 средних, 1 большой, 1 Матой). Побеждает тот, кто первым захватит <strong>Матой</strong>!',
+      histCap: 'Зимой в Канадзаве вся семья собиралась на татами и бросала кубики!',
+      diceCallsHead: '🎲 Весёлые выкрики на кубиках',
+      call1Pips: '1 и 5', call1Name: '«Умэгаити!»', call1Desc: 'Лучший бросок в честь герба клана Маэда. Забираете 1 средний флаг и бросаете снова!',
+      call2Pips: '1 и 1', call2Name: '«Тинтин-камокамо!»', call2Desc: 'Две единицы! Забираете 2 малых флага и ходите ещё раз!',
+      call3Pips: '4 и 2', call3Name: '«Синони…»', call3Desc: 'Неудачный бросок — придётся вернуть 1 захваченный средний флаг.',
+      histArrange: '<strong>Как устроен «Кэп Гэмпэй»:</strong><br>Сохранив дуэль <strong>Гэндзи и Хэйкэ</strong>, <strong>набор из 17 фигур</strong> и охоту за <strong>Матой</strong>, мы превратили игру в динамичную физическую битву крышками!',
+      sec2Title: 'Кланы и крышки (по 17 шт. · 210 очков)',
+      facGenjiTitle: 'Гэндзи (Белые · слева/снизу)', facGenjiDesc: 'Герб: горечавка.<br>В режиме против ИИ это <strong>ваша</strong> команда!',
+      facHeikeTitle: 'Хэйкэ (Красные · справа/сверху)', facHeikeDesc: 'Герб: бабочка-парусник.<br>В режиме против ИИ это команда <strong>ИИ</strong>!',
+      cap1Name: 'Матой', cap1Pts: '100 очк.', cap1Cnt: '× 1', cap1Note: 'Главный флагман! Потеря критична (мгновенное поражение в режиме Матой).',
+      cap2Name: 'Большой флаг', cap2Pts: '50 очк.', cap2Cnt: '× 1', cap2Note: 'Ценная фигура — берегите её и атакуйте в нужный момент.',
+      cap3Name: 'Средний флаг', cap3Pts: '10 очк.', cap3Cnt: '× 5', cap3Note: 'Универсальная основа для атаки и защиты.',
+      cap4Name: 'Малый флаг', cap4Pts: '1 очк.', cap4Cnt: '× 10', cap4Note: 'Стоит всего 1 очко — идеален для щита и прорыва!',
+      sec3Title: 'Как играть (3 шага)',
+      step1Title: 'Расставьте крышки',
+      step1Desc: 'Перетащите крышки на своей половине поля. Наложения исправляются автоматически. Нажмите <strong>В бой!</strong>',
+      step2Title: 'Кубик и ходы по очереди',
+      step2Desc: 'Кубик выбирает первого игрока. В свой ход <strong>оттяните свою крышку назад и отпустите</strong>. Цвет показывает силу (зелёный→жёлтый→красный). Короткое натяжение отменяет удар.',
+      flickCap: 'Тяните в сторону, противоположную удару, и отпускайте!',
+      step3Title: 'Выбивайте за белую рамку!',
+      step3Desc: 'Когда все крышки остановятся, ход переходит дальше. Если <strong>центр крышки вышел за белую рамку — она выбывает</strong>, а очки идут <strong>сопернику</strong>.',
+      warnSelfKo: '<strong>⚠️ Осторожно: самовылет!</strong><br>Если ваша крышка вылетит за край, очки получит соперник!',
+      winRulesBox: '<strong>🏆 Условия победы:</strong><br>• <strong>На очки по времени (по умолчанию)</strong>: больше очков к концу таймера (60/120/180с).<br>• <strong>Выбить Матой</strong>: первым выбить 100-очковый Матой соперника!<br>* Выбивание всех крышек соперника всегда приносит победу.',
+      winCap: 'Выбейте вражеский Матой за белую рамку для яркой победы!',
+      sec4Title: 'Настройки и сложность ИИ',
+      optModeHead: '👥 Режимы',
+      optModeList: '<li><strong>1И против ИИ</strong> (по умолчанию): вы против Хэйкэ ИИ.</li><li><strong>1 на 1</strong>: два игрока по очереди.</li><li><strong>Команды</strong>: 2–4 игрока в каждой команде.</li>',
+      optCpuHead: '🤖 Сложность ИИ',
+      optCpuList: '<li><strong>Лёгкий</strong>: случайная расстановка и большой разброс.</li><li><strong>Средний</strong>: стандартная расстановка, целится у краёв.</li><li><strong>Сложный</strong>: защита Матой — ИИ <strong>перехватывает, блокирует и уклоняется</strong>!</li>',
+      optEnvHead: '✨ Трение и устройства',
+      optEnvList: '<li><strong>Низкое / Среднее / Высокое</strong>: скользкий стол, бумага или коврик.</li><li><strong>Авто-адаптация</strong>: смартфон (верт./гориз.), планшет и ПК.</li><li><strong>Своё число крышек</strong>: от 1 до 25 на команду!</li>',
+      sec5Title: 'Советы для победы',
+      tip1Title: '🛡 Совет 1: Держите Матой вдали от края', tip1Desc: 'Поставьте Матой в глубине поля и прикройте его стеной из малых и средних крышек.',
+      tip2Title: '💨 Совет 2: Уводите Матой из-под удара', tip2Desc: 'Если соперник подобрался близко, сбейте его или <strong>отведите Матой в центр</strong>!',
+      tip3Title: '🎯 Совет 3: Контролируйте силу', tip3Desc: 'Удар на 100% часто уносит и вашу крышку. 70–80% помогут выбить только соперника.',
+      tip4Title: '⚖ Совет 4: Малые флаги — лучший щит', tip4Desc: 'Они стоят всего 1 очко — ставьте их на линию атаки врага.',
+      ctaText: 'Готовы к битве? Пора играть!', ctaPlay: '🎮 Играть в Кэп Гэмпэй', ctaPrint: '🖨 Печать наклеек на крышки (A4)',
+      creatorTitle: 'Соцсети и статьи автора',
+      credit: 'Кэп Гэмпэй (GENPEI BOTTLE CAP BATTLE) — по мотивам традиционной игры «Хатагэмпэй» из Канадзавы',
+    },
+  };
+
+  // Concise localized manuals for remaining 8 languages (hi, es, vi, th, fr, it, de)
+  const EXTRA = {
+    hi: {
+      pageTitle: 'मैनुअल | कैप गेनपेई',
+      nav1: '1. इतिहास', nav2: '2. कैप', nav3: '3. नियम', nav4: '4. सेटिंग', nav5: '5. टिप्स',
+      btnPrintCaps: '🖨 कैप प्रिंट', btnPrint: '🖨 प्रिंट', btnPlay: '🎮 खेलें',
+      coverKicker: 'आधिकारिक नियम पुस्तिका', coverTitle: 'कैप <span class="g">गेन</span><span class="h">पेई</span>',
+      coverLead: 'जापान के कानाज़ावा शहर के पारंपरिक खेल "हातागेनपेई" से प्रेरित मज़ेदार 2D बोतल कैप फ़्लिक गेम!',
+      coverCap: 'सफ़ेद गेनजी बनाम लाल हेइके — हर टीम के 17 कैप!',
+      sec1Title: 'कानाज़ावा का पारंपरिक खेल "हातागेनपेई"',
+      sec2Title: 'टीम और कैप के प्रकार (प्रति टीम 17 · 210 अंक)',
+      sec3Title: 'कैसे खेलें (3 कदम)', sec4Title: 'सेटिंग्स और CPU स्तर', sec5Title: 'जीतने के टिप्स',
+      ctaText: 'नियम समझ गए? अब खेल शुरू करें!', ctaPlay: '🎮 कैप गेनपेई खेलें', ctaPrint: '🖨 कैप डिज़ाइन प्रिंट (A4)',
+      creatorTitle: 'निर्माता के सोशल लिंक',
+    },
+    es: {
+      pageTitle: 'Manual | Cap Genpei',
+      nav1: '1. Historia', nav2: '2. Tapas', nav3: '3. Cómo Jugar', nav4: '4. Opciones y CPU', nav5: '5. Consejos',
+      btnPrintCaps: '🖨 Imprimir Tapas', btnPrint: '🖨 Imprimir', btnPlay: '🎮 Jugar',
+      coverKicker: 'Guía Oficial y Reglamento', coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: '¡Inspirado en "Hatagenpei", el juego tradicional de Año Nuevo de Kanazawa (Japón), adaptado como batalla 2D con tapas de botella!',
+      coverCap: '¡Genji blanco contra Heike rojo: 17 tapas por bando!',
+      sec1Title: '¿Qué es el tradicional "Hatagenpei" de Kanazawa?',
+      sec2Title: 'Bandos y Tipos de Tapas (17 por bando · 210 pts)',
+      sec3Title: 'Cómo Jugar (3 Pasos)', sec4Title: 'Ajustes y Dificultad CPU', sec5Title: 'Consejos para Ganar',
+      ctaText: '¿Listo? ¡A jugar!', ctaPlay: '🎮 Jugar Cap Genpei', ctaPrint: '🖨 Imprimir Tapas (A4)',
+      creatorTitle: 'Redes y Artículos del Creador',
+    },
+    vi: {
+      pageTitle: 'Hướng Dẫn | Cap Genpei',
+      nav1: '1. Lịch Sử', nav2: '2. Quân Nắp', nav3: '3. Cách Chơi', nav4: '4. Cài Đặt & CPU', nav5: '5. Mẹo Thắng',
+      btnPrintCaps: '🖨 In Nắp', btnPrint: '🖨 In', btnPlay: '🎮 Chơi Ngay',
+      coverKicker: 'Hướng Dẫn Chính Thức', coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: 'Lấy cảm hứng từ trò chơi truyền thống "Hatagenpei" của thành phố Kanazawa (Nhật Bản), biến tấu thành trận đấu bắn nắp chai 2D cực vui!',
+      coverCap: 'Genji trắng đấu Heike đỏ — 17 nắp chai mỗi đội!',
+      sec1Title: 'Trò chơi truyền thống "Hatagenpei" ở Kanazawa',
+      sec2Title: 'Hai Phe & Các Loại Nắp (17 nắp/đội · 210 điểm)',
+      sec3Title: 'Cách Chơi (3 Bước)', sec4Title: 'Cài Đặt & Độ Khó CPU', sec5Title: 'Mẹo Chiến Thắng',
+      ctaText: 'Sẵn sàng chưa? Vào trận ngay!', ctaPlay: '🎮 Chơi Cap Genpei', ctaPrint: '🖨 In Thiết Kế Nắp Chai (A4)',
+      creatorTitle: 'Mạng xã hội & Bài viết tác giả',
+    },
+    th: {
+      pageTitle: 'คู่มือ | แคปเก็นเป',
+      nav1: '1. ประวัติ', nav2: '2. ฝาและทีม', nav3: '3. วิธีเล่น', nav4: '4. ตั้งค่า & CPU', nav5: '5. เทคนิค',
+      btnPrintCaps: '🖨 พิมพ์ฝา', btnPrint: '🖨 พิมพ์', btnPlay: '🎮 เริ่มเล่น',
+      coverKicker: 'คู่มือและกติกาอย่างเป็นทางการ', coverTitle: 'แคป<span class="g">เก็น</span><span class="h">เป</span>',
+      coverLead: 'ดัดแปลงจากเกมปีใหม่โบราณ "ฮาตะเก็นเป" ของเมืองคานาซาวะ ประเทศญี่ปุ่น ให้กลายเป็นเกมดีดฝาขวด 2D สุดสนุก!',
+      coverCap: 'เก็นจิสีขาว ปะทะ เฮเคะสีแดง — ฝั่งละ 17 ฝา!',
+      sec1Title: 'เกมดั้งเดิม "ฮาตะเก็นเป" แห่งคานาซาวะ',
+      sec2Title: 'ทีมและชนิดของฝา (ทีมละ 17 ฝา · 210 แต้ม)',
+      sec3Title: 'วิธีเล่น (3 ขั้นตอน)', sec4Title: 'การตั้งค่าและระดับ CPU', sec5Title: 'เทคนิคเอาชนะ',
+      ctaText: 'เข้าใจกติกาแล้ว มาเริ่มสนุกกันเลย!', ctaPlay: '🎮 เล่นแคปเก็นเป', ctaPrint: '🖨 พิมพ์ลายฝาขวด (A4)',
+      creatorTitle: 'ช่องทางติดตามผู้สร้าง',
+    },
+    fr: {
+      pageTitle: 'Manuel | Cap Genpei',
+      nav1: '1. Histoire', nav2: '2. Bouchons', nav3: '3. Règles', nav4: '4. Options & CPU', nav5: '5. Astuces',
+      btnPrintCaps: '🖨 Imprimer Bouchons', btnPrint: '🖨 Imprimer', btnPlay: '🎮 Jouer',
+      coverKicker: 'Guide Officiel & Règles', coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: 'Inspiré du « Hatagenpei », jeu traditionnel du Nouvel An de Kanazawa (Japon), réinventé en duel 2D de bouchons !',
+      coverCap: 'Genji blanc contre Heike rouge — 17 bouchons par camp !',
+      sec1Title: 'Qu’est-ce que le « Hatagenpei » de Kanazawa ?',
+      sec2Title: 'Camps et Bouchons (17 par camp · 210 pts)',
+      sec3Title: 'Comment Jouer (3 Étapes)', sec4Title: 'Options et Difficulté CPU', sec5Title: 'Astuces pour Gagner',
+      ctaText: 'Prêt ? Lancez la partie !', ctaPlay: '🎮 Jouer à Cap Genpei', ctaPrint: '🖨 Imprimer les Bouchons (A4)',
+      creatorTitle: 'Réseaux & Articles du Créateur',
+    },
+    it: {
+      pageTitle: 'Manuale | Cap Genpei',
+      nav1: '1. Storia', nav2: '2. Tappi', nav3: '3. Come Giocare', nav4: '4. Opzioni e CPU', nav5: '5. Consigli',
+      btnPrintCaps: '🖨 Stampa Tappi', btnPrint: '🖨 Stampa', btnPlay: '🎮 Gioca',
+      coverKicker: 'Guida Ufficiale e Regolamento', coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: 'Ispirato a "Hatagenpei", tradizionale gioco di Capodanno di Kanazawa (Giappone), trasformato in una battaglia 2D di tappi!',
+      coverCap: 'Genji bianco contro Heike rosso — 17 tappi per squadra!',
+      sec1Title: 'Cos’è il tradizionale "Hatagenpei" di Kanazawa?',
+      sec2Title: 'Squadre e Tipi di Tappi (17 per lato · 210 pt)',
+      sec3Title: 'Come Giocare (3 Passi)', sec4Title: 'Opzioni e Difficoltà CPU', sec5Title: 'Consigli per Vincere',
+      ctaText: 'Pronto? Inizia subito la sfida!', ctaPlay: '🎮 Gioca a Cap Genpei', ctaPrint: '🖨 Stampa Tappi (A4)',
+      creatorTitle: 'Social e Articoli del Creatore',
+    },
+    de: {
+      pageTitle: 'Anleitung | Cap Genpei',
+      nav1: '1. Geschichte', nav2: '2. Deckel', nav3: '3. Spielregeln', nav4: '4. Optionen & CPU', nav5: '5. Tipps',
+      btnPrintCaps: '🖨 Deckel drucken', btnPrint: '🖨 Drucken', btnPlay: '🎮 Spielen',
+      coverKicker: 'Offizielle Anleitung & Regeln', coverTitle: 'Cap <span class="g">Gen</span><span class="h">pei</span>',
+      coverLead: 'Inspiriert vom traditionellen Neujahrsspiel „Hatagenpei“ aus Kanazawa (Japan) — neu erfunden als 2D-Flaschendeckel-Duell!',
+      coverCap: 'Weißes Genji gegen rotes Heike — 17 Deckel pro Team!',
+      sec1Title: 'Was ist das traditionelle „Hatagenpei“ aus Kanazawa?',
+      sec2Title: 'Teams & Deckelarten (17 pro Team · 210 Pkt)',
+      sec3Title: 'So wird gespielt (3 Schritte)', sec4Title: 'Optionen & CPU-Stärke', sec5Title: 'Profi-Tipps zum Sieg',
+      ctaText: 'Bereit? Starte das Duell!', ctaPlay: '🎮 Cap Genpei spielen', ctaPrint: '🖨 Deckel-Vorlagen drucken (A4)',
+      creatorTitle: 'SNS & Beiträge des Autors',
+    },
+  };
+
+  for (const [lang, partial] of Object.entries(EXTRA)) {
+    M[lang] = { ...M.en, ...partial };
+  }
+
+  // Snapshot original Japanese HTML so switching back to 'ja' restores ruby furigana verbatim
+  const JA_TEXT = {};
+  const JA_HTML = {};
+  const JA_TITLE = document.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { JA_TEXT[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { JA_HTML[el.dataset.i18nHtml] = el.innerHTML; });
+
+  const langSel = document.getElementById('lang-select-manual');
+
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem('cap_genpei_lang');
+      if (saved && (saved === 'ja' || M[saved])) return saved;
+    } catch (_) {}
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ja'];
+    for (const raw of langs) {
+      const lower = String(raw || '').toLowerCase();
+      if (lower.startsWith('zh-tw') || lower.startsWith('zh-hant') || lower.startsWith('zh-hk')) return 'zh-TW';
+      const code = lower.slice(0, 2);
+      if (code === 'ja' || M[code]) return code;
+    }
+    return 'ja';
+  }
+
+  function applyManualLang(lang) {
+    const valid = (lang === 'ja' || M[lang]) ? lang : 'ja';
+    document.documentElement.lang = valid;
+    try { localStorage.setItem('cap_genpei_lang', valid); } catch (_) {}
+    langSel.value = valid;
+
+    if (valid === 'ja') {
+      document.title = JA_TITLE;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = JA_TEXT[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = JA_HTML[el.dataset.i18nHtml]; });
+      return;
+    }
+
+    const dict = M[valid] || M.en;
+    document.title = dict.pageTitle || M.en.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.dataset.i18nHtml;
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+  }
+
+  langSel.addEventListener('change', e => applyManualLang(e.target.value));
+  applyManualLang(detectLang());
+})();
+</script>
 </body>
 </html>

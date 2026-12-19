@@ -529,7 +529,15 @@
   .lang-bar {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 6px;
+  }
+
+  .lang-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
   }
 
   .lang-select {
@@ -1347,18 +1355,21 @@
 <!-- ==================== SETUP SCREEN ==================== -->
 <main id="setup-screen">
   <div class="lang-bar">
+    <label class="lang-label" for="lang-select-setup">🌐 Language</label>
     <select class="lang-select" id="lang-select-setup" aria-label="Language">
-      <option value="ja">🌐 日本語</option>
-      <option value="en">🌐 English</option>
-      <option value="zh">🌐 中文</option>
-      <option value="hi">🌐 हिन्दी</option>
-      <option value="es">🌐 Español</option>
-      <option value="ko">🌐 한국어</option>
-      <option value="vi">🌐 Tiếng Việt</option>
-      <option value="th">🌐 ภาษาไทย</option>
-      <option value="fr">🌐 Français</option>
-      <option value="it">🌐 Italiano</option>
-      <option value="de">🌐 Deutsch</option>
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="zh">中文 (简体)</option>
+      <option value="zh-TW">繁體中文 (台灣)</option>
+      <option value="ko">한국어</option>
+      <option value="th">ภาษาไทย</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="hi">हिन्दी</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="de">Deutsch</option>
+      <option value="ru">Русский</option>
     </select>
   </div>
   <header class="hero">
@@ -1584,18 +1595,20 @@
         <div class="timer-box hidden" id="timer-box">02:00</div>
         <button type="button" class="icon-btn" id="btn-sound">🔊 音あり</button>
         <button type="button" class="icon-btn" id="btn-back-setup" data-i18n="btnSettings">⚙ 設定</button>
-        <select class="lang-select mini" id="lang-select-hud" aria-label="Language">
+        <select class="lang-select mini" id="lang-select-hud" aria-label="Language" title="Language">
           <option value="ja">JA</option>
           <option value="en">EN</option>
           <option value="zh">ZH</option>
+          <option value="zh-TW">TW</option>
+          <option value="ko">KO</option>
+          <option value="th">TH</option>
+          <option value="vi">VI</option>
           <option value="hi">HI</option>
           <option value="es">ES</option>
-          <option value="ko">KO</option>
-          <option value="vi">VI</option>
-          <option value="th">TH</option>
           <option value="fr">FR</option>
           <option value="it">IT</option>
           <option value="de">DE</option>
+          <option value="ru">RU</option>
         </select>
       </div>
     </div>
@@ -2638,6 +2651,172 @@
       aimCancel: 'Abbruch', aimWeak: 'Schwach {pct}%', aimMed: 'Mittel {pct}%', aimStrong: 'Stark! {pct}%',
       popMatoi: '+100! MATOI!', popPts: '+{pts}',
     },
+    'zh-TW': {
+      pageTitle: '瓶蓋源平（旗源平2D彈射對戰）',
+      heroBadge: '傳統旗源平改編 · 2D彈射對戰',
+      heroTitleHtml: '瓶蓋<span class="g-word">源</span><span class="h-word">平</span>',
+      heroSub: '向後拉動瓶蓋並放開，把對手的瓶蓋撞出白框外！',
+      linkManual: '📖 旗源平歷史與玩法手冊',
+      linkPrint: '🖨 瓶蓋貼紙設計列印 (A4)',
+      btnToPlace: '前往布陣 →',
+      secMode: '對戰模式', mode1v1: '1對1（個人賽）', mode1v1Sub: '2人輪流對戰',
+      modeCpu: '單人 vs CPU', modeCpuSub: '源氏 vs 平家CPU',
+      modeTeam: '團隊輪換', modeTeamSub: '每隊2〜4人輪流',
+      secFirstTurn: '先攻決定方式',
+      genjiFull: '源氏（白）', heikeFull: '平家（紅）', genjiShort: '源氏', heikeShort: '平家',
+      genjiKanji: '源', heikeKanji: '平',
+      ftYouFirst: '你先出手', ftCpuFirst: 'CPU先出手',
+      ftGenjiFirst: '源氏先攻', ftHeikeFirst: '平家先攻',
+      firstDice: '🎲 擲骰子', firstDiceSub: '隨機決定先攻',
+      secCpuLevel: 'CPU強度（你：源氏 ／ CPU：平家）',
+      cpuEasy: '簡單', cpuEasySub: '適合新手與小朋友',
+      cpuNormal: '普通', cpuNormalSub: '瞄準邊緣棋子',
+      cpuHard: '困難', cpuHardSub: '攻守兼備的本格AI',
+      team2: '2人隊', team3: '3人隊', team4: '4人隊',
+      teamGenjiHead: '源氏（白）隊員', teamHeikeHead: '平家（紅）隊員',
+      secRule: '勝利規則',
+      ruleMatoi: '擊落纏即勝', ruleMatoiSub: '先撞落100分大將',
+      ruleTime: '限時總分戰', ruleTimeSub: '時間結束比拚總分',
+      t60: '60秒', t60Sub: '快速', t120: '120秒', t120Sub: '推薦', t180: '180秒', t180Sub: '持久',
+      secFriction: '桌面摩擦力',
+      fricLow: '低（很滑）', fricLowSub: '光滑桌面',
+      fricMed: '中（適中）', fricMedSub: '紙面・平衡',
+      fricHigh: '高（易停）', fricHighSub: '墊面・阻力大',
+      secField: '場地與瓶蓋尺寸',
+      lblWidth: '寬度', lblHeight: '高度', lblCapSize: '瓶蓋大小',
+      prePhoneV: '📱 手機直式', prePhoneH: '📱 手機橫式', preTablet: '📟 平板', prePc: '💻 電腦標準',
+      devPhoneV: '📱 手機（直式）自動最佳化', devPhoneH: '📱 手機（橫式）自動最佳化',
+      devTablet: '📟 平板自動最佳化', devPc: '💻 電腦自動最佳化',
+      capSummary: '瓶蓋種類（每隊{n}個・共{pts}分）',
+      btnCapCustomOpen: '⚙ 自訂數量', btnCapCustomClose: '✕ 收合設定',
+      capCustomNote: '※ 每隊總數可設 1〜25 個（標準：17個）',
+      btnResetCaps: '↺ 恢復標準（17個）',
+      creatorTitle: '作者社群與文章',
+      capMatoi: '纏', capLarge: '大旗', capMedium: '中旗', capSmall: '小旗',
+      capBadgeMatoi: '纏', capBadgeLarge: '大', capBadgeMedium: '中', capBadgeSmall: '小',
+      ptUnit: '分', countUnit: '個',
+      you: '你', youGenji: '你（源氏）', cpuLabel: '平家CPU（{lv}）', nextPrefix: '下一位：',
+      btnSoundOn: '🔊 音效開', btnSoundOff: '🔇 靜音', btnSettings: '⚙ 設定',
+      btnRandGenji: '🎲 源氏隨機', btnResetGenji: '↺ 源氏重設',
+      btnRandHeike: '🎲 平家隨機', btnResetHeike: '↺ 平家重設',
+      btnStartMatch: '開始對戰！',
+      cpuAutoPlaced: '🤖 平家CPU（{lv}）：已自動布陣',
+      phasePlace: '布陣階段',
+      placeSubCpuV: '在下方源氏陣地拖曳擺放瓶蓋',
+      placeSubCpuH: '在左側源氏陣地拖曳擺放瓶蓋',
+      placeSubAll: '在己方陣地內拖曳擺放瓶蓋',
+      yourTurn: '你的回合', factionTurn: '{f}的回合',
+      turnSubTeam: '目前玩家：{name}', turnSubPull: '向後拉動瓶蓋並放開',
+      battleHint: '{name}的回合：向後拉動己方瓶蓋並放開發射！（輕拉可取消）',
+      diceBadge: '🎲 擲骰子中', diceSubWait: '正在決定先攻…',
+      diceTitle: '🎲 擲骰決定先攻！', diceRolling: '滾動中…', diceWaitHint: '誰會先出手呢？',
+      diceResult: '擲出了 {f}！', diceStartHint: '{name} 先攻！點擊立即開始',
+      cpuTurnBadge: '🤖 平家CPU回合', cpuThinking: '思考中...', cpuThinkHint: '🤖 CPU正在思考…',
+      cpuShooting: '🤖 CPU即將發射…',
+      cpuEvade: '💨 掩護纏撤離！', cpuBlock: '🛡 佈置防禦盾！',
+      cpuIntercept: '⚔ 攔截威脅棋子！', cpuAim: '⚔ 鎖定目標！',
+      shotBadge: '{f} 發射！', shotSub: '等待所有瓶蓋停止…', shotHint: '瓶蓋移動中…',
+      gameOverBadge: '比賽結束', gameOverSub: '精彩對決！',
+      toastStart: '{name} 先攻開始！', toastTurn: '輪到 {name}！',
+      winYou: '你（源氏）獲勝！', winGenji: '源氏（白）獲勝！',
+      winCpu: '平家CPU 獲勝！', winHeike: '平家（紅）獲勝！', winDraw: '平手！',
+      reasonBothMatoi: '雙方纏同時出界！依總分判定！',
+      reasonHeikeMatoi: '平家的纏被撞出界！',
+      reasonGenjiMatoi: '源氏的纏被撞出界！',
+      reasonBothAll: '雙方所有瓶蓋均出界！',
+      reasonHeikeAll: '平家所有瓶蓋均被撞出界！',
+      reasonGenjiAll: '源氏所有瓶蓋均被撞出界！',
+      reasonTimeUp: '時間到！依總分決出勝負！',
+      resOutHeike: '出界的平家瓶蓋（得分）', resOutGenji: '出界的源氏瓶蓋（得分）',
+      resNone: '尚無', btnRematch: '同陣型再戰', btnRearrange: '調整陣型', btnBackSetup: '返回設定',
+      boardOut: '▲ 越過白框即出界 ▲', boardFric: '摩擦：{f}',
+      terrGenji: '源氏陣地', terrHeike: '平家陣地',
+      aimCancel: '取消', aimWeak: '輕 {pct}%', aimMed: '中 {pct}%', aimStrong: '強！{pct}%',
+      popMatoi: '+100分！纏！', popPts: '+{pts}分',
+    },
+    ru: {
+      pageTitle: 'Кэп Гэмпэй (Битва крышек 2D)',
+      heroBadge: 'Традиционная Хатагэмпэй × 2D-дуэль',
+      heroTitleHtml: 'Кэп <span class="g-word">Гэм</span><span class="h-word">пэй</span>',
+      heroSub: 'Оттяните крышку назад и отпустите, чтобы выбить крышки соперника за белую рамку!',
+      linkManual: '📖 История и правила игры',
+      linkPrint: '🖨 Печать наклеек на крышки (A4)',
+      btnToPlace: 'К расстановке →',
+      secMode: 'Режим игры', mode1v1: '1 на 1', mode1v1Sub: '2 игрока по очереди',
+      modeCpu: '1И против ИИ', modeCpuSub: 'Гэндзи vs Хэйкэ ИИ',
+      modeTeam: 'Команды', modeTeamSub: '2–4 игрока в команде',
+      secFirstTurn: 'Первый ход',
+      genjiFull: 'Гэндзи (Белые)', heikeFull: 'Хэйкэ (Красные)', genjiShort: 'Гэндзи', heikeShort: 'Хэйкэ',
+      genjiKanji: 'Г', heikeKanji: 'Х',
+      ftYouFirst: 'Вы ходите первым', ftCpuFirst: 'ИИ ходит первым',
+      ftGenjiFirst: 'Начинают Гэндзи', ftHeikeFirst: 'Начинают Хэйкэ',
+      firstDice: '🎲 Кубик', firstDiceSub: 'Случайный выбор',
+      secCpuLevel: 'Уровень ИИ (Вы: Гэндзи / ИИ: Хэйкэ)',
+      cpuEasy: 'Лёгкий', cpuEasySub: 'Для детей и новичков',
+      cpuNormal: 'Средний', cpuNormalSub: 'Целится у краёв',
+      cpuHard: 'Сложный', cpuHardSub: 'Тактическая атака и защита',
+      team2: '2 игрока', team3: '3 игрока', team4: '4 игрока',
+      teamGenjiHead: 'Команда Гэндзи', teamHeikeHead: 'Команда Хэйкэ',
+      secRule: 'Условие победы',
+      ruleMatoi: 'Выбить Матой', ruleMatoiSub: 'Первым выбить 100-очковую',
+      ruleTime: 'На очки по времени', ruleTimeSub: 'Больше очков в конце',
+      t60: '60с', t60Sub: 'Быстро', t120: '120с', t120Sub: 'Рекомендуем', t180: '180с', t180Sub: 'Долго',
+      secFriction: 'Трение поля',
+      fricLow: 'Низкое (Скользко)', fricLowSub: 'Гладкий стол',
+      fricMed: 'Среднее', fricMedSub: 'Баланс',
+      fricHigh: 'Высокое (Тормозит)', fricHighSub: 'На коврике',
+      secField: 'Размер поля и крышек',
+      lblWidth: 'Ширина', lblHeight: 'Высота', lblCapSize: 'Крышки',
+      prePhoneV: '📱 Смарт (В)', prePhoneH: '📱 Смарт (Г)', preTablet: '📟 Планшет', prePc: '💻 ПК',
+      devPhoneV: '📱 Смартфон (верт.) авто', devPhoneH: '📱 Смартфон (гориз.) авто',
+      devTablet: '📟 Планшет авто', devPc: '💻 ПК авто',
+      capSummary: 'Крышки ({n} в команде · всего {pts} очк.)',
+      btnCapCustomOpen: '⚙ Настроить число', btnCapCustomClose: '✕ Закрыть',
+      capCustomNote: '* От 1 до 25 крышек в команде (стандарт: 17)',
+      btnResetCaps: '↺ Стандарт (17)',
+      creatorTitle: 'Соцсети и статьи автора',
+      capMatoi: 'Матой', capLarge: 'Бол. флаг', capMedium: 'Сред. флаг', capSmall: 'Мал. флаг',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'очк', countUnit: '',
+      you: 'Вы', youGenji: 'Вы (Гэндзи)', cpuLabel: 'Хэйкэ ИИ ({lv})', nextPrefix: 'След.: ',
+      btnSoundOn: '🔊 Звук вкл', btnSoundOff: '🔇 Без звука', btnSettings: '⚙ Настройки',
+      btnRandGenji: '🎲 Гэндзи случ.', btnResetGenji: '↺ Сброс Гэндзи',
+      btnRandHeike: '🎲 Хэйкэ случ.', btnResetHeike: '↺ Сброс Хэйкэ',
+      btnStartMatch: 'В бой!',
+      cpuAutoPlaced: '🤖 Хэйкэ ИИ ({lv}): авто-расстановка',
+      phasePlace: 'Расстановка',
+      placeSubCpuV: 'Расставьте крышки Гэндзи в нижней половине',
+      placeSubCpuH: 'Расставьте крышки Гэндзи в левой половине',
+      placeSubAll: 'Расставьте крышки на своей половине',
+      yourTurn: 'Ваш ход', factionTurn: 'Ход {f}',
+      turnSubTeam: 'Игрок: {name}', turnSubPull: 'Оттяните крышку и отпустите',
+      battleHint: 'Ход {name}: оттяните крышку назад и отпустите! (Коротко = отмена)',
+      diceBadge: '🎲 Бросок кубика', diceSubWait: 'Выбор первого хода...',
+      diceTitle: '🎲 Кто ходит первым?', diceRolling: 'Крутится...', diceWaitHint: 'Кто начнёт?',
+      diceResult: 'Выпали {f}!', diceStartHint: 'Первым ходит {name}! Нажмите для старта',
+      cpuTurnBadge: '🤖 Ход ИИ', cpuThinking: 'Думает...', cpuThinkHint: '🤖 ИИ обдумывает ход...',
+      cpuShooting: '🤖 ИИ бьёт...',
+      cpuEvade: '💨 Матой уходит в укрытие!', cpuBlock: '🛡 Ставит защиту!',
+      cpuIntercept: '⚔ Перехват угрозы!', cpuAim: '⚔ Цель выбрана!',
+      shotBadge: 'Удар {f}!', shotSub: 'Ждём остановки крышек...', shotHint: 'Крышки в движении...',
+      gameOverBadge: 'Конец игры', gameOverSub: 'Отличная партия!',
+      toastStart: 'Начинает {name}!', toastTurn: 'Ход {name}!',
+      winYou: 'Вы (Гэндзи) победили!', winGenji: 'Победа Гэндзи!',
+      winCpu: 'Победа Хэйкэ ИИ!', winHeike: 'Победа Хэйкэ!', winDraw: 'Ничья!',
+      reasonBothMatoi: 'Оба Матой выбиты! Победа по очкам!',
+      reasonHeikeMatoi: 'Матой Хэйкэ выбит за поле!',
+      reasonGenjiMatoi: 'Матой Гэндзи выбит за поле!',
+      reasonBothAll: 'Все крышки выбиты!',
+      reasonHeikeAll: 'Все крышки Хэйкэ выбиты!',
+      reasonGenjiAll: 'Все крышки Гэндзи выбиты!',
+      reasonTimeUp: 'Время вышло! Победа по очкам!',
+      resOutHeike: 'Выбитые крышки Хэйкэ', resOutGenji: 'Выбитые крышки Гэндзи',
+      resNone: 'Нет', btnRematch: 'Реванш', btnRearrange: 'Расставить заново', btnBackSetup: 'Настройки',
+      boardOut: '▲ За белой рамкой = АУТ ▲', boardFric: 'Трение: {f}',
+      terrGenji: 'ГЭНДЗИ', terrHeike: 'ХЭЙКЭ',
+      aimCancel: 'Отмена', aimWeak: 'Слабо {pct}%', aimMed: 'Средне {pct}%', aimStrong: 'Сильно! {pct}%',
+      popMatoi: '+100! МАТОЙ!', popPts: '+{pts}',
+    },
   };
 
   let currentLang = 'ja';
@@ -2651,7 +2830,9 @@
     } catch (_) {}
     const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ja'];
     for (const raw of langs) {
-      const code = String(raw || '').toLowerCase().slice(0, 2);
+      const lower = String(raw || '').toLowerCase();
+      if (lower.startsWith('zh-tw') || lower.startsWith('zh-hant') || lower.startsWith('zh-hk')) return 'zh-TW';
+      const code = lower.slice(0, 2);
       if (I18N[code]) return code;
     }
     return 'ja';
