@@ -34,7 +34,7 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Noto Sans", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", "Leelawadee UI", "Nirmala UI", sans-serif;
     color: var(--ink);
     background-color: var(--washi);
     background-image:
@@ -524,6 +524,31 @@
     color: var(--genji);
     font-size: 12px;
     font-weight: 800;
+  }
+
+  .lang-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+  }
+
+  .lang-select {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(143, 96, 18, 0.1);
+  }
+  .lang-select.mini {
+    font-size: 11.5px;
+    padding: 2px 6px;
+    border-color: var(--line);
+    box-shadow: none;
   }
 
   .legend-grid {
@@ -1321,79 +1346,94 @@
 
 <!-- ==================== SETUP SCREEN ==================== -->
 <main id="setup-screen">
+  <div class="lang-bar">
+    <select class="lang-select" id="lang-select-setup" aria-label="Language">
+      <option value="ja">🌐 日本語</option>
+      <option value="en">🌐 English</option>
+      <option value="zh">🌐 中文</option>
+      <option value="hi">🌐 हिन्दी</option>
+      <option value="es">🌐 Español</option>
+      <option value="ko">🌐 한국어</option>
+      <option value="vi">🌐 Tiếng Việt</option>
+      <option value="th">🌐 ภาษาไทย</option>
+      <option value="fr">🌐 Français</option>
+      <option value="it">🌐 Italiano</option>
+      <option value="de">🌐 Deutsch</option>
+    </select>
+  </div>
   <header class="hero">
-    <div class="hero-badge">旗源平カスタマイズ ・ 2Dおはじきバトル</div>
-    <h1>キャップ<span class="g-word"><ruby>源<rt>げん</rt></ruby></span><span class="h-word"><ruby>平<rt>ぺい</rt></ruby></span></h1>
+    <div class="hero-badge" data-i18n="heroBadge">旗源平カスタマイズ ・ 2Dおはじきバトル</div>
+    <h1 id="hero-title">キャップ<span class="g-word"><ruby>源<rt>げん</rt></ruby></span><span class="h-word"><ruby>平<rt>ぺい</rt></ruby></span></h1>
     <p class="hero-en">GENPEI BOTTLE CAP BATTLE</p>
-    <p class="hero-sub">キャップをひっぱってはなして、あいてのキャップを白わくの外へおとそう！</p>
+    <p class="hero-sub" data-i18n="heroSub">キャップをひっぱってはなして、あいてのキャップを白わくの外へおとそう！</p>
     <div class="hero-links">
-      <a class="manual-link" href="manual.html">📖 旗源平の歴史・あそびかたマニュアル</a>
-      <a class="manual-link" href="print-caps.html">🖨 ボトルキャップ用のデザイン印刷</a>
+      <a class="manual-link" href="manual.html" data-i18n="linkManual">📖 旗源平の歴史・あそびかたマニュアル</a>
+      <a class="manual-link" href="print-caps.html" data-i18n="linkPrint">🖨 ボトルキャップ用のデザイン印刷</a>
     </div>
     <div><span class="device-banner" id="device-banner">💻 PC自動最適化</span></div>
   </header>
 
   <div class="start-area">
-    <button type="button" class="primary-btn" id="btn-to-place">はいちへすすむ →</button>
+    <button type="button" class="primary-btn" id="btn-to-place" data-i18n="btnToPlace">はいちへすすむ →</button>
   </div>
 
   <section class="setup-grid">
     <!-- Match Mode -->
     <div class="card">
-      <h2 class="card-title"><span class="icon">👥</span><ruby>対戦<rt>たいせん</rt></ruby>けいしき</h2>
+      <h2 class="card-title"><span class="icon">👥</span><span data-i18n="secMode">対戦けいしき</span></h2>
       <div class="choice-row" id="mode-choices">
         <button type="button" class="choice-btn" data-value="1v1">
-          <span class="c-main">1対1（個人戦）</span>
-          <span class="c-sub">2人でこうごに勝負</span>
+          <span class="c-main" data-i18n="mode1v1">1対1（個人戦）</span>
+          <span class="c-sub" data-i18n="mode1v1Sub">2人でこうごに勝負</span>
         </button>
         <button type="button" class="choice-btn active" data-value="cpu">
-          <span class="c-main">1人 vs CPU</span>
-          <span class="c-sub">源氏 vs 平家CPU</span>
+          <span class="c-main" data-i18n="modeCpu">1人 vs CPU</span>
+          <span class="c-sub" data-i18n="modeCpuSub">源氏 vs 平家CPU</span>
         </button>
         <button type="button" class="choice-btn" data-value="team">
-          <span class="c-main">チーム交代制</span>
-          <span class="c-sub">各2〜4人でじゅんばん</span>
+          <span class="c-main" data-i18n="modeTeam">チーム交代制</span>
+          <span class="c-sub" data-i18n="modeTeamSub">各2〜4人でじゅんばん</span>
         </button>
       </div>
       <div class="sub-panel">
-        <div class="sub-label">先攻（てばん）のきめかた</div>
+        <div class="sub-label" data-i18n="secFirstTurn">先攻（てばん）のきめかた</div>
         <div class="choice-row" id="first-turn-choices">
           <button type="button" class="choice-btn" data-value="genji">
-            <span class="c-main" id="ft-genji-main">源氏（白）</span>
+            <span class="c-main" id="ft-genji-main" data-i18n="genjiFull">源氏（白）</span>
             <span class="c-sub" id="ft-genji-sub">あなたが先に打つ</span>
           </button>
           <button type="button" class="choice-btn active" data-value="dice">
-            <span class="c-main">🎲 サイコロ</span>
-            <span class="c-sub">ランダムできめる</span>
+            <span class="c-main" data-i18n="firstDice">🎲 サイコロ</span>
+            <span class="c-sub" data-i18n="firstDiceSub">ランダムできめる</span>
           </button>
           <button type="button" class="choice-btn" data-value="heike">
-            <span class="c-main" id="ft-heike-main">平家（赤）</span>
+            <span class="c-main" id="ft-heike-main" data-i18n="heikeFull">平家（赤）</span>
             <span class="c-sub" id="ft-heike-sub">CPUが先に打つ</span>
           </button>
         </div>
       </div>
       <div id="cpu-panel" class="sub-panel">
-        <div class="sub-label">CPUのつよさ（あなた：源氏 ／ CPU：平家）</div>
+        <div class="sub-label" data-i18n="secCpuLevel">CPUのつよさ（あなた：源氏 ／ CPU：平家）</div>
         <div class="choice-row" id="cpu-level-choices">
           <button type="button" class="choice-btn" data-value="easy">
-            <span class="c-main">よわい</span>
-            <span class="c-sub">低学年向け・やさしめ</span>
+            <span class="c-main" data-i18n="cpuEasy">よわい</span>
+            <span class="c-sub" data-i18n="cpuEasySub">低学年向け・やさしめ</span>
           </button>
           <button type="button" class="choice-btn active" data-value="normal">
-            <span class="c-main">ふつう</span>
-            <span class="c-sub">わく近くを狙う</span>
+            <span class="c-main" data-i18n="cpuNormal">ふつう</span>
+            <span class="c-sub" data-i18n="cpuNormalSub">わく近くを狙う</span>
           </button>
           <button type="button" class="choice-btn" data-value="hard">
-            <span class="c-main">つよい</span>
-            <span class="c-sub">攻防・回避の本格AI</span>
+            <span class="c-main" data-i18n="cpuHard">つよい</span>
+            <span class="c-sub" data-i18n="cpuHardSub">攻防・回避の本格AI</span>
           </button>
         </div>
       </div>
       <div id="team-panel" class="sub-panel hidden">
         <div class="choice-row" id="team-size-choices">
-          <button type="button" class="choice-btn active" data-value="2"><span class="c-main">2人チーム</span></button>
-          <button type="button" class="choice-btn" data-value="3"><span class="c-main">3人チーム</span></button>
-          <button type="button" class="choice-btn" data-value="4"><span class="c-main">4人チーム</span></button>
+          <button type="button" class="choice-btn active" data-value="2"><span class="c-main" data-i18n="team2">2人チーム</span></button>
+          <button type="button" class="choice-btn" data-value="3"><span class="c-main" data-i18n="team3">3人チーム</span></button>
+          <button type="button" class="choice-btn" data-value="4"><span class="c-main" data-i18n="team4">4人チーム</span></button>
         </div>
         <div class="team-inputs" id="team-inputs"></div>
       </div>
@@ -1401,69 +1441,69 @@
 
     <!-- Win Condition -->
     <div class="card">
-      <h2 class="card-title"><span class="icon">🏆</span><ruby>勝利<rt>しょうり</rt></ruby>ルール</h2>
+      <h2 class="card-title"><span class="icon">🏆</span><span data-i18n="secRule">勝利ルール</span></h2>
       <div class="choice-row" id="rule-choices">
         <button type="button" class="choice-btn" data-value="matoi">
-          <span class="c-main"><ruby>纏<rt>まとい</rt></ruby>をとったら勝ち</span>
-          <span class="c-sub">100点キャップ先取</span>
+          <span class="c-main" data-i18n="ruleMatoi">纏をとったら勝ち</span>
+          <span class="c-sub" data-i18n="ruleMatoiSub">100点キャップ先取</span>
         </button>
         <button type="button" class="choice-btn active" data-value="time">
-          <span class="c-main">じかんの合計点</span>
-          <span class="c-sub">おわった時の点数勝負</span>
+          <span class="c-main" data-i18n="ruleTime">じかんの合計点</span>
+          <span class="c-sub" data-i18n="ruleTimeSub">おわった時の点数勝負</span>
         </button>
       </div>
       <div id="time-panel" class="sub-panel">
         <div class="choice-row" id="time-choices">
-          <button type="button" class="choice-btn" data-value="60"><span class="c-main">60秒</span><span class="c-sub">さくっと</span></button>
-          <button type="button" class="choice-btn active" data-value="120"><span class="c-main">120秒</span><span class="c-sub">おすすめ</span></button>
-          <button type="button" class="choice-btn" data-value="180"><span class="c-main">180秒</span><span class="c-sub">じっくり</span></button>
+          <button type="button" class="choice-btn" data-value="60"><span class="c-main" data-i18n="t60">60秒</span><span class="c-sub" data-i18n="t60Sub">さくっと</span></button>
+          <button type="button" class="choice-btn active" data-value="120"><span class="c-main" data-i18n="t120">120秒</span><span class="c-sub" data-i18n="t120Sub">おすすめ</span></button>
+          <button type="button" class="choice-btn" data-value="180"><span class="c-main" data-i18n="t180">180秒</span><span class="c-sub" data-i18n="t180Sub">じっくり</span></button>
         </div>
       </div>
     </div>
 
     <!-- Friction -->
     <div class="card">
-      <h2 class="card-title"><span class="icon">✨</span>すべりやすさ（<ruby>摩擦<rt>まさつ</rt></ruby>）</h2>
+      <h2 class="card-title"><span class="icon">✨</span><span data-i18n="secFriction">すべりやすさ（摩擦）</span></h2>
       <div class="choice-row" id="friction-choices">
         <button type="button" class="choice-btn" data-value="low">
-          <span class="c-main">低（ツルツル）</span>
-          <span class="c-sub">机のうえ・よくすべる</span>
+          <span class="c-main" data-i18n="fricLow">低（ツルツル）</span>
+          <span class="c-sub" data-i18n="fricLowSub">机のうえ・よくすべる</span>
         </button>
         <button type="button" class="choice-btn active" data-value="medium">
-          <span class="c-main">中（ふつう）</span>
-          <span class="c-sub"><ruby>模造紙<rt>もぞうし</rt></ruby>・バランス◎</span>
+          <span class="c-main" data-i18n="fricMed">中（ふつう）</span>
+          <span class="c-sub" data-i18n="fricMedSub">模造紙・バランス◎</span>
         </button>
         <button type="button" class="choice-btn" data-value="high">
-          <span class="c-main">高（とまりやすい）</span>
-          <span class="c-sub">シートのうえ</span>
+          <span class="c-main" data-i18n="fricHigh">高（とまりやすい）</span>
+          <span class="c-sub" data-i18n="fricHighSub">シートのうえ</span>
         </button>
       </div>
     </div>
 
     <!-- Field Size -->
     <div class="card">
-      <h2 class="card-title"><span class="icon">📐</span>フィールドとキャップの大きさ</h2>
+      <h2 class="card-title"><span class="icon">📐</span><span data-i18n="secField">フィールドとキャップの大きさ</span></h2>
       <div class="slider-group">
         <div class="slider-row">
-          <span>よこ<ruby>幅<rt>はば</rt></ruby></span>
+          <span data-i18n="lblWidth">よこ幅</span>
           <input type="range" id="field-w" min="360" max="1200" step="20" value="900">
           <span class="slider-val" id="field-w-val">900 px</span>
         </div>
         <div class="slider-row">
-          <span>たて<ruby>幅<rt>はば</rt></ruby></span>
+          <span data-i18n="lblHeight">たて幅</span>
           <input type="range" id="field-h" min="320" max="760" step="10" value="520">
           <span class="slider-val" id="field-h-val">520 px</span>
         </div>
         <div class="slider-row">
-          <span>キャップ</span>
+          <span data-i18n="lblCapSize">キャップ</span>
           <input type="range" id="cap-r" min="15" max="24" step="0.5" value="18.5">
           <span class="slider-val" id="cap-r-val">18.5 px</span>
         </div>
         <div class="preset-row">
-          <button type="button" class="mini-btn" data-preset="phone-portrait">📱 スマホたて</button>
-          <button type="button" class="mini-btn" data-preset="phone-landscape">📱 スマホよこ</button>
-          <button type="button" class="mini-btn" data-preset="tablet">📟 タブレット</button>
-          <button type="button" class="mini-btn" data-preset="pc">💻 PC標準</button>
+          <button type="button" class="mini-btn" data-preset="phone-portrait" data-i18n="prePhoneV">📱 スマホたて</button>
+          <button type="button" class="mini-btn" data-preset="phone-landscape" data-i18n="prePhoneH">📱 スマホよこ</button>
+          <button type="button" class="mini-btn" data-preset="tablet" data-i18n="preTablet">📟 タブレット</button>
+          <button type="button" class="mini-btn" data-preset="pc" data-i18n="prePc">💻 PC標準</button>
         </div>
       </div>
       <div class="size-preview-wrap">
@@ -1481,16 +1521,16 @@
       <div class="cap-custom-panel hidden" id="cap-custom-panel">
         <div class="cap-custom-grid" id="cap-custom-grid"></div>
         <div class="cap-custom-foot">
-          <span id="cap-custom-note">※ 各チーム合計 1〜25こ まで設定できます（標準：17こ）</span>
-          <button type="button" class="mini-btn" id="btn-reset-cap-counts">↺ 標準にもどす（17こ）</button>
+          <span id="cap-custom-note" data-i18n="capCustomNote">※ 各チーム合計 1〜25こ まで設定できます（標準：17こ）</span>
+          <button type="button" class="mini-btn" id="btn-reset-cap-counts" data-i18n="btnResetCaps">↺ 標準にもどす（17こ）</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 制作者SNSリンク -->
-  <footer class="creator-footer" aria-label="制作者のSNSリンク">
-    <p class="creator-title">制作者のSNS・記事（最新情報や開発メモ）</p>
+  <footer class="creator-footer" aria-label="Creator SNS">
+    <p class="creator-title" data-i18n="creatorTitle">制作者のSNS・記事（最新情報や開発メモ）</p>
     <div class="sns-links">
       <a class="sns-btn x" href="https://x.com/AlexOh09584754" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）を開く">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -1527,11 +1567,11 @@
             </g>
           </svg>
           <div>
-            <div class="faction-name"><ruby>源氏<rt>げんじ</rt></ruby>（白）</div>
+            <div class="faction-name" data-i18n="genjiFull">源氏（白）</div>
             <div class="faction-player" id="genji-player-label">プレイヤー</div>
           </div>
         </div>
-        <div class="score-num"><span id="score-genji">0</span><small>点</small></div>
+        <div class="score-num"><span id="score-genji">0</span><small data-i18n="ptUnit">点</small></div>
       </div>
       <div class="counts-row" id="counts-genji"></div>
     </div>
@@ -1542,8 +1582,21 @@
       <div class="turn-sub" id="turn-sub">キャップをうごかしてね</div>
       <div class="hud-meta">
         <div class="timer-box hidden" id="timer-box">02:00</div>
-        <button type="button" class="icon-btn" id="btn-sound" title="音のオン・オフ">🔊 音あり</button>
-        <button type="button" class="icon-btn" id="btn-back-setup">⚙ 設定</button>
+        <button type="button" class="icon-btn" id="btn-sound">🔊 音あり</button>
+        <button type="button" class="icon-btn" id="btn-back-setup" data-i18n="btnSettings">⚙ 設定</button>
+        <select class="lang-select mini" id="lang-select-hud" aria-label="Language">
+          <option value="ja">JA</option>
+          <option value="en">EN</option>
+          <option value="zh">ZH</option>
+          <option value="hi">HI</option>
+          <option value="es">ES</option>
+          <option value="ko">KO</option>
+          <option value="vi">VI</option>
+          <option value="th">TH</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="de">DE</option>
+        </select>
       </div>
     </div>
 
@@ -1564,11 +1617,11 @@
             </g>
           </svg>
           <div>
-            <div class="faction-name"><ruby>平家<rt>へいけ</rt></ruby>（赤）</div>
+            <div class="faction-name" data-i18n="heikeFull">平家（赤）</div>
             <div class="faction-player" id="heike-player-label">プレイヤー</div>
           </div>
         </div>
-        <div class="score-num"><span id="score-heike">0</span><small>点</small></div>
+        <div class="score-num"><span id="score-heike">0</span><small data-i18n="ptUnit">点</small></div>
       </div>
       <div class="counts-row" id="counts-heike"></div>
     </div>
@@ -1581,13 +1634,13 @@
   <!-- Placement Controls -->
   <div class="controls-bar" id="placement-controls">
     <div class="ctrl-group">
-      <button type="button" class="ctrl-btn genji" id="btn-rand-genji">🎲 源氏ランダム</button>
-      <button type="button" class="ctrl-btn genji" id="btn-reset-genji">↺ 源氏リセット</button>
+      <button type="button" class="ctrl-btn genji" id="btn-rand-genji" data-i18n="btnRandGenji">🎲 源氏ランダム</button>
+      <button type="button" class="ctrl-btn genji" id="btn-reset-genji" data-i18n="btnResetGenji">↺ 源氏リセット</button>
     </div>
-    <button type="button" class="ctrl-btn go" id="btn-start-match">いざ、勝負！（開始）</button>
+    <button type="button" class="ctrl-btn go" id="btn-start-match" data-i18n="btnStartMatch">いざ、勝負！（開始）</button>
     <div class="ctrl-group" id="heike-place-group">
-      <button type="button" class="ctrl-btn heike" id="btn-rand-heike">🎲 平家ランダム</button>
-      <button type="button" class="ctrl-btn heike" id="btn-reset-heike">↺ 平家リセット</button>
+      <button type="button" class="ctrl-btn heike" id="btn-rand-heike" data-i18n="btnRandHeike">🎲 平家ランダム</button>
+      <button type="button" class="ctrl-btn heike" id="btn-reset-heike" data-i18n="btnResetHeike">↺ 平家リセット</button>
     </div>
     <div class="cpu-auto-badge hidden" id="cpu-place-badge">🤖 平家CPU：自動はいち済み</div>
   </div>
@@ -1604,7 +1657,7 @@
 <!-- ==================== DICE MODAL ==================== -->
 <div class="modal-backdrop hidden" id="dice-modal">
   <div class="dice-card">
-    <p class="dice-title">🎲 先攻（せんこう）をきめるよ！</p>
+    <p class="dice-title" data-i18n="diceTitle">🎲 先攻（せんこう）をきめるよ！</p>
     <div class="dice-cube genji rolling" id="dice-cube">
       <span class="d-kanji" id="dice-kanji">源</span>
       <span class="d-sub" id="dice-sub">源氏（白）</span>
@@ -1622,25 +1675,25 @@
     <div class="result-scores">
       <div class="r-card genji">
         <div class="r-head">
-          <strong><ruby>源氏<rt>げんじ</rt></ruby>（白）</strong>
-          <span class="r-pts"><span id="res-score-genji">0</span><small>点</small></span>
+          <strong data-i18n="genjiFull">源氏（白）</strong>
+          <span class="r-pts"><span id="res-score-genji">0</span><small data-i18n="ptUnit">点</small></span>
         </div>
-        <div class="r-sub">場外に出た平家キャップ（とくてん）</div>
+        <div class="r-sub" data-i18n="resOutHeike">場外に出た平家キャップ（とくてん）</div>
         <ul class="r-list" id="res-list-genji"></ul>
       </div>
       <div class="r-card heike">
         <div class="r-head">
-          <strong><ruby>平家<rt>へいけ</rt></ruby>（赤）</strong>
-          <span class="r-pts"><span id="res-score-heike">0</span><small>点</small></span>
+          <strong data-i18n="heikeFull">平家（赤）</strong>
+          <span class="r-pts"><span id="res-score-heike">0</span><small data-i18n="ptUnit">点</small></span>
         </div>
-        <div class="r-sub">場外に出た源氏キャップ（とくてん）</div>
+        <div class="r-sub" data-i18n="resOutGenji">場外に出た源氏キャップ（とくてん）</div>
         <ul class="r-list" id="res-list-heike"></ul>
       </div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="primary-btn" id="btn-rematch">同じはいちで再戦</button>
-      <button type="button" class="secondary-btn" id="btn-rearrange">はいちを変える</button>
-      <button type="button" class="secondary-btn" id="btn-result-setup">設定にもどる</button>
+      <button type="button" class="primary-btn" id="btn-rematch" data-i18n="btnRematch">同じはいちで再戦</button>
+      <button type="button" class="secondary-btn" id="btn-rearrange" data-i18n="btnRearrange">はいちを変える</button>
+      <button type="button" class="secondary-btn" id="btn-result-setup" data-i18n="btnBackSetup">設定にもどる</button>
     </div>
   </div>
 </div>
@@ -1664,11 +1717,979 @@
   const CAP_MASS = 1.5;
 
   const DEVICE_PROFILES = {
-    'phone-portrait':  { label: '📱 スマホ（たて）自動最適化', bodyClass: 'device-phone',                  fieldW: 420, fieldH: 580, capR: 20,   margin: 36, maxPull: 120, touchPad: 20 },
-    'phone-landscape': { label: '📱 スマホ（よこ）自動最適化', bodyClass: 'device-phone device-phone-land', fieldW: 620, fieldH: 360, capR: 18,   margin: 36, maxPull: 125, touchPad: 18 },
-    'tablet':          { label: '📟 タブレット自動最適化',     bodyClass: 'device-tablet',                 fieldW: 800, fieldH: 500, capR: 21,   margin: 54, maxPull: 150, touchPad: 16 },
-    'pc':              { label: '💻 PC自動最適化',             bodyClass: 'device-pc',                     fieldW: 900, fieldH: 520, capR: 18.5, margin: 68, maxPull: 165, touchPad: 12 },
+    'phone-portrait':  { bodyClass: 'device-phone',                  fieldW: 420, fieldH: 580, capR: 20,   margin: 36, maxPull: 120, touchPad: 20 },
+    'phone-landscape': { bodyClass: 'device-phone device-phone-land', fieldW: 620, fieldH: 360, capR: 18,   margin: 36, maxPull: 125, touchPad: 18 },
+    'tablet':          { bodyClass: 'device-tablet',                 fieldW: 800, fieldH: 500, capR: 21,   margin: 54, maxPull: 150, touchPad: 16 },
+    'pc':              { bodyClass: 'device-pc',                     fieldW: 900, fieldH: 520, capR: 18.5, margin: 68, maxPull: 165, touchPad: 12 },
   };
+
+  /* ==================== I18N (11 LANGUAGES) ==================== */
+  const I18N = {
+    ja: {
+      pageTitle: 'キャップ源平（旗源平カスタマイズ）',
+      heroBadge: '旗源平カスタマイズ ・ 2Dおはじきバトル',
+      heroTitleHtml: 'キャップ<span class="g-word"><ruby>源<rt>げん</rt></ruby></span><span class="h-word"><ruby>平<rt>ぺい</rt></ruby></span>',
+      heroSub: 'キャップをひっぱってはなして、あいてのキャップを白わくの外へおとそう！',
+      linkManual: '📖 旗源平の歴史・あそびかたマニュアル',
+      linkPrint: '🖨 ボトルキャップ用のデザイン印刷',
+      btnToPlace: 'はいちへすすむ →',
+      secMode: '対戦けいしき', mode1v1: '1対1（個人戦）', mode1v1Sub: '2人でこうごに勝負',
+      modeCpu: '1人 vs CPU', modeCpuSub: '源氏 vs 平家CPU',
+      modeTeam: 'チーム交代制', modeTeamSub: '各2〜4人でじゅんばん',
+      secFirstTurn: '先攻（てばん）のきめかた',
+      genjiFull: '源氏（白）', heikeFull: '平家（赤）', genjiShort: '源氏', heikeShort: '平家',
+      genjiKanji: '源', heikeKanji: '平',
+      ftYouFirst: 'あなたが先に打つ', ftCpuFirst: 'CPUが先に打つ',
+      ftGenjiFirst: '源氏からスタート', ftHeikeFirst: '平家からスタート',
+      firstDice: '🎲 サイコロ', firstDiceSub: 'ランダムできめる',
+      secCpuLevel: 'CPUのつよさ（あなた：源氏 ／ CPU：平家）',
+      cpuEasy: 'よわい', cpuEasySub: '低学年向け・やさしめ',
+      cpuNormal: 'ふつう', cpuNormalSub: 'わく近くを狙う',
+      cpuHard: 'つよい', cpuHardSub: '攻防・回避の本格AI',
+      team2: '2人チーム', team3: '3人チーム', team4: '4人チーム',
+      teamGenjiHead: '源氏（白）メンバー', teamHeikeHead: '平家（赤）メンバー',
+      secRule: '勝利ルール',
+      ruleMatoi: '纏をとったら勝ち', ruleMatoiSub: '100点キャップ先取',
+      ruleTime: 'じかんの合計点', ruleTimeSub: 'おわった時の点数勝負',
+      t60: '60秒', t60Sub: 'さくっと', t120: '120秒', t120Sub: 'おすすめ', t180: '180秒', t180Sub: 'じっくり',
+      secFriction: 'すべりやすさ（摩擦）',
+      fricLow: '低（ツルツル）', fricLowSub: '机のうえ・よくすべる',
+      fricMed: '中（ふつう）', fricMedSub: '模造紙・バランス◎',
+      fricHigh: '高（とまりやすい）', fricHighSub: 'シートのうえ',
+      secField: 'フィールドとキャップの大きさ',
+      lblWidth: 'よこ幅', lblHeight: 'たて幅', lblCapSize: 'キャップ',
+      prePhoneV: '📱 スマホたて', prePhoneH: '📱 スマホよこ', preTablet: '📟 タブレット', prePc: '💻 PC標準',
+      devPhoneV: '📱 スマホ（たて）自動最適化', devPhoneH: '📱 スマホ（よこ）自動最適化',
+      devTablet: '📟 タブレット自動最適化', devPc: '💻 PC自動最適化',
+      capSummary: 'キャップのしゅるい（各チーム{n}こ・合計{pts}点）',
+      btnCapCustomOpen: '⚙ 個数をカスタム', btnCapCustomClose: '✕ カスタムをとじる',
+      capCustomNote: '※ 各チーム合計 1〜25こ まで設定できます（標準：17こ）',
+      btnResetCaps: '↺ 標準にもどす（17こ）',
+      creatorTitle: '制作者のSNS・記事（最新情報や開発メモ）',
+      capMatoi: '纏', capLarge: '大旗', capMedium: '中旗', capSmall: '小旗',
+      capBadgeMatoi: '纏', capBadgeLarge: '大', capBadgeMedium: '中', capBadgeSmall: '小',
+      ptUnit: '点', countUnit: 'こ',
+      you: 'あなた', youGenji: 'あなた（源氏）', cpuLabel: '平家CPU（{lv}）', nextPrefix: '次：',
+      btnSoundOn: '🔊 音あり', btnSoundOff: '🔇 音なし', btnSettings: '⚙ 設定',
+      btnRandGenji: '🎲 源氏ランダム', btnResetGenji: '↺ 源氏リセット',
+      btnRandHeike: '🎲 平家ランダム', btnResetHeike: '↺ 平家リセット',
+      btnStartMatch: 'いざ、勝負！（開始）',
+      cpuAutoPlaced: '🤖 平家CPU（{lv}）：自動はいち済み',
+      phasePlace: 'はいちフェーズ',
+      placeSubCpuV: '下の源氏陣地をドラッグしてならべよう',
+      placeSubCpuH: '左の源氏陣地をドラッグしてならべよう',
+      placeSubAll: '自陣の中でドラッグしてならべよう',
+      yourTurn: 'あなたのばん', factionTurn: '{f}のばん',
+      turnSubTeam: 'プレイヤー：{name}', turnSubPull: 'キャップをひっぱってはなそう',
+      battleHint: '{name}のばん：自分のキャップをうしろへひっぱってはなそう！（少しだけひくとキャンセル）',
+      diceBadge: '🎲 サイコロ中', diceSubWait: '先攻をきめています…',
+      diceTitle: '🎲 先攻（せんこう）をきめるよ！', diceRolling: 'コロコロ…', diceWaitHint: 'どちらが出るかな？',
+      diceResult: '{f}が出た！', diceStartHint: '先攻は {name}！ クリックですぐ開始',
+      cpuTurnBadge: '🤖 平家CPUのばん', cpuThinking: '考え中...', cpuThinkHint: '🤖 CPUが考え中... しばらくまってね',
+      cpuShooting: '🤖 CPUがはじきます…',
+      cpuEvade: '💨 まといをにがす！', cpuBlock: '🛡 まもりをかためる！',
+      cpuIntercept: '⚔ あぶない敵をむかえうつ！', cpuAim: '⚔ ねらいをさだめた！',
+      shotBadge: '{f}がショット！', shotSub: 'ぜんぶ止まるまでまってね…', shotHint: 'キャップがうごいています…',
+      gameOverBadge: 'しあいしゅうりょう', gameOverSub: 'おつかれさまでした！',
+      toastStart: '{name} からスタート！', toastTurn: '{name} のばん！',
+      winYou: 'あなた（源氏）のかち！', winGenji: '源氏（白）のかち！',
+      winCpu: '平家CPU のかち！', winHeike: '平家（赤）のかち！', winDraw: 'ひきわけ！',
+      reasonBothMatoi: '両方の纏（まとい）が同時におちた！点数で判定！',
+      reasonHeikeMatoi: '平家の纏（まとい）を場外におとした！',
+      reasonGenjiMatoi: '源氏の纏（まとい）を場外におとした！',
+      reasonBothAll: '両チームのキャップがぜんぶおちた！',
+      reasonHeikeAll: '平家のキャップをぜんぶ場外におとした！',
+      reasonGenjiAll: '源氏のキャップをぜんぶ場外におとした！',
+      reasonTimeUp: 'じかんぎれ！合計点で勝負あり！',
+      resOutHeike: '場外に出た平家キャップ（とくてん）', resOutGenji: '場外に出た源氏キャップ（とくてん）',
+      resNone: 'まだなし', btnRematch: '同じはいちで再戦', btnRearrange: 'はいちを変える', btnBackSetup: '設定にもどる',
+      boardOut: '▲ 白わくの外に出ると 場外（じょうがい） ▲', boardFric: '摩擦：{f}',
+      terrGenji: '源氏陣地', terrHeike: '平家陣地',
+      aimCancel: 'キャンセル', aimWeak: 'よわい {pct}%', aimMed: 'ふつう {pct}%', aimStrong: 'つよい！ {pct}%',
+      popMatoi: '＋100点！纏（まとい）！', popPts: '＋{pts}点',
+    },
+    en: {
+      pageTitle: 'Cap Genpei (Genpei Bottle Cap Battle)',
+      heroBadge: 'Traditional Hatagenpei × 2D Flick Battle',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: 'Pull back and flick your bottle caps to knock opponents outside the white border!',
+      linkManual: '📖 History & How to Play Manual',
+      linkPrint: '🖨 Printable Bottle Cap Sheets (A4)',
+      btnToPlace: 'Go to Setup →',
+      secMode: 'Match Mode', mode1v1: '1 vs 1', mode1v1Sub: '2 players take turns',
+      modeCpu: '1P vs CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'Team Relay', modeTeamSub: '2–4 players per side',
+      secFirstTurn: 'First Turn',
+      genjiFull: 'Genji (White)', heikeFull: 'Heike (Red)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'You shoot first', ftCpuFirst: 'CPU shoots first',
+      ftGenjiFirst: 'Genji starts', ftHeikeFirst: 'Heike starts',
+      firstDice: '🎲 Dice', firstDiceSub: 'Random start',
+      secCpuLevel: 'CPU Strength (You: Genji / CPU: Heike)',
+      cpuEasy: 'Easy', cpuEasySub: 'Kid-friendly & gentle',
+      cpuNormal: 'Normal', cpuNormalSub: 'Aims near edges',
+      cpuHard: 'Hard', cpuHardSub: 'Tactical attack & defense',
+      team2: '2 Players', team3: '3 Players', team4: '4 Players',
+      teamGenjiHead: 'Genji (White) Team', teamHeikeHead: 'Heike (Red) Team',
+      secRule: 'Win Condition',
+      ruleMatoi: 'Capture Matoi', ruleMatoiSub: 'First to knock 100pt cap',
+      ruleTime: 'Timed Score', ruleTimeSub: 'Most points when time ends',
+      t60: '60s', t60Sub: 'Quick', t120: '120s', t120Sub: 'Standard', t180: '180s', t180Sub: 'Long',
+      secFriction: 'Surface Friction',
+      fricLow: 'Low (Slick)', fricLowSub: 'Smooth desk, slides far',
+      fricMed: 'Medium', fricMedSub: 'Paper mat, balanced',
+      fricHigh: 'High (Grippy)', fricHighSub: 'Stops quickly',
+      secField: 'Field & Cap Size',
+      lblWidth: 'Width', lblHeight: 'Height', lblCapSize: 'Cap Size',
+      prePhoneV: '📱 Phone (V)', prePhoneH: '📱 Phone (H)', preTablet: '📟 Tablet', prePc: '💻 PC',
+      devPhoneV: '📱 Phone (Portrait) Auto-fit', devPhoneH: '📱 Phone (Landscape) Auto-fit',
+      devTablet: '📟 Tablet Auto-fit', devPc: '💻 PC Auto-fit',
+      capSummary: 'Bottle Caps ({n} per side · {pts} pts total)',
+      btnCapCustomOpen: '⚙ Customize Counts', btnCapCustomClose: '✕ Close Custom',
+      capCustomNote: '* Set 1–25 caps per team (Default: 17)',
+      btnResetCaps: '↺ Reset Default (17)',
+      creatorTitle: 'Creator SNS & Articles',
+      capMatoi: 'Matoi', capLarge: 'Large Flag', capMedium: 'Med Flag', capSmall: 'Small Flag',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'pt', countUnit: '',
+      you: 'You', youGenji: 'You (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Next: ',
+      btnSoundOn: '🔊 SFX On', btnSoundOff: '🔇 Muted', btnSettings: '⚙ Setup',
+      btnRandGenji: '🎲 Genji Random', btnResetGenji: '↺ Genji Reset',
+      btnRandHeike: '🎲 Heike Random', btnResetHeike: '↺ Heike Reset',
+      btnStartMatch: 'Start Battle!',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}): Auto-placed',
+      phasePlace: 'Placement Phase',
+      placeSubCpuV: 'Drag your Genji caps in the bottom half',
+      placeSubCpuH: 'Drag your Genji caps in the left half',
+      placeSubAll: 'Drag caps inside your own territory',
+      yourTurn: 'Your Turn', factionTurn: '{f} Turn',
+      turnSubTeam: 'Player: {name}', turnSubPull: 'Pull back a cap and release',
+      battleHint: "{name}'s turn: Pull a cap backward and release! (Small pull cancels)",
+      diceBadge: '🎲 Rolling Dice', diceSubWait: 'Deciding who goes first...',
+      diceTitle: '🎲 Rolling for First Turn!', diceRolling: 'Rolling...', diceWaitHint: 'Who will go first?',
+      diceResult: '{f} rolled!', diceStartHint: '{name} goes first! Click to start',
+      cpuTurnBadge: '🤖 Heike CPU Turn', cpuThinking: 'Thinking...', cpuThinkHint: '🤖 CPU is thinking...',
+      cpuShooting: '🤖 CPU is shooting...',
+      cpuEvade: '💨 Evading with Matoi!', cpuBlock: '🛡 Setting up a guard!',
+      cpuIntercept: '⚔ Intercepting threat!', cpuAim: '⚔ Locked on target!',
+      shotBadge: '{f} shoots!', shotSub: 'Waiting for caps to stop...', shotHint: 'Caps in motion...',
+      gameOverBadge: 'Match Over', gameOverSub: 'Good game!',
+      toastStart: '{name} starts!', toastTurn: "{name}'s turn!",
+      winYou: 'You (Genji) Win!', winGenji: 'Genji (White) Wins!',
+      winCpu: 'Heike CPU Wins!', winHeike: 'Heike (Red) Wins!', winDraw: 'Draw!',
+      reasonBothMatoi: 'Both Matoi fell together! Decided by score!',
+      reasonHeikeMatoi: 'Heike Matoi was knocked out!',
+      reasonGenjiMatoi: 'Genji Matoi was knocked out!',
+      reasonBothAll: 'All caps fell out of bounds!',
+      reasonHeikeAll: 'All Heike caps were knocked out!',
+      reasonGenjiAll: 'All Genji caps were knocked out!',
+      reasonTimeUp: "Time's up! Decided by total score!",
+      resOutHeike: 'Heike caps knocked out (Points)', resOutGenji: 'Genji caps knocked out (Points)',
+      resNone: 'None', btnRematch: 'Rematch (Same Setup)', btnRearrange: 'Rearrange', btnBackSetup: 'Settings',
+      boardOut: '▲ Outside the white border = OUT ▲', boardFric: 'Friction: {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Cancel', aimWeak: 'Weak {pct}%', aimMed: 'Med {pct}%', aimStrong: 'Strong! {pct}%',
+      popMatoi: '+100! MATOI!', popPts: '+{pts}',
+    },
+    zh: {
+      pageTitle: '瓶盖源平（旗源平2D弹射对战）',
+      heroBadge: '传统旗源平改编 · 2D弹射对战',
+      heroTitleHtml: '瓶盖<span class="g-word">源</span><span class="h-word">平</span>',
+      heroSub: '向后拉动瓶盖并松开，把对手的瓶盖撞出白框外！',
+      linkManual: '📖 旗源平历史与玩法手册',
+      linkPrint: '🖨 瓶盖贴纸设计打印 (A4)',
+      btnToPlace: '前往布阵 →',
+      secMode: '对战模式', mode1v1: '1对1（个人赛）', mode1v1Sub: '2人轮流对战',
+      modeCpu: '单人 vs CPU', modeCpuSub: '源氏 vs 平家CPU',
+      modeTeam: '团队轮换', modeTeamSub: '每队2〜4人轮流',
+      secFirstTurn: '先手决定方式',
+      genjiFull: '源氏（白）', heikeFull: '平家（红）', genjiShort: '源氏', heikeShort: '平家',
+      genjiKanji: '源', heikeKanji: '平',
+      ftYouFirst: '你先出手', ftCpuFirst: 'CPU先出手',
+      ftGenjiFirst: '源氏先手', ftHeikeFirst: '平家先手',
+      firstDice: '🎲 掷骰子', firstDiceSub: '随机决定先手',
+      secCpuLevel: 'CPU强度（你：源氏 / CPU：平家）',
+      cpuEasy: '简单', cpuEasySub: '适合新手与儿童',
+      cpuNormal: '普通', cpuNormalSub: '瞄准边缘棋子',
+      cpuHard: '困难', cpuHardSub: '攻防兼备的高级AI',
+      team2: '2人队', team3: '3人队', team4: '4人队',
+      teamGenjiHead: '源氏（白）队员', teamHeikeHead: '平家（红）队员',
+      secRule: '胜利规则',
+      ruleMatoi: '击落缠即胜', ruleMatoiSub: '先撞落100分大将',
+      ruleTime: '限时总分战', ruleTimeSub: '时间结束比拼总分',
+      t60: '60秒', t60Sub: '快速', t120: '120秒', t120Sub: '推荐', t180: '180秒', t180Sub: '持久',
+      secFriction: '桌面摩擦力',
+      fricLow: '低（很滑）', fricLowSub: '光滑桌面',
+      fricMed: '中（适中）', fricMedSub: '纸面·平衡',
+      fricHigh: '高（易停）', fricHighSub: '垫面·阻力大',
+      secField: '场地与瓶盖尺寸',
+      lblWidth: '宽度', lblHeight: '高度', lblCapSize: '瓶盖大小',
+      prePhoneV: '📱 手机竖屏', prePhoneH: '📱 手机横屏', preTablet: '📟 平板', prePc: '💻 电脑标准',
+      devPhoneV: '📱 手机（竖屏）自动适配', devPhoneH: '📱 手机（横屏）自动适配',
+      devTablet: '📟 平板自动适配', devPc: '💻 电脑自动适配',
+      capSummary: '瓶盖种类（每队{n}个·共{pts}分）',
+      btnCapCustomOpen: '⚙ 自定义数量', btnCapCustomClose: '✕ 收起设置',
+      capCustomNote: '※ 每队总数可设 1〜25 个（标准：17个）',
+      btnResetCaps: '↺ 恢复标准（17个）',
+      creatorTitle: '作者社交媒体与文章',
+      capMatoi: '缠', capLarge: '大旗', capMedium: '中旗', capSmall: '小旗',
+      capBadgeMatoi: '缠', capBadgeLarge: '大', capBadgeMedium: '中', capBadgeSmall: '小',
+      ptUnit: '分', countUnit: '个',
+      you: '你', youGenji: '你（源氏）', cpuLabel: '平家CPU（{lv}）', nextPrefix: '下一位：',
+      btnSoundOn: '🔊 音效开', btnSoundOff: '🔇 静音', btnSettings: '⚙ 设置',
+      btnRandGenji: '🎲 源氏随机', btnResetGenji: '↺ 源氏重置',
+      btnRandHeike: '🎲 平家随机', btnResetHeike: '↺ 平家重置',
+      btnStartMatch: '开始对战！',
+      cpuAutoPlaced: '🤖 平家CPU（{lv}）：已自动布阵',
+      phasePlace: '布阵阶段',
+      placeSubCpuV: '在下方源氏阵地拖动摆放瓶盖',
+      placeSubCpuH: '在左侧源氏阵地拖动摆放瓶盖',
+      placeSubAll: '在己方阵地内拖动摆放瓶盖',
+      yourTurn: '你的回合', factionTurn: '{f}的回合',
+      turnSubTeam: '当前玩家：{name}', turnSubPull: '向后拉动瓶盖并松开',
+      battleHint: '{name}的回合：向后拉动己方瓶盖并松开发射！（轻拉可取消）',
+      diceBadge: '🎲 掷骰子中', diceSubWait: '正在决定先手…',
+      diceTitle: '🎲 掷骰决定先手！', diceRolling: '滚动中…', diceWaitHint: '谁会先出手呢？',
+      diceResult: '掷出了 {f}！', diceStartHint: '{name} 先手！点击立即开始',
+      cpuTurnBadge: '🤖 平家CPU回合', cpuThinking: '思考中...', cpuThinkHint: '🤖 CPU正在思考…',
+      cpuShooting: '🤖 CPU即将发射…',
+      cpuEvade: '💨 掩护缠撤离！', cpuBlock: '🛡 布置防御盾！',
+      cpuIntercept: '⚔ 拦截威胁棋子！', cpuAim: '⚔ 锁定目标！',
+      shotBadge: '{f} 发射！', shotSub: '等待所有瓶盖停止…', shotHint: '瓶盖移动中…',
+      gameOverBadge: '比赛结束', gameOverSub: '精彩对决！',
+      toastStart: '{name} 先攻开始！', toastTurn: '轮到 {name}！',
+      winYou: '你（源氏）获胜！', winGenji: '源氏（白）获胜！',
+      winCpu: '平家CPU 获胜！', winHeike: '平家（红）获胜！', winDraw: '平局！',
+      reasonBothMatoi: '双方缠同时出界！按总分判定！',
+      reasonHeikeMatoi: '平家的缠被撞出界！',
+      reasonGenjiMatoi: '源氏的缠被撞出界！',
+      reasonBothAll: '双方所有瓶盖均出界！',
+      reasonHeikeAll: '平家所有瓶盖均被撞出界！',
+      reasonGenjiAll: '源氏所有瓶盖均被撞出界！',
+      reasonTimeUp: '时间到！按总分决出胜负！',
+      resOutHeike: '出界的平家瓶盖（得分）', resOutGenji: '出界的源氏瓶盖（得分）',
+      resNone: '暂无', btnRematch: '同阵型再战', btnRearrange: '调整阵型', btnBackSetup: '返回设置',
+      boardOut: '▲ 越过白框即出界 ▲', boardFric: '摩擦：{f}',
+      terrGenji: '源氏阵地', terrHeike: '平家阵地',
+      aimCancel: '取消', aimWeak: '轻 {pct}%', aimMed: '中 {pct}%', aimStrong: '强！{pct}%',
+      popMatoi: '+100分！缠！', popPts: '+{pts}分',
+    },
+    hi: {
+      pageTitle: 'कैप गेनपेई (बोतल कैप बैटल)',
+      heroBadge: 'पारंपरिक हातागेनपेई × 2D फ़्लिक गेम',
+      heroTitleHtml: 'कैप <span class="g-word">गेन</span><span class="h-word">पेई</span>',
+      heroSub: 'अपने कैप को पीछे खींचकर छोड़ें और विरोधी कैप को सफेद सीमा से बाहर करें!',
+      linkManual: '📖 इतिहास और नियम पुस्तिका',
+      linkPrint: '🖨 कैप डिज़ाइन प्रिंट (A4)',
+      btnToPlace: 'सजाने के लिए आगे बढ़ें →',
+      secMode: 'मैच मोड', mode1v1: '1 बनाम 1', mode1v1Sub: '2 खिलाड़ी बारी-बारी से',
+      modeCpu: '1P बनाम CPU', modeCpuSub: 'गेनजी बनाम हेइके CPU',
+      modeTeam: 'टीम रिले', modeTeamSub: 'प्रति टीम 2–4 खिलाड़ी',
+      secFirstTurn: 'पहली बारी',
+      genjiFull: 'गेनजी (सफ़ेद)', heikeFull: 'हेइके (लाल)', genjiShort: 'गेनजी', heikeShort: 'हेइके',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'आप पहले खेलें', ftCpuFirst: 'CPU पहले खेले',
+      ftGenjiFirst: 'गेनजी पहले', ftHeikeFirst: 'हेइके पहले',
+      firstDice: '🎲 पासा', firstDiceSub: 'रैंडम चुनें',
+      secCpuLevel: 'CPU स्तर (आप: गेनजी / CPU: हेइके)',
+      cpuEasy: 'आसान', cpuEasySub: 'बच्चों के लिए सरल',
+      cpuNormal: 'सामान्य', cpuNormalSub: 'किनारे के कैप निशाना',
+      cpuHard: 'कठिन', cpuHardSub: 'रणनीतिक हमला और बचाव',
+      team2: '2 खिलाड़ी', team3: '3 खिलाड़ी', team4: '4 खिलाड़ी',
+      teamGenjiHead: 'गेनजी टीम', teamHeikeHead: 'हेइके टीम',
+      secRule: 'जीत का नियम',
+      ruleMatoi: 'मातोई जीत', ruleMatoiSub: '100 अंक कैप बाहर करें',
+      ruleTime: 'समय स्कोर', ruleTimeSub: 'अंत में अधिक अंक जीतें',
+      t60: '60से', t60Sub: 'तेज़', t120: '120से', t120Sub: 'अनुशंसित', t180: '180से', t180Sub: 'लंबा',
+      secFriction: 'सतह का घर्षण',
+      fricLow: 'कम (फिसलन)', fricLowSub: 'चिकनी मेज़',
+      fricMed: 'मध्यम', fricMedSub: 'संतुलित',
+      fricHigh: 'अधिक (जल्दी रुकना)', fricHighSub: 'मैट सतह',
+      secField: 'मैदान और कैप का आकार',
+      lblWidth: 'चौड़ाई', lblHeight: 'ऊँचाई', lblCapSize: 'कैप आकार',
+      prePhoneV: '📱 फ़ोन (खड़ा)', prePhoneH: '📱 फ़ोन (आड़ा)', preTablet: '📟 टैबलेट', prePc: '💻 PC',
+      devPhoneV: '📱 फ़ोन (पोर्ट्रेट) ऑटो', devPhoneH: '📱 फ़ोन (लैंडस्केप) ऑटो',
+      devTablet: '📟 टैबलेट ऑटो', devPc: '💻 PC ऑटो',
+      capSummary: 'कैप प्रकार (प्रति टीम {n} · कुल {pts} अंक)',
+      btnCapCustomOpen: '⚙ संख्या बदलें', btnCapCustomClose: '✕ बंद करें',
+      capCustomNote: '* प्रति टीम 1–25 कैप चुनें (मानक: 17)',
+      btnResetCaps: '↺ मानक (17)',
+      creatorTitle: 'निर्माता के सोशल लिंक',
+      capMatoi: 'मातोई', capLarge: 'बड़ा झंडा', capMedium: 'मध्यम झंडा', capSmall: 'छोटा झंडा',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'अंक', countUnit: '',
+      you: 'आप', youGenji: 'आप (गेनजी)', cpuLabel: 'हेइके CPU ({lv})', nextPrefix: 'अगला: ',
+      btnSoundOn: '🔊 ध्वनि', btnSoundOff: '🔇 मौन', btnSettings: '⚙ सेटिंग',
+      btnRandGenji: '🎲 गेनजी रैंडम', btnResetGenji: '↺ गेनजी रीसेट',
+      btnRandHeike: '🎲 हेइके रैंडम', btnResetHeike: '↺ हेइके रीसेट',
+      btnStartMatch: 'खेल शुरू करें!',
+      cpuAutoPlaced: '🤖 हेइके CPU ({lv}): स्वतः सज्जित',
+      phasePlace: 'सजाने का चरण',
+      placeSubCpuV: 'नीचे अपने क्षेत्र में कैप सजाएँ',
+      placeSubCpuH: 'बाएँ अपने क्षेत्र में कैप सजाएँ',
+      placeSubAll: 'अपने क्षेत्र में कैप खींचकर रखें',
+      yourTurn: 'आपकी बारी', factionTurn: '{f} की बारी',
+      turnSubTeam: 'खिलाड़ी: {name}', turnSubPull: 'कैप खींचें और छोड़ें',
+      battleHint: '{name} की बारी: कैप पीछे खींचें और छोड़ें! (हल्का खींचने पर रद्द)',
+      diceBadge: '🎲 पासा', diceSubWait: 'पहली बारी तय हो रही है...',
+      diceTitle: '🎲 पहली बारी का पासा!', diceRolling: 'घूम रहा है...', diceWaitHint: 'कौन पहले खेलेगा?',
+      diceResult: '{f} आया!', diceStartHint: '{name} पहले! शुरू करने के लिए क्लिक करें',
+      cpuTurnBadge: '🤖 हेइके CPU बारी', cpuThinking: 'सोच रहा है...', cpuThinkHint: '🤖 CPU सोच रहा है...',
+      cpuShooting: '🤖 CPU शॉट मार रहा है...',
+      cpuEvade: '💨 मातोई को बचाया!', cpuBlock: '🛡 सुरक्षा दीवार!',
+      cpuIntercept: '⚔ खतरे को रोका!', cpuAim: '⚔ निशाना तय!',
+      shotBadge: '{f} का शॉट!', shotSub: 'रुकने की प्रतीक्षा...', shotHint: 'कैप चल रहे हैं...',
+      gameOverBadge: 'खेल समाप्त', gameOverSub: 'बढ़िया खेल!',
+      toastStart: '{name} से शुरुआत!', toastTurn: '{name} की बारी!',
+      winYou: 'आप (गेनजी) जीते!', winGenji: 'गेनजी जीता!',
+      winCpu: 'हेइके CPU जीता!', winHeike: 'हेइके जीता!', winDraw: 'ड्रॉ!',
+      reasonBothMatoi: 'दोनों मातोई बाहर! अंकों से निर्णय!',
+      reasonHeikeMatoi: 'हेइके का मातोई बाहर हुआ!',
+      reasonGenjiMatoi: 'गेनजी का मातोई बाहर हुआ!',
+      reasonBothAll: 'सभी कैप बाहर हो गए!',
+      reasonHeikeAll: 'हेइके के सभी कैप बाहर!',
+      reasonGenjiAll: 'गेनजी के सभी कैप बाहर!',
+      reasonTimeUp: 'समय समाप्त! कुल अंकों से जीत!',
+      resOutHeike: 'बाहर हुए हेइके कैप', resOutGenji: 'बाहर हुए गेनजी कैप',
+      resNone: 'कोई नहीं', btnRematch: 'फिर से खेलें', btnRearrange: 'फिर सजाएँ', btnBackSetup: 'सेटिंग्स',
+      boardOut: '▲ सफेद सीमा के बाहर = आउट ▲', boardFric: 'घर्षण: {f}',
+      terrGenji: 'गेनजी', terrHeike: 'हेइके',
+      aimCancel: 'रद्द', aimWeak: 'हल्का {pct}%', aimMed: 'मध्यम {pct}%', aimStrong: 'तेज़! {pct}%',
+      popMatoi: '+100! मातोई!', popPts: '+{pts}',
+    },
+    es: {
+      pageTitle: 'Cap Genpei (Batalla de Tapas)',
+      heroBadge: 'Hatagenpei Tradicional × Batalla 2D',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: '¡Tira hacia atrás y suelta tus tapas para sacar al rival fuera del borde blanco!',
+      linkManual: '📖 Historia y Manual',
+      linkPrint: '🖨 Imprimir Diseños de Tapas (A4)',
+      btnToPlace: 'Ir a Colocar →',
+      secMode: 'Modo de Juego', mode1v1: '1 vs 1', mode1v1Sub: '2 jugadores por turnos',
+      modeCpu: '1P vs CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'Por Equipos', modeTeamSub: '2–4 jugadores por bando',
+      secFirstTurn: 'Primer Turno',
+      genjiFull: 'Genji (Blanco)', heikeFull: 'Heike (Rojo)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'Tú empiezas', ftCpuFirst: 'CPU empieza',
+      ftGenjiFirst: 'Empieza Genji', ftHeikeFirst: 'Empieza Heike',
+      firstDice: '🎲 Dado', firstDiceSub: 'Al azar',
+      secCpuLevel: 'Nivel CPU (Tú: Genji / CPU: Heike)',
+      cpuEasy: 'Fácil', cpuEasySub: 'Ideal para niños',
+      cpuNormal: 'Normal', cpuNormalSub: 'Apunta a los bordes',
+      cpuHard: 'Difícil', cpuHardSub: 'IA táctica y defensiva',
+      team2: '2 Jug.', team3: '3 Jug.', team4: '4 Jug.',
+      teamGenjiHead: 'Equipo Genji', teamHeikeHead: 'Equipo Heike',
+      secRule: 'Regla de Victoria',
+      ruleMatoi: 'Capturar Matoi', ruleMatoiSub: 'Sacar la tapa de 100 pts',
+      ruleTime: 'Puntos por Tiempo', ruleTimeSub: 'Mayor puntaje al terminar',
+      t60: '60s', t60Sub: 'Rápido', t120: '120s', t120Sub: 'Recomendado', t180: '180s', t180Sub: 'Largo',
+      secFriction: 'Fricción del Campo',
+      fricLow: 'Baja (Resbaladiza)', fricLowSub: 'Mesa lisa',
+      fricMed: 'Media', fricMedSub: 'Equilibrada',
+      fricHigh: 'Alta (Frena rápido)', fricHighSub: 'Sobre tapete',
+      secField: 'Tamaño del Campo y Tapas',
+      lblWidth: 'Ancho', lblHeight: 'Alto', lblCapSize: 'Tapas',
+      prePhoneV: '📱 Móvil (V)', prePhoneH: '📱 Móvil (H)', preTablet: '📟 Tablet', prePc: '💻 PC',
+      devPhoneV: '📱 Móvil (Vertical) Auto', devPhoneH: '📱 Móvil (Horizontal) Auto',
+      devTablet: '📟 Tablet Auto', devPc: '💻 PC Auto',
+      capSummary: 'Tapas ({n} por bando · {pts} pts)',
+      btnCapCustomOpen: '⚙ Personalizar', btnCapCustomClose: '✕ Cerrar',
+      capCustomNote: '* De 1 a 25 tapas por bando (Estándar: 17)',
+      btnResetCaps: '↺ Restablecer (17)',
+      creatorTitle: 'Redes y Artículos del Creador',
+      capMatoi: 'Matoi', capLarge: 'Bandera G.', capMedium: 'Bandera M.', capSmall: 'Bandera P.',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'pts', countUnit: '',
+      you: 'Tú', youGenji: 'Tú (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Sig.: ',
+      btnSoundOn: '🔊 Sonido', btnSoundOff: '🔇 Silencio', btnSettings: '⚙ Ajustes',
+      btnRandGenji: '🎲 Genji Azar', btnResetGenji: '↺ Reiniciar Genji',
+      btnRandHeike: '🎲 Heike Azar', btnResetHeike: '↺ Reiniciar Heike',
+      btnStartMatch: '¡Comenzar!',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}): Auto-colocado',
+      phasePlace: 'Colocación',
+      placeSubCpuV: 'Arrastra tus tapas Genji en la mitad inferior',
+      placeSubCpuH: 'Arrastra tus tapas Genji en la mitad izquierda',
+      placeSubAll: 'Arrastra las tapas dentro de tu territorio',
+      yourTurn: 'Tu Turno', factionTurn: 'Turno de {f}',
+      turnSubTeam: 'Jugador: {name}', turnSubPull: 'Tira hacia atrás y suelta',
+      battleHint: 'Turno de {name}: ¡Tira una tapa hacia atrás y suelta! (Tirón corto cancela)',
+      diceBadge: '🎲 Dado', diceSubWait: 'Decidiendo primer turno...',
+      diceTitle: '🎲 ¡Dado de Primer Turno!', diceRolling: 'Girando...', diceWaitHint: '¿Quién empieza?',
+      diceResult: '¡Salió {f}!', diceStartHint: '¡Empieza {name}! Clic para iniciar',
+      cpuTurnBadge: '🤖 Turno CPU', cpuThinking: 'Pensando...', cpuThinkHint: '🤖 La CPU está pensando...',
+      cpuShooting: '🤖 La CPU dispara...',
+      cpuEvade: '💨 ¡Matoi esquiva!', cpuBlock: '🛡 ¡Bloqueando!',
+      cpuIntercept: '⚔ ¡Interceptando!', cpuAim: '⚔ ¡Apuntando!',
+      shotBadge: '¡Dispara {f}!', shotSub: 'Esperando a que se detengan...', shotHint: 'Tapas en movimiento...',
+      gameOverBadge: 'Fin del Juego', gameOverSub: '¡Buena partida!',
+      toastStart: '¡Empieza {name}!', toastTurn: '¡Turno de {name}!',
+      winYou: '¡Ganaste (Genji)!', winGenji: '¡Gana Genji!',
+      winCpu: '¡Gana Heike CPU!', winHeike: '¡Gana Heike!', winDraw: '¡Empate!',
+      reasonBothMatoi: '¡Ambos Matoi cayeron! ¡Decidido por puntos!',
+      reasonHeikeMatoi: '¡Matoi de Heike cayó fuera!',
+      reasonGenjiMatoi: '¡Matoi de Genji cayó fuera!',
+      reasonBothAll: '¡Todas las tapas salieron!',
+      reasonHeikeAll: '¡Todas las tapas Heike salieron!',
+      reasonGenjiAll: '¡Todas las tapas Genji salieron!',
+      reasonTimeUp: '¡Tiempo agotado! ¡Decidido por puntaje!',
+      resOutHeike: 'Tapas Heike fuera (Puntos)', resOutGenji: 'Tapas Genji fuera (Puntos)',
+      resNone: 'Ninguna', btnRematch: 'Revancha', btnRearrange: 'Reorganizar', btnBackSetup: 'Ajustes',
+      boardOut: '▲ Fuera del borde blanco = FUERA ▲', boardFric: 'Fricción: {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Cancelar', aimWeak: 'Suave {pct}%', aimMed: 'Media {pct}%', aimStrong: '¡Fuerte! {pct}%',
+      popMatoi: '+100! ¡MATOI!', popPts: '+{pts}',
+    },
+    ko: {
+      pageTitle: '캡 겐페이 (병뚜껑 2D 대결)',
+      heroBadge: '전통 하타겐페이 × 2D 병뚜껑 배틀',
+      heroTitleHtml: '캡 <span class="g-word">겐</span><span class="h-word">페이</span>',
+      heroSub: '병뚜껑을 뒤로 당겼다가 놓아서 상대 병뚜껑을 흰 테두리 밖으로 밀어내세요!',
+      linkManual: '📖 하타겐페이 역사 & 설명서',
+      linkPrint: '🖨 병뚜껑 디자인 인쇄 (A4)',
+      btnToPlace: '배치하러 가기 →',
+      secMode: '대전 방식', mode1v1: '1 대 1', mode1v1Sub: '2인 번갈아 대전',
+      modeCpu: '1인 vs CPU', modeCpuSub: '겐지 vs 헤이케 CPU',
+      modeTeam: '팀 교대전', modeTeamSub: '팀당 2~4명 순서대로',
+      secFirstTurn: '선공 정하기',
+      genjiFull: '겐지 (흰색)', heikeFull: '헤이케 (빨강)', genjiShort: '겐지', heikeShort: '헤이케',
+      genjiKanji: '源', heikeKanji: '平',
+      ftYouFirst: '내가 선공', ftCpuFirst: 'CPU 선공',
+      ftGenjiFirst: '겐지 선공', ftHeikeFirst: '헤이케 선공',
+      firstDice: '🎲 주사위', firstDiceSub: '랜덤 결정',
+      secCpuLevel: 'CPU 난이도 (나: 겐지 / CPU: 헤이케)',
+      cpuEasy: '쉬움', cpuEasySub: '어린이·초보용',
+      cpuNormal: '보통', cpuNormalSub: '테두리 근처 공략',
+      cpuHard: '어려움', cpuHardSub: '공수·회피 전략 AI',
+      team2: '2인 팀', team3: '3인 팀', team4: '4인 팀',
+      teamGenjiHead: '겐지(흰색) 팀', teamHeikeHead: '헤이케(빨강) 팀',
+      secRule: '승리 규칙',
+      ruleMatoi: '마토이 선취', ruleMatoiSub: '100점 캡 먼저 탈락',
+      ruleTime: '시간제 점수전', ruleTimeSub: '종료 시 높은 점수 승',
+      t60: '60초', t60Sub: '빠르게', t120: '120초', t120Sub: '추천', t180: '180초', t180Sub: '느긋하게',
+      secFriction: '바닥 마찰력',
+      fricLow: '낮음 (미끄러움)', fricLowSub: '매끄러운 책상',
+      fricMed: '보통', fricMedSub: '균형 잡힘',
+      fricHigh: '높음 (잘 멈춤)', fricHighSub: '매트 위',
+      secField: '경기장 & 캡 크기',
+      lblWidth: '가로', lblHeight: '세로', lblCapSize: '캡 크기',
+      prePhoneV: '📱 폰 세로', prePhoneH: '📱 폰 가로', preTablet: '📟 태블릿', prePc: '💻 PC 표준',
+      devPhoneV: '📱 모바일(세로) 자동 최적화', devPhoneH: '📱 모바일(가로) 자동 최적화',
+      devTablet: '📟 태블릿 자동 최적화', devPc: '💻 PC 자동 최적화',
+      capSummary: '캡 종류 (팀당 {n}개 · 총 {pts}점)',
+      btnCapCustomOpen: '⚙ 개수 커스텀', btnCapCustomClose: '✕ 닫기',
+      capCustomNote: '※ 팀당 1~25개 설정 가능 (기본: 17개)',
+      btnResetCaps: '↺ 기본값 (17개)',
+      creatorTitle: '제작자 SNS 및 글',
+      capMatoi: '마토이', capLarge: '대기', capMedium: '중기', capSmall: '소기',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: '점', countUnit: '개',
+      you: '나', youGenji: '나 (겐지)', cpuLabel: '헤이케 CPU ({lv})', nextPrefix: '다음: ',
+      btnSoundOn: '🔊 소리 켜짐', btnSoundOff: '🔇 음소거', btnSettings: '⚙ 설정',
+      btnRandGenji: '🎲 겐지 랜덤', btnResetGenji: '↺ 겐지 리셋',
+      btnRandHeike: '🎲 헤이케 랜덤', btnResetHeike: '↺ 헤이케 리셋',
+      btnStartMatch: '대결 시작!',
+      cpuAutoPlaced: '🤖 헤이케 CPU ({lv}): 자동 배치 완료',
+      phasePlace: '배치 단계',
+      placeSubCpuV: '아래쪽 겐지 진영에 캡을 드래그해 배치하세요',
+      placeSubCpuH: '왼쪽 겐지 진영에 캡을 드래그해 배치하세요',
+      placeSubAll: '자신의 진영 안에서 캡을 드래그해 배치하세요',
+      yourTurn: '내 차례', factionTurn: '{f} 차례',
+      turnSubTeam: '플레이어: {name}', turnSubPull: '캡을 뒤로 당겼다가 놓으세요',
+      battleHint: '{name} 차례: 내 캡을 뒤로 당겨 놓으세요! (조금만 당기면 취소)',
+      diceBadge: '🎲 주사위', diceSubWait: '선공을 정하는 중...',
+      diceTitle: '🎲 선공 주사위!', diceRolling: '데굴데굴...', diceWaitHint: '누가 먼저 시작할까요?',
+      diceResult: '{f} 당첨!', diceStartHint: '{name} 선공! 클릭하면 바로 시작',
+      cpuTurnBadge: '🤖 헤이케 CPU 차례', cpuThinking: '생각 중...', cpuThinkHint: '🤖 CPU가 생각 중입니다...',
+      cpuShooting: '🤖 CPU가 발사합니다...',
+      cpuEvade: '💨 마토이 회피!', cpuBlock: '🛡 방어막 배치!',
+      cpuIntercept: '⚔ 위협 요격!', cpuAim: '⚔ 조준 완료!',
+      shotBadge: '{f} 샷!', shotSub: '모두 멈출 때까지 기다려주세요...', shotHint: '캡이 움직이는 중...',
+      gameOverBadge: '경기 종료', gameOverSub: '수고하셨습니다!',
+      toastStart: '{name} 선공 시작!', toastTurn: '{name} 차례!',
+      winYou: '당신(겐지) 승리!', winGenji: '겐지(흰색) 승리!',
+      winCpu: '헤이케 CPU 승리!', winHeike: '헤이케(빨강) 승리!', winDraw: '무승부!',
+      reasonBothMatoi: '양쪽 마토이가 동시에 탈락! 점수로 판정!',
+      reasonHeikeMatoi: '헤이케의 마토이를 밖으로 밀어냈습니다!',
+      reasonGenjiMatoi: '겐지의 마토이가 밖으로 떨어졌습니다!',
+      reasonBothAll: '양 팀의 모든 캡이 떨어졌습니다!',
+      reasonHeikeAll: '헤이케의 모든 캡을 탈락시켰습니다!',
+      reasonGenjiAll: '겐지의 모든 캡이 탈락했습니다!',
+      reasonTimeUp: '시간 종료! 총점으로 승부 결정!',
+      resOutHeike: '탈락한 헤이케 캡 (득점)', resOutGenji: '탈락한 겐지 캡 (득점)',
+      resNone: '없음', btnRematch: '같은 배치로 재대결', btnRearrange: '배치 바꾸기', btnBackSetup: '설정으로',
+      boardOut: '▲ 흰 테두리 밖으로 나가면 아웃 ▲', boardFric: '마찰: {f}',
+      terrGenji: '겐지 진영', terrHeike: '헤이케 진영',
+      aimCancel: '취소', aimWeak: '약함 {pct}%', aimMed: '보통 {pct}%', aimStrong: '강함! {pct}%',
+      popMatoi: '+100점! 마토이!', popPts: '+{pts}점',
+    },
+    vi: {
+      pageTitle: 'Cap Genpei (Đấu Nắp Chai 2D)',
+      heroBadge: 'Hatagenpei Truyền Thống × Bắn Nắp Chai 2D',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: 'Kéo nắp chai về sau rồi thả để đẩy nắp đối thủ ra ngoài khung trắng!',
+      linkManual: '📖 Lịch Sử & Hướng Dẫn',
+      linkPrint: '🖨 In Thiết Kế Nắp Chai (A4)',
+      btnToPlace: 'Xếp Đội Hình →',
+      secMode: 'Chế Độ Chơi', mode1v1: '1 đấu 1', mode1v1Sub: '2 người luân phiên',
+      modeCpu: '1P đấu CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'Đấu Đội', modeTeamSub: '2–4 người mỗi đội',
+      secFirstTurn: 'Lượt Đi Trước',
+      genjiFull: 'Genji (Trắng)', heikeFull: 'Heike (Đỏ)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'Bạn đi trước', ftCpuFirst: 'CPU đi trước',
+      ftGenjiFirst: 'Genji đi trước', ftHeikeFirst: 'Heike đi trước',
+      firstDice: '🎲 Xúc Xắc', firstDiceSub: 'Ngẫu nhiên',
+      secCpuLevel: 'Độ Khó CPU (Bạn: Genji / CPU: Heike)',
+      cpuEasy: 'Dễ', cpuEasySub: 'Cho trẻ em',
+      cpuNormal: 'Vừa', cpuNormalSub: 'Nhắm gần viền',
+      cpuHard: 'Khó', cpuHardSub: 'AI công thủ thông minh',
+      team2: 'Đội 2 người', team3: 'Đội 3 người', team4: 'Đội 4 người',
+      teamGenjiHead: 'Đội Genji', teamHeikeHead: 'Đội Heike',
+      secRule: 'Luật Thắng',
+      ruleMatoi: 'Hạ Matoi', ruleMatoiSub: 'Đẩy nắp 100 điểm trước',
+      ruleTime: 'Tính Điểm', ruleTimeSub: 'Cao điểm nhất khi hết giờ',
+      t60: '60s', t60Sub: 'Nhanh', t120: '120s', t120Sub: 'Khuyên dùng', t180: '180s', t180Sub: 'Lâu',
+      secFriction: 'Độ Ma Sát',
+      fricLow: 'Thấp (Trơn)', fricLowSub: 'Bàn trơn, trượt xa',
+      fricMed: 'Vừa', fricMedSub: 'Cân bằng',
+      fricHigh: 'Cao (Dễ dừng)', fricHighSub: 'Trên thảm',
+      secField: 'Kích Thước Sân & Nắp',
+      lblWidth: 'Rộng', lblHeight: 'Cao', lblCapSize: 'Cỡ nắp',
+      prePhoneV: '📱 ĐT Dọc', prePhoneH: '📱 ĐT Ngang', preTablet: '📟 Tablet', prePc: '💻 PC',
+      devPhoneV: '📱 Điện thoại (Dọc) Tự động', devPhoneH: '📱 Điện thoại (Ngang) Tự động',
+      devTablet: '📟 Tablet Tự động', devPc: '💻 PC Tự động',
+      capSummary: 'Các loại nắp ({n} mỗi đội · {pts} điểm)',
+      btnCapCustomOpen: '⚙ Tùy chỉnh số lượng', btnCapCustomClose: '✕ Đóng',
+      capCustomNote: '* Chọn 1–25 nắp mỗi đội (Mặc định: 17)',
+      btnResetCaps: '↺ Mặc định (17)',
+      creatorTitle: 'Mạng xã hội & Bài viết tác giả',
+      capMatoi: 'Matoi', capLarge: 'Cờ Lớn', capMedium: 'Cờ Vừa', capSmall: 'Cờ Nhỏ',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'đ', countUnit: '',
+      you: 'Bạn', youGenji: 'Bạn (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Tiếp: ',
+      btnSoundOn: '🔊 Âm thanh', btnSoundOff: '🔇 Tắt tiếng', btnSettings: '⚙ Cài đặt',
+      btnRandGenji: '🎲 Genji Ngẫu nhiên', btnResetGenji: '↺ Đặt lại Genji',
+      btnRandHeike: '🎲 Heike Ngẫu nhiên', btnResetHeike: '↺ Đặt lại Heike',
+      btnStartMatch: 'Bắt Đầu!',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}): Đã xếp tự động',
+      phasePlace: 'Xếp Đội Hình',
+      placeSubCpuV: 'Kéo nắp Genji ở nửa dưới sân',
+      placeSubCpuH: 'Kéo nắp Genji ở nửa trái sân',
+      placeSubAll: 'Kéo các nắp trong phần sân của bạn',
+      yourTurn: 'Lượt Của Bạn', factionTurn: 'Lượt {f}',
+      turnSubTeam: 'Người chơi: {name}', turnSubPull: 'Kéo nắp về sau rồi thả',
+      battleHint: 'Lượt {name}: Kéo nắp về sau rồi thả! (Kéo nhẹ để hủy)',
+      diceBadge: '🎲 Xúc Xắc', diceSubWait: 'Đang chọn lượt đi trước...',
+      diceTitle: '🎲 Tung Xúc Xắc Chọn Lượt!', diceRolling: 'Đang lăn...', diceWaitHint: 'Ai sẽ đi trước?',
+      diceResult: 'Ra {f}!', diceStartHint: '{name} đi trước! Chạm để bắt đầu',
+      cpuTurnBadge: '🤖 Lượt CPU', cpuThinking: 'Đang nghĩ...', cpuThinkHint: '🤖 CPU đang suy nghĩ...',
+      cpuShooting: '🤖 CPU đang bắn...',
+      cpuEvade: '💨 Matoi né tránh!', cpuBlock: '🛡 Chắn bảo vệ!',
+      cpuIntercept: '⚔ Chặn mối nguy!', cpuAim: '⚔ Đã ngắm xong!',
+      shotBadge: '{f} bắn!', shotSub: 'Chờ các nắp dừng hẳn...', shotHint: 'Đang di chuyển...',
+      gameOverBadge: 'Hết Trận', gameOverSub: 'Trận đấu tuyệt vời!',
+      toastStart: '{name} bắt đầu!', toastTurn: 'Lượt {name}!',
+      winYou: 'Bạn (Genji) Thắng!', winGenji: 'Genji Thắng!',
+      winCpu: 'Heike CPU Thắng!', winHeike: 'Heike Thắng!', winDraw: 'Hòa!',
+      reasonBothMatoi: 'Cả hai Matoi cùng rơi! Tính theo điểm!',
+      reasonHeikeMatoi: 'Matoi của Heike đã rơi ra ngoài!',
+      reasonGenjiMatoi: 'Matoi của Genji đã rơi ra ngoài!',
+      reasonBothAll: 'Tất cả nắp đã rơi ra ngoài!',
+      reasonHeikeAll: 'Toàn bộ nắp Heike đã rơi!',
+      reasonGenjiAll: 'Toàn bộ nắp Genji đã rơi!',
+      reasonTimeUp: 'Hết giờ! Phân định bằng tổng điểm!',
+      resOutHeike: 'Nắp Heike bị loại (Điểm)', resOutGenji: 'Nắp Genji bị loại (Điểm)',
+      resNone: 'Chưa có', btnRematch: 'Đấu lại', btnRearrange: 'Xếp lại', btnBackSetup: 'Cài đặt',
+      boardOut: '▲ Ra khỏi khung trắng = LOẠI ▲', boardFric: 'Ma sát: {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Hủy', aimWeak: 'Nhẹ {pct}%', aimMed: 'Vừa {pct}%', aimStrong: 'Mạnh! {pct}%',
+      popMatoi: '+100! MATOI!', popPts: '+{pts}',
+    },
+    th: {
+      pageTitle: 'แคปเก็นเป (เกมดีดฝาขวด 2D)',
+      heroBadge: 'ฮาตะเก็นเป × เกมดีดฝาขวด 2D',
+      heroTitleHtml: 'แคป<span class="g-word">เก็น</span><span class="h-word">เป</span>',
+      heroSub: 'ดึงฝาขวดไปด้านหลังแล้วปล่อย เพื่อชนฝาคู่แข่งออกนอกกรอบขาว!',
+      linkManual: '📖 ประวัติและวิธีเล่น',
+      linkPrint: '🖨 พิมพ์ลายฝาขวด (A4)',
+      btnToPlace: 'ไปจัดวางฝา →',
+      secMode: 'โหมดการเล่น', mode1v1: '1 ต่อ 1', mode1v1Sub: 'ผลัดกันเล่น 2 คน',
+      modeCpu: '1P vs CPU', modeCpuSub: 'เก็นจิ vs เฮเคะ CPU',
+      modeTeam: 'เล่นเป็นทีม', modeTeamSub: 'ทีมละ 2–4 คน',
+      secFirstTurn: 'ผู้เริ่มก่อน',
+      genjiFull: 'เก็นจิ (ขาว)', heikeFull: 'เฮเคะ (แดง)', genjiShort: 'เก็นจิ', heikeShort: 'เฮเคะ',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'คุณเริ่มก่อน', ftCpuFirst: 'CPU เริ่มก่อน',
+      ftGenjiFirst: 'เก็นจิเริ่มก่อน', ftHeikeFirst: 'เฮเคะเริ่มก่อน',
+      firstDice: '🎲 ทอยเต๋า', firstDiceSub: 'สุ่มผู้เริ่มก่อน',
+      secCpuLevel: 'ระดับ CPU (คุณ: เก็นจิ / CPU: เฮเคะ)',
+      cpuEasy: 'ง่าย', cpuEasySub: 'เหมาะกับเด็ก',
+      cpuNormal: 'ปกติ', cpuNormalSub: 'เล็งใกล้ขอบ',
+      cpuHard: 'ยาก', cpuHardSub: 'AI รุก-รับเต็มรูปแบบ',
+      team2: 'ทีม 2 คน', team3: 'ทีม 3 คน', team4: 'ทีม 4 คน',
+      teamGenjiHead: 'ทีมเก็นจิ', teamHeikeHead: 'ทีมเฮเคะ',
+      secRule: 'กติกาชนะ',
+      ruleMatoi: 'ชิงมาโตอิ', ruleMatoiSub: 'ชนฝา 100 แต้มออกก่อน',
+      ruleTime: 'นับคะแนนตามเวลา', ruleTimeSub: 'หมดเวลาใครแต้มมากชนะ',
+      t60: '60วิ', t60Sub: 'เร็ว', t120: '120วิ', t120Sub: 'แนะนำ', t180: '180วิ', t180Sub: 'นาน',
+      secFriction: 'ความลื่นของพื้น',
+      fricLow: 'ต่ำ (ลื่นมาก)', fricLowSub: 'โต๊ะเรียบ ไถลไกล',
+      fricMed: 'กลาง', fricMedSub: 'สมดุล',
+      fricHigh: 'สูง (หยุดไว)', fricHighSub: 'แผ่นรอง',
+      secField: 'ขนาดสนามและฝา',
+      lblWidth: 'กว้าง', lblHeight: 'สูง', lblCapSize: 'ขนาดฝา',
+      prePhoneV: '📱 มือถือแนวตั้ง', prePhoneH: '📱 มือถือแนวนอน', preTablet: '📟 แท็บเล็ต', prePc: '💻 PC',
+      devPhoneV: '📱 มือถือ (แนวตั้ง) อัตโนมัติ', devPhoneH: '📱 มือถือ (แนวนอน) อัตโนมัติ',
+      devTablet: '📟 แท็บเล็ต อัตโนมัติ', devPc: '💻 PC อัตโนมัติ',
+      capSummary: 'ชนิดฝา (ทีมละ {n} ฝา · รวม {pts} แต้ม)',
+      btnCapCustomOpen: '⚙ ปรับจำนวนฝา', btnCapCustomClose: '✕ ปิด',
+      capCustomNote: '* ปรับได้ทีมละ 1–25 ฝา (มาตรฐาน: 17)',
+      btnResetCaps: '↺ ค่ามาตรฐาน (17)',
+      creatorTitle: 'ช่องทางติดตามผู้สร้าง',
+      capMatoi: 'มาโตอิ', capLarge: 'ธงใหญ่', capMedium: 'ธงกลาง', capSmall: 'ธงเล็ก',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'แต้ม', countUnit: '',
+      you: 'คุณ', youGenji: 'คุณ (เก็นจิ)', cpuLabel: 'เฮเคะ CPU ({lv})', nextPrefix: 'ถัดไป: ',
+      btnSoundOn: '🔊 เสียงเปิด', btnSoundOff: '🔇 ปิดเสียง', btnSettings: '⚙ ตั้งค่า',
+      btnRandGenji: '🎲 สุ่มเก็นจิ', btnResetGenji: '↺ รีเซ็ตเก็นจิ',
+      btnRandHeike: '🎲 สุ่มเฮเคะ', btnResetHeike: '↺ รีเซ็ตเฮเคะ',
+      btnStartMatch: 'เริ่มเกม!',
+      cpuAutoPlaced: '🤖 เฮเคะ CPU ({lv}): จัดวางอัตโนมัติ',
+      phasePlace: 'ช่วงจัดวาง',
+      placeSubCpuV: 'ลากฝาเก็นจิในแดนด้านล่าง',
+      placeSubCpuH: 'ลากฝาเก็นจิในแดนด้านซ้าย',
+      placeSubAll: 'ลากฝาจัดวางในแดนของคุณ',
+      yourTurn: 'ตาของคุณ', factionTurn: 'ตาของ {f}',
+      turnSubTeam: 'ผู้เล่น: {name}', turnSubPull: 'ดึงฝาไปด้านหลังแล้วปล่อย',
+      battleHint: 'ตาของ {name}: ดึงฝาไปด้านหลังแล้วปล่อย! (ดึงสั้นๆ เพื่อยกเลิก)',
+      diceBadge: '🎲 ทอยลูกเต๋า', diceSubWait: 'กำลังสุ่มผู้เริ่มก่อน...',
+      diceTitle: '🎲 ทอยเต๋าเลือกผู้เริ่มก่อน!', diceRolling: 'กำลังทอย...', diceWaitHint: 'ใครจะได้เริ่มก่อน?',
+      diceResult: 'ออก {f}!', diceStartHint: '{name} เริ่มก่อน! แตะเพื่อเริ่ม',
+      cpuTurnBadge: '🤖 ตาของ CPU', cpuThinking: 'กำลังคิด...', cpuThinkHint: '🤖 CPU กำลังคิด...',
+      cpuShooting: '🤖 CPU กำลังยิง...',
+      cpuEvade: '💨 พามาโตอิหนี!', cpuBlock: '🛡 วางตัวกัน!',
+      cpuIntercept: '⚔ สกัดตัวอันตราย!', cpuAim: '⚔ เล็งเป้าหมายแล้ว!',
+      shotBadge: '{f} ยิง!', shotSub: 'รอให้ฝาหยุดทั้งหมด...', shotHint: 'ฝากำลังเคลื่อนที่...',
+      gameOverBadge: 'จบเกม', gameOverSub: 'เกมสนุกมาก!',
+      toastStart: '{name} เริ่มก่อน!', toastTurn: 'ตาของ {name}!',
+      winYou: 'คุณ (เก็นจิ) ชนะ!', winGenji: 'เก็นจิ ชนะ!',
+      winCpu: 'เฮเคะ CPU ชนะ!', winHeike: 'เฮเคะ ชนะ!', winDraw: 'เสมอ!',
+      reasonBothMatoi: 'มาโตอิออกพร้อมกัน! ตัดสินด้วยคะแนน!',
+      reasonHeikeMatoi: 'มาโตอิของเฮเคะตกขอบแล้ว!',
+      reasonGenjiMatoi: 'มาโตอิของเก็นจิตกขอบแล้ว!',
+      reasonBothAll: 'ฝาทั้งหมดตกขอบแล้ว!',
+      reasonHeikeAll: 'ฝาเฮเคะทั้งหมดตกขอบแล้ว!',
+      reasonGenjiAll: 'ฝาเก็นจิทั้งหมดตกขอบแล้ว!',
+      reasonTimeUp: 'หมดเวลา! ตัดสินด้วยคะแนนรวม!',
+      resOutHeike: 'ฝาเฮเคะที่ออกนอกกรอบ', resOutGenji: 'ฝาเก็นจิที่ออกนอกกรอบ',
+      resNone: 'ยังไม่มี', btnRematch: 'แข่งใหม่', btnRearrange: 'จัดวางใหม่', btnBackSetup: 'ตั้งค่า',
+      boardOut: '▲ ออกนอกกรอบขาว = ออก ▲', boardFric: 'ความลื่น: {f}',
+      terrGenji: 'เก็นจิ', terrHeike: 'เฮเคะ',
+      aimCancel: 'ยกเลิก', aimWeak: 'เบา {pct}%', aimMed: 'กลาง {pct}%', aimStrong: 'แรง! {pct}%',
+      popMatoi: '+100! มาโตอิ!', popPts: '+{pts}',
+    },
+    fr: {
+      pageTitle: 'Cap Genpei (Bataille de Bouchons)',
+      heroBadge: 'Hatagenpei Traditionnel × Duel 2D',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: 'Tirez un bouchon vers l’arrière et relâchez pour éjecter l’adversaire hors du cadre blanc !',
+      linkManual: '📖 Histoire & Règles',
+      linkPrint: '🖨 Imprimer les Bouchons (A4)',
+      btnToPlace: 'Placer les pions →',
+      secMode: 'Mode de Jeu', mode1v1: '1 contre 1', mode1v1Sub: '2 joueurs en alternance',
+      modeCpu: '1J vs CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'Équipes', modeTeamSub: '2–4 joueurs par camp',
+      secFirstTurn: 'Premier Tour',
+      genjiFull: 'Genji (Blanc)', heikeFull: 'Heike (Rouge)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'Vous commencez', ftCpuFirst: 'CPU commence',
+      ftGenjiFirst: 'Genji commence', ftHeikeFirst: 'Heike commence',
+      firstDice: '🎲 Dé', firstDiceSub: 'Aléatoire',
+      secCpuLevel: 'Force CPU (Vous : Genji / CPU : Heike)',
+      cpuEasy: 'Facile', cpuEasySub: 'Pour débuter',
+      cpuNormal: 'Normal', cpuNormalSub: 'Vise près des bords',
+      cpuHard: 'Difficile', cpuHardSub: 'IA tactique & défense',
+      team2: '2 Joueurs', team3: '3 Joueurs', team4: '4 Joueurs',
+      teamGenjiHead: 'Équipe Genji', teamHeikeHead: 'Équipe Heike',
+      secRule: 'Condition de Victoire',
+      ruleMatoi: 'Capturer Matoi', ruleMatoiSub: 'Éjecter le pion 100 pts',
+      ruleTime: 'Score au Temps', ruleTimeSub: 'Plus de points à la fin',
+      t60: '60s', t60Sub: 'Rapide', t120: '120s', t120Sub: 'Conseillé', t180: '180s', t180Sub: 'Long',
+      secFriction: 'Friction du Terrain',
+      fricLow: 'Faible (Glissant)', fricLowSub: 'Bureau lisse',
+      fricMed: 'Moyenne', fricMedSub: 'Équilibrée',
+      fricHigh: 'Forte (Freine vite)', fricHighSub: 'Tapis',
+      secField: 'Taille du Terrain & Bouchons',
+      lblWidth: 'Largeur', lblHeight: 'Hauteur', lblCapSize: 'Bouchon',
+      prePhoneV: '📱 Mobile (V)', prePhoneH: '📱 Mobile (H)', preTablet: '📟 Tablette', prePc: '💻 PC',
+      devPhoneV: '📱 Mobile (Portrait) Auto', devPhoneH: '📱 Mobile (Paysage) Auto',
+      devTablet: '📟 Tablette Auto', devPc: '💻 PC Auto',
+      capSummary: 'Bouchons ({n} par camp · {pts} pts)',
+      btnCapCustomOpen: '⚙ Personnaliser', btnCapCustomClose: '✕ Fermer',
+      capCustomNote: '* 1 à 25 bouchons par camp (Standard : 17)',
+      btnResetCaps: '↺ Par défaut (17)',
+      creatorTitle: 'Réseaux & Articles du Créateur',
+      capMatoi: 'Matoi', capLarge: 'Gd Drapeau', capMedium: 'Drapeau M.', capSmall: 'Pt Drapeau',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'pts', countUnit: '',
+      you: 'Vous', youGenji: 'Vous (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Suiv. : ',
+      btnSoundOn: '🔊 Son', btnSoundOff: '🔇 Muet', btnSettings: '⚙ Options',
+      btnRandGenji: '🎲 Genji Aléa.', btnResetGenji: '↺ Reset Genji',
+      btnRandHeike: '🎲 Heike Aléa.', btnResetHeike: '↺ Reset Heike',
+      btnStartMatch: 'Combattre !',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}) : Placé auto',
+      phasePlace: 'Placement',
+      placeSubCpuV: 'Glissez vos bouchons Genji en bas',
+      placeSubCpuH: 'Glissez vos bouchons Genji à gauche',
+      placeSubAll: 'Placez vos bouchons dans votre camp',
+      yourTurn: 'Votre Tour', factionTurn: 'Tour de {f}',
+      turnSubTeam: 'Joueur : {name}', turnSubPull: 'Tirez en arrière et relâchez',
+      battleHint: 'Tour de {name} : Tirez un bouchon vers l’arrière et relâchez ! (Court = annuler)',
+      diceBadge: '🎲 Lancer de dé', diceSubWait: 'Choix du premier joueur...',
+      diceTitle: '🎲 Dé du Premier Tour !', diceRolling: 'Lancer...', diceWaitHint: 'Qui commence ?',
+      diceResult: '{f} sort !', diceStartHint: '{name} commence ! Cliquer pour jouer',
+      cpuTurnBadge: '🤖 Tour CPU', cpuThinking: 'Réflexion...', cpuThinkHint: '🤖 Le CPU réfléchit...',
+      cpuShooting: '🤖 Le CPU tire...',
+      cpuEvade: '💨 Matoi esquive !', cpuBlock: '🛡 Garde placée !',
+      cpuIntercept: '⚔ Interception !', cpuAim: '⚔ Cible verrouillée !',
+      shotBadge: '{f} tire !', shotSub: 'Attente de l’arrêt...', shotHint: 'Bouchons en mouvement...',
+      gameOverBadge: 'Fin de Partie', gameOverSub: 'Belle partie !',
+      toastStart: '{name} commence !', toastTurn: 'Tour de {name} !',
+      winYou: 'Vous (Genji) gagnez !', winGenji: 'Genji gagne !',
+      winCpu: 'Heike CPU gagne !', winHeike: 'Heike gagne !', winDraw: 'Égalité !',
+      reasonBothMatoi: 'Les deux Matoi sont sortis ! Décision aux points !',
+      reasonHeikeMatoi: 'Le Matoi Heike est sorti !',
+      reasonGenjiMatoi: 'Le Matoi Genji est sorti !',
+      reasonBothAll: 'Tous les bouchons sont sortis !',
+      reasonHeikeAll: 'Tous les bouchons Heike sont sortis !',
+      reasonGenjiAll: 'Tous les bouchons Genji sont sortis !',
+      reasonTimeUp: 'Temps écoulé ! Victoire aux points !',
+      resOutHeike: 'Bouchons Heike sortis (Points)', resOutGenji: 'Bouchons Genji sortis (Points)',
+      resNone: 'Aucun', btnRematch: 'Revanche', btnRearrange: 'Replacer', btnBackSetup: 'Options',
+      boardOut: '▲ Hors du cadre blanc = SORTI ▲', boardFric: 'Friction : {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Annuler', aimWeak: 'Faible {pct}%', aimMed: 'Moyen {pct}%', aimStrong: 'Fort ! {pct}%',
+      popMatoi: '+100 ! MATOI !', popPts: '+{pts}',
+    },
+    it: {
+      pageTitle: 'Cap Genpei (Battaglia di Tappi)',
+      heroBadge: 'Hatagenpei Tradizionale × Duello 2D',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: 'Tira indietro e rilascia i tappi per spingere gli avversari fuori dal bordo bianco!',
+      linkManual: '📖 Storia e Manuale',
+      linkPrint: '🖨 Stampa Tappi (A4)',
+      btnToPlace: 'Vai al Piazzamento →',
+      secMode: 'Modalità', mode1v1: '1 vs 1', mode1v1Sub: '2 giocatori a turni',
+      modeCpu: '1G vs CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'A Squadre', modeTeamSub: '2–4 giocatori per lato',
+      secFirstTurn: 'Primo Turno',
+      genjiFull: 'Genji (Bianco)', heikeFull: 'Heike (Rosso)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'Inizi tu', ftCpuFirst: 'Inizia CPU',
+      ftGenjiFirst: 'Inizia Genji', ftHeikeFirst: 'Inizia Heike',
+      firstDice: '🎲 Dado', firstDiceSub: 'Casuale',
+      secCpuLevel: 'Livello CPU (Tu: Genji / CPU: Heike)',
+      cpuEasy: 'Facile', cpuEasySub: 'Per bambini',
+      cpuNormal: 'Normale', cpuNormalSub: 'Mira vicino ai bordi',
+      cpuHard: 'Difficile', cpuHardSub: 'IA tattica e difensiva',
+      team2: '2 Gioc.', team3: '3 Gioc.', team4: '4 Gioc.',
+      teamGenjiHead: 'Squadra Genji', teamHeikeHead: 'Squadra Heike',
+      secRule: 'Regola di Vittoria',
+      ruleMatoi: 'Cattura Matoi', ruleMatoiSub: 'Elimina il tappo 100 pt',
+      ruleTime: 'Punti a Tempo', ruleTimeSub: 'Più punti allo scadere',
+      t60: '60s', t60Sub: 'Veloce', t120: '120s', t120Sub: 'Consigliato', t180: '180s', t180Sub: 'Lungo',
+      secFriction: 'Attrito del Campo',
+      fricLow: 'Basso (Scivoloso)', fricLowSub: 'Tavolo liscio',
+      fricMed: 'Medio', fricMedSub: 'Bilanciato',
+      fricHigh: 'Alto (Frena subito)', fricHighSub: 'Su tappetino',
+      secField: 'Dimensione Campo e Tappi',
+      lblWidth: 'Larghezza', lblHeight: 'Altezza', lblCapSize: 'Tappo',
+      prePhoneV: '📱 Tel (V)', prePhoneH: '📱 Tel (O)', preTablet: '📟 Tablet', prePc: '💻 PC',
+      devPhoneV: '📱 Telefono (Verticale) Auto', devPhoneH: '📱 Telefono (Orizzontale) Auto',
+      devTablet: '📟 Tablet Auto', devPc: '💻 PC Auto',
+      capSummary: 'Tappi ({n} per lato · {pts} pt)',
+      btnCapCustomOpen: '⚙ Personalizza', btnCapCustomClose: '✕ Chiudi',
+      capCustomNote: '* Da 1 a 25 tappi per lato (Standard: 17)',
+      btnResetCaps: '↺ Ripristina (17)',
+      creatorTitle: 'Social e Articoli del Creatore',
+      capMatoi: 'Matoi', capLarge: 'Bandiera G.', capMedium: 'Bandiera M.', capSmall: 'Bandiera P.',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'pt', countUnit: '',
+      you: 'Tu', youGenji: 'Tu (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Pross.: ',
+      btnSoundOn: '🔊 Audio', btnSoundOff: '🔇 Muto', btnSettings: '⚙ Opzioni',
+      btnRandGenji: '🎲 Genji Casuale', btnResetGenji: '↺ Reset Genji',
+      btnRandHeike: '🎲 Heike Casuale', btnResetHeike: '↺ Reset Heike',
+      btnStartMatch: 'Inizia Sfida!',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}): Auto-piazzato',
+      phasePlace: 'Piazzamento',
+      placeSubCpuV: 'Trascina i tappi Genji nella metà inferiore',
+      placeSubCpuH: 'Trascina i tappi Genji nella metà sinistra',
+      placeSubAll: 'Trascina i tappi nel tuo campo',
+      yourTurn: 'Tuo Turno', factionTurn: 'Turno di {f}',
+      turnSubTeam: 'Giocatore: {name}', turnSubPull: 'Tira indietro e rilascia',
+      battleHint: 'Turno di {name}: Tira un tappo indietro e rilascia! (Poco = annulla)',
+      diceBadge: '🎲 Dado', diceSubWait: 'Scelta del primo turno...',
+      diceTitle: '🎲 Dado del Primo Turno!', diceRolling: 'Lancio...', diceWaitHint: 'Chi inizia?',
+      diceResult: 'Esce {f}!', diceStartHint: 'Inizia {name}! Clicca per iniziare',
+      cpuTurnBadge: '🤖 Turno CPU', cpuThinking: 'Pensando...', cpuThinkHint: '🤖 La CPU sta pensando...',
+      cpuShooting: '🤖 La CPU tira...',
+      cpuEvade: '💨 Matoi schiva!', cpuBlock: '🛡 Difesa!',
+      cpuIntercept: '⚔ Intercettazione!', cpuAim: '⚔ Bersaglio puntato!',
+      shotBadge: '{f} tira!', shotSub: 'Attendi che si fermino...', shotHint: 'Tappi in movimento...',
+      gameOverBadge: 'Fine Partita', gameOverSub: 'Bella partita!',
+      toastStart: 'Inizia {name}!', toastTurn: 'Turno di {name}!',
+      winYou: 'Hai vinto (Genji)!', winGenji: 'Vince Genji!',
+      winCpu: 'Vince Heike CPU!', winHeike: 'Vince Heike!', winDraw: 'Pareggio!',
+      reasonBothMatoi: 'Entrambi i Matoi fuori! Deciso ai punti!',
+      reasonHeikeMatoi: 'Matoi Heike fuori campo!',
+      reasonGenjiMatoi: 'Matoi Genji fuori campo!',
+      reasonBothAll: 'Tutti i tappi sono usciti!',
+      reasonHeikeAll: 'Tutti i tappi Heike fuori!',
+      reasonGenjiAll: 'Tutti i tappi Genji fuori!',
+      reasonTimeUp: 'Tempo scaduto! Vittoria ai punti!',
+      resOutHeike: 'Tappi Heike fuori (Punti)', resOutGenji: 'Tappi Genji fuori (Punti)',
+      resNone: 'Nessuno', btnRematch: 'Rivincita', btnRearrange: 'Riposiziona', btnBackSetup: 'Opzioni',
+      boardOut: '▲ Fuori dal bordo bianco = FUORI ▲', boardFric: 'Attrito: {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Annulla', aimWeak: 'Debole {pct}%', aimMed: 'Medio {pct}%', aimStrong: 'Forte! {pct}%',
+      popMatoi: '+100! MATOI!', popPts: '+{pts}',
+    },
+    de: {
+      pageTitle: 'Cap Genpei (Deckel-Duell 2D)',
+      heroBadge: 'Traditionelles Hatagenpei × 2D-Duell',
+      heroTitleHtml: 'Cap <span class="g-word">Gen</span><span class="h-word">pei</span>',
+      heroSub: 'Ziehe deine Deckel zurück und lass los, um Gegner über den weißen Rand zu stoßen!',
+      linkManual: '📖 Geschichte & Anleitung',
+      linkPrint: '🖨 Deckel-Vorlagen drucken (A4)',
+      btnToPlace: 'Zur Aufstellung →',
+      secMode: 'Spielmodus', mode1v1: '1 gegen 1', mode1v1Sub: '2 Spieler abwechselnd',
+      modeCpu: '1S vs CPU', modeCpuSub: 'Genji vs Heike CPU',
+      modeTeam: 'Team-Staffel', modeTeamSub: '2–4 Spieler pro Team',
+      secFirstTurn: 'Erster Zug',
+      genjiFull: 'Genji (Weiß)', heikeFull: 'Heike (Rot)', genjiShort: 'Genji', heikeShort: 'Heike',
+      genjiKanji: 'G', heikeKanji: 'H',
+      ftYouFirst: 'Du beginnst', ftCpuFirst: 'CPU beginnt',
+      ftGenjiFirst: 'Genji beginnt', ftHeikeFirst: 'Heike beginnt',
+      firstDice: '🎲 Würfel', firstDiceSub: 'Zufällig',
+      secCpuLevel: 'CPU-Stärke (Du: Genji / CPU: Heike)',
+      cpuEasy: 'Leicht', cpuEasySub: 'Kinderfreundlich',
+      cpuNormal: 'Mittel', cpuNormalSub: 'Zielt nahe am Rand',
+      cpuHard: 'Schwer', cpuHardSub: 'Taktische KI',
+      team2: '2 Spieler', team3: '3 Spieler', team4: '4 Spieler',
+      teamGenjiHead: 'Team Genji', teamHeikeHead: 'Team Heike',
+      secRule: 'Siegbedingung',
+      ruleMatoi: 'Matoi fangen', ruleMatoiSub: '100-Pkt-Deckel zuerst',
+      ruleTime: 'Zeit-Punkte', ruleTimeSub: 'Meiste Punkte am Ende',
+      t60: '60s', t60Sub: 'Kurz', t120: '120s', t120Sub: 'Empfohlen', t180: '180s', t180Sub: 'Lang',
+      secFriction: 'Reibung',
+      fricLow: 'Niedrig (Glatt)', fricLowSub: 'Glatter Tisch',
+      fricMed: 'Mittel', fricMedSub: 'Ausgewogen',
+      fricHigh: 'Hoch (Stoppt schnell)', fricHighSub: 'Auf Matte',
+      secField: 'Feld- & Deckelgröße',
+      lblWidth: 'Breite', lblHeight: 'Höhe', lblCapSize: 'Deckel',
+      prePhoneV: '📱 Handy (V)', prePhoneH: '📱 Handy (H)', preTablet: '📟 Tablet', prePc: '💻 PC',
+      devPhoneV: '📱 Handy (Hoch) Auto', devPhoneH: '📱 Handy (Quer) Auto',
+      devTablet: '📟 Tablet Auto', devPc: '💻 PC Auto',
+      capSummary: 'Deckel ({n} pro Team · {pts} Pkt)',
+      btnCapCustomOpen: '⚙ Anpassen', btnCapCustomClose: '✕ Schließen',
+      capCustomNote: '* 1–25 Deckel pro Team (Standard: 17)',
+      btnResetCaps: '↺ Standard (17)',
+      creatorTitle: 'SNS & Beiträge des Autors',
+      capMatoi: 'Matoi', capLarge: 'Gr. Fahne', capMedium: 'Mittl. Fahne', capSmall: 'Kl. Fahne',
+      capBadgeMatoi: '★', capBadgeLarge: 'L', capBadgeMedium: 'M', capBadgeSmall: 'S',
+      ptUnit: 'Pkt', countUnit: '',
+      you: 'Du', youGenji: 'Du (Genji)', cpuLabel: 'Heike CPU ({lv})', nextPrefix: 'Nächst.: ',
+      btnSoundOn: '🔊 Ton an', btnSoundOff: '🔇 Stumm', btnSettings: '⚙ Setup',
+      btnRandGenji: '🎲 Genji Zufall', btnResetGenji: '↺ Genji Reset',
+      btnRandHeike: '🎲 Heike Zufall', btnResetHeike: '↺ Heike Reset',
+      btnStartMatch: 'Spiel starten!',
+      cpuAutoPlaced: '🤖 Heike CPU ({lv}): Auto-platziert',
+      phasePlace: 'Aufstellung',
+      placeSubCpuV: 'Ziehe deine Genji-Deckel in die untere Hälfte',
+      placeSubCpuH: 'Ziehe deine Genji-Deckel in die linke Hälfte',
+      placeSubAll: 'Platziere die Deckel in deinem Feld',
+      yourTurn: 'Dein Zug', factionTurn: '{f} am Zug',
+      turnSubTeam: 'Spieler: {name}', turnSubPull: 'Zurückziehen und loslassen',
+      battleHint: '{name} am Zug: Deckel zurückziehen & loslassen! (Kurz = Abbruch)',
+      diceBadge: '🎲 Würfeln', diceSubWait: 'Erster Zug wird bestimmt...',
+      diceTitle: '🎲 Wer beginnt?', diceRolling: 'Würfelt...', diceWaitHint: 'Wer darf zuerst?',
+      diceResult: '{f} gewürfelt!', diceStartHint: '{name} beginnt! Klicken zum Start',
+      cpuTurnBadge: '🤖 CPU am Zug', cpuThinking: 'Denkt nach...', cpuThinkHint: '🤖 CPU überlegt...',
+      cpuShooting: '🤖 CPU schnippt...',
+      cpuEvade: '💨 Matoi weicht aus!', cpuBlock: '🛡 Schutz aufgebaut!',
+      cpuIntercept: '⚔ Gefahr abwehren!', cpuAim: '⚔ Ziel erfasst!',
+      shotBadge: '{f} schnippt!', shotSub: 'Warte bis alles stoppt...', shotHint: 'Deckel in Bewegung...',
+      gameOverBadge: 'Spielende', gameOverSub: 'Gutes Spiel!',
+      toastStart: '{name} beginnt!', toastTurn: '{name} ist dran!',
+      winYou: 'Du (Genji) gewinnst!', winGenji: 'Genji gewinnt!',
+      winCpu: 'Heike CPU gewinnt!', winHeike: 'Heike gewinnt!', winDraw: 'Unentschieden!',
+      reasonBothMatoi: 'Beide Matoi raus! Punkte entscheiden!',
+      reasonHeikeMatoi: 'Heike Matoi wurde rausgestoßen!',
+      reasonGenjiMatoi: 'Genji Matoi wurde rausgestoßen!',
+      reasonBothAll: 'Alle Deckel sind raus!',
+      reasonHeikeAll: 'Alle Heike-Deckel sind raus!',
+      reasonGenjiAll: 'Alle Genji-Deckel sind raus!',
+      reasonTimeUp: 'Zeit abgelaufen! Punkte entscheiden!',
+      resOutHeike: 'Ausgeschiedene Heike-Deckel', resOutGenji: 'Ausgeschiedene Genji-Deckel',
+      resNone: 'Keine', btnRematch: 'Revanche', btnRearrange: 'Neu aufstellen', btnBackSetup: 'Setup',
+      boardOut: '▲ Über den weißen Rand = AUS ▲', boardFric: 'Reibung: {f}',
+      terrGenji: 'GENJI', terrHeike: 'HEIKE',
+      aimCancel: 'Abbruch', aimWeak: 'Schwach {pct}%', aimMed: 'Mittel {pct}%', aimStrong: 'Stark! {pct}%',
+      popMatoi: '+100! MATOI!', popPts: '+{pts}',
+    },
+  };
+
+  let currentLang = 'ja';
+  let currentProfileKey = 'pc';
+  let currentProfileAuto = true;
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('cap_genpei_lang');
+      if (saved && I18N[saved]) return saved;
+    } catch (_) {}
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ja'];
+    for (const raw of langs) {
+      const code = String(raw || '').toLowerCase().slice(0, 2);
+      if (I18N[code]) return code;
+    }
+    return 'ja';
+  }
+
+  function t(key, vars = null) {
+    const dict = I18N[currentLang] || I18N.ja;
+    let str = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : (I18N.ja[key] || key));
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+    }
+    return str;
+  }
+
+  function capName(id) {
+    return id === 'matoi' ? t('capMatoi') : id === 'large' ? t('capLarge') : id === 'medium' ? t('capMedium') : t('capSmall');
+  }
+
+  function capBadge(id) {
+    return id === 'matoi' ? t('capBadgeMatoi') : id === 'large' ? t('capBadgeLarge') : id === 'medium' ? t('capBadgeMedium') : t('capBadgeSmall');
+  }
+
+  function fricLabel(key) {
+    return key === 'low' ? t('fricLow') : key === 'high' ? t('fricHigh') : t('fricMed');
+  }
+
+  function cpuLevelLabel(key) {
+    return key === 'easy' ? t('cpuEasy') : key === 'hard' ? t('cpuHard') : t('cpuNormal');
+  }
+
+  function profileLabel(key) {
+    if (key === 'phone-portrait') return t('devPhoneV');
+    if (key === 'phone-landscape') return t('devPhoneH');
+    if (key === 'tablet') return t('devTablet');
+    return t('devPc');
+  }
 
   const CAP_TYPES = [
     { id: 'matoi', name: '纏', ruby: 'まとい', short: '纏', points: 100, count: 1, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#d49b27', rimHeike: '#f2c14e', dot: '#d49b27' },
@@ -1863,6 +2884,9 @@
   const fieldWVal = document.getElementById('field-w-val');
   const fieldHVal = document.getElementById('field-h-val');
   const capRVal = document.getElementById('cap-r-val');
+  const langSelectSetup = document.getElementById('lang-select-setup');
+  const langSelectHud = document.getElementById('lang-select-hud');
+  const heroTitleEl = document.getElementById('hero-title');
   const deviceBanner = document.getElementById('device-banner');
   const sizePreview = document.getElementById('size-preview');
   const legendGrid = document.getElementById('legend-grid');
@@ -1902,7 +2926,7 @@
 
   /* ==================== HELPERS ==================== */
   const otherFaction = f => (f === 'genji' ? 'heike' : 'genji');
-  const factionLabel = f => (f === 'genji' ? '源氏（白）' : '平家（赤）');
+  const factionLabel = f => (f === 'genji' ? t('genjiFull') : t('heikeFull'));
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const isVerticalField = () => config.fieldH > config.fieldW;
   let userCustomizedSize = false;
@@ -1930,6 +2954,8 @@
   }
 
   function applyDeviceProfile(profileKey, isAuto = false) {
+    currentProfileKey = profileKey;
+    currentProfileAuto = isAuto;
     const p = DEVICE_PROFILES[profileKey] || DEVICE_PROFILES.pc;
     document.body.className = p.bodyClass;
     MARGIN = p.margin;
@@ -1942,7 +2968,45 @@
     setCapRadius(p.capR);
     updateSizePreview();
     if (deviceBanner) {
-      deviceBanner.textContent = isAuto ? p.label : p.label.replace('自動最適化', 'サイズ適用中');
+      deviceBanner.textContent = profileLabel(profileKey);
+    }
+  }
+
+  function updateFirstTurnSubLabels() {
+    if (config.mode === 'cpu') {
+      ftGenjiSub.textContent = t('ftYouFirst');
+      ftHeikeSub.textContent = t('ftCpuFirst');
+    } else {
+      ftGenjiSub.textContent = t('ftGenjiFirst');
+      ftHeikeSub.textContent = t('ftHeikeFirst');
+    }
+  }
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : 'ja';
+    document.documentElement.lang = currentLang;
+    document.title = t('pageTitle');
+    try { localStorage.setItem('cap_genpei_lang', currentLang); } catch (_) {}
+    langSelectSetup.value = currentLang;
+    langSelectHud.value = currentLang;
+    heroTitleEl.innerHTML = t('heroTitleHtml');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    updateFirstTurnSubLabels();
+    btnSound.textContent = sfx.enabled ? t('btnSoundOn') : t('btnSoundOff');
+    const customOpen = !capCustomPanel.classList.contains('hidden');
+    btnToggleCapCustom.textContent = customOpen ? t('btnCapCustomClose') : t('btnCapCustomOpen');
+    if (deviceBanner) deviceBanner.textContent = profileLabel(currentProfileKey);
+    if (isCpuMode()) {
+      cpuPlaceBadge.textContent = t('cpuAutoPlaced', { lv: cpuLevelLabel(config.cpuLevel) });
+    }
+    renderTeamInputs();
+    renderLegend();
+    if (customOpen) renderCapCustomControls();
+    if (state.phase !== 'setup') {
+      updateHUD();
+      render();
     }
   }
 
@@ -1951,12 +3015,12 @@
 
   function getCurrentPlayerName(faction) {
     if (config.mode === 'cpu') {
-      return faction === 'genji' ? 'あなた（源氏）' : `平家CPU（${CPU_LEVELS[config.cpuLevel].label}）`;
+      return faction === 'genji' ? t('youGenji') : t('cpuLabel', { lv: cpuLevelLabel(config.cpuLevel) });
     }
-    if (config.mode === '1v1') return faction === 'genji' ? '源氏' : '平家';
+    if (config.mode === '1v1') return faction === 'genji' ? t('genjiShort') : t('heikeShort');
     const idx = state.playerIdx[faction] % config.teamSize;
     const raw = (config.names[faction][idx] || '').trim();
-    return raw || (faction === 'genji' ? `げんじ${idx + 1}` : `へいけ${idx + 1}`);
+    return raw || `${faction === 'genji' ? t('genjiShort') : t('heikeShort')} ${idx + 1}`;
   }
 
   function showToast(text, cls = 'gold', duration = 1200) {
@@ -1993,14 +3057,14 @@
       const col = document.createElement('div');
       col.className = `team-col ${faction}`;
       const h4 = document.createElement('h4');
-      h4.textContent = faction === 'genji' ? '源氏（白）メンバー' : '平家（赤）メンバー';
+      h4.textContent = faction === 'genji' ? t('teamGenjiHead') : t('teamHeikeHead');
       col.appendChild(h4);
       for (let i = 0; i < config.teamSize; i++) {
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.maxLength = 12;
         inp.value = config.names[faction][i];
-        inp.placeholder = faction === 'genji' ? `げんじ${i + 1}` : `へいけ${i + 1}`;
+        inp.placeholder = `${faction === 'genji' ? t('genjiShort') : t('heikeShort')} ${i + 1}`;
         inp.addEventListener('input', () => {
           config.names[faction][i] = inp.value;
         });
@@ -2034,10 +3098,10 @@
   function renderLegend() {
     const totalCount = getTotalCapCount();
     const totalPts = getTotalCapPoints();
-    capSummaryText.textContent = `キャップのしゅるい（各チーム${totalCount}こ・合計${totalPts}点）`;
+    capSummaryText.textContent = t('capSummary', { n: totalCount, pts: totalPts });
     legendGrid.innerHTML = '';
-    CAP_TYPES.forEach(t => {
-      const cnt = config.capCounts[t.id];
+    CAP_TYPES.forEach(tCap => {
+      const cnt = config.capCounts[tCap.id];
       const item = document.createElement('div');
       item.className = 'legend-item';
       const mini = document.createElement('canvas');
@@ -2050,13 +3114,14 @@
       const scale = 23 / CAP_RADIUS;
       mctx.scale(scale, scale);
       drawCapShape(mctx, {
-        faction: t.id === 'matoi' || t.id === 'medium' ? 'heike' : 'genji',
-        type: t,
-        r: t.r,
+        faction: tCap.id === 'matoi' || tCap.id === 'medium' ? 'heike' : 'genji',
+        type: tCap,
+        r: tCap.r,
       });
       const info = document.createElement('div');
       info.className = 'l-info';
-      info.innerHTML = `<div class="l-name"><ruby>${t.name}<rt>${t.ruby}</rt></ruby></div><div class="l-meta"><strong>${t.points}点</strong> × ${cnt}こ</div>`;
+      const nameHtml = currentLang === 'ja' ? `<ruby>${tCap.name}<rt>${tCap.ruby}</rt></ruby>` : capName(tCap.id);
+      info.innerHTML = `<div class="l-name">${nameHtml}</div><div class="l-meta"><strong>${tCap.points}${t('ptUnit')}</strong> × ${cnt}${t('countUnit')}</div>`;
       item.appendChild(mini);
       item.appendChild(info);
       legendGrid.appendChild(item);
@@ -2066,15 +3131,15 @@
   function renderCapCustomControls() {
     const total = getTotalCapCount();
     capCustomGrid.innerHTML = '';
-    CAP_TYPES.forEach(t => {
-      const cnt = config.capCounts[t.id];
-      const minVal = (t.id === 'matoi' && config.rule === 'matoi') ? 1 : 0;
-      const maxVal = CAP_LIMITS[t.id];
+    CAP_TYPES.forEach(tCap => {
+      const cnt = config.capCounts[tCap.id];
+      const minVal = (tCap.id === 'matoi' && config.rule === 'matoi') ? 1 : 0;
+      const maxVal = CAP_LIMITS[tCap.id];
       const box = document.createElement('div');
       box.className = 'cap-stepper';
       const label = document.createElement('div');
       label.className = 'st-name';
-      label.textContent = `${t.name}（${t.points}点）`;
+      label.textContent = `${capName(tCap.id)} (${tCap.points}${t('ptUnit')})`;
       const ctrl = document.createElement('div');
       ctrl.className = 'st-ctrl';
 
@@ -2084,8 +3149,8 @@
       minus.textContent = '−';
       minus.disabled = cnt <= minVal || total <= 1;
       minus.addEventListener('click', () => {
-        if (config.capCounts[t.id] > minVal && getTotalCapCount() > 1) {
-          config.capCounts[t.id]--;
+        if (config.capCounts[tCap.id] > minVal && getTotalCapCount() > 1) {
+          config.capCounts[tCap.id]--;
           renderLegend();
           renderCapCustomControls();
         }
@@ -2101,8 +3166,8 @@
       plus.textContent = '＋';
       plus.disabled = cnt >= maxVal || total >= MAX_TOTAL_CAPS;
       plus.addEventListener('click', () => {
-        if (config.capCounts[t.id] < maxVal && getTotalCapCount() < MAX_TOTAL_CAPS) {
-          config.capCounts[t.id]++;
+        if (config.capCounts[tCap.id] < maxVal && getTotalCapCount() < MAX_TOTAL_CAPS) {
+          config.capCounts[tCap.id]++;
           renderLegend();
           renderCapCustomControls();
         }
@@ -2116,7 +3181,7 @@
 
   btnToggleCapCustom.addEventListener('click', () => {
     const opening = capCustomPanel.classList.toggle('hidden') === false;
-    btnToggleCapCustom.textContent = opening ? '✕ カスタムをとじる' : '⚙ 個数をカスタム';
+    btnToggleCapCustom.textContent = opening ? t('btnCapCustomClose') : t('btnCapCustomOpen');
     if (opening) renderCapCustomControls();
   });
 
@@ -2130,13 +3195,7 @@
     config.mode = val;
     cpuPanel.classList.toggle('hidden', val !== 'cpu');
     teamPanel.classList.toggle('hidden', val !== 'team');
-    if (val === 'cpu') {
-      ftGenjiSub.textContent = 'あなたが先に打つ';
-      ftHeikeSub.textContent = 'CPUが先に打つ';
-    } else {
-      ftGenjiSub.textContent = '源氏からスタート';
-      ftHeikeSub.textContent = '平家からスタート';
-    }
+    updateFirstTurnSubLabels();
   });
 
   bindChoiceGroup('first-turn-choices', val => {
@@ -2498,7 +3557,7 @@
     heikePlaceGroup.classList.toggle('hidden', isCpuMode());
     cpuPlaceBadge.classList.toggle('hidden', !isCpuMode());
     if (isCpuMode()) {
-      cpuPlaceBadge.textContent = `🤖 平家CPU（${CPU_LEVELS[config.cpuLevel].label}）：自動はいち済み`;
+      cpuPlaceBadge.textContent = t('cpuAutoPlaced', { lv: cpuLevelLabel(config.cpuLevel) });
     }
     battleControls.classList.add('hidden');
     timerBox.classList.toggle('hidden', config.rule !== 'time');
@@ -2516,13 +3575,19 @@
       state.cpu.plan = null;
       canvas.classList.add('cpu-turn');
       updateHUD();
-      showToast(isFirstTurn ? '平家CPU からスタート！' : '平家CPU のばん！', 'heike', isFirstTurn ? 1200 : 800);
+      showToast(
+        isFirstTurn
+          ? t('toastStart', { name: t('cpuLabel', { lv: cpuLevelLabel(config.cpuLevel) }) })
+          : t('toastTurn', { name: t('cpuLabel', { lv: cpuLevelLabel(config.cpuLevel) }) }),
+        'heike',
+        isFirstTurn ? 1200 : 800
+      );
     } else {
       state.phase = 'aim';
       canvas.classList.remove('cpu-turn');
       updateHUD();
       showToast(
-        isFirstTurn ? `${getCurrentPlayerName(state.turn)} からスタート！` : `${getCurrentPlayerName(state.turn)} のばん！`,
+        isFirstTurn ? t('toastStart', { name: getCurrentPlayerName(state.turn) }) : t('toastTurn', { name: getCurrentPlayerName(state.turn) }),
         state.turn,
         isFirstTurn ? 1300 : 850
       );
@@ -2545,8 +3610,8 @@
   function setDiceFace(faction) {
     diceCube.classList.toggle('genji', faction === 'genji');
     diceCube.classList.toggle('heike', faction === 'heike');
-    diceKanji.textContent = faction === 'genji' ? '源' : '平';
-    diceSub.textContent = faction === 'genji' ? '源氏（白）' : '平家（赤）';
+    diceKanji.textContent = faction === 'genji' ? t('genjiKanji') : t('heikeKanji');
+    diceSub.textContent = factionLabel(faction);
   }
 
   function rollFirstTurnDice(onDone) {
@@ -2557,9 +3622,9 @@
     setDiceFace(face);
     diceCube.classList.remove('landed');
     diceCube.classList.add('rolling');
-    diceResultText.textContent = 'コロコロ…';
+    diceResultText.textContent = t('diceRolling');
     diceResultText.className = 'dice-result-text';
-    diceHint.textContent = 'どちらが出るかな？';
+    diceHint.textContent = t('diceWaitHint');
     diceModal.classList.remove('hidden');
 
     const totalTicks = 13;
@@ -2577,9 +3642,9 @@
         diceCube.classList.add('landed');
         sfx.drop(50);
         const name = getCurrentPlayerName(winner);
-        diceResultText.textContent = `${winner === 'genji' ? '源氏（白）' : '平家（赤）'}が出た！`;
+        diceResultText.textContent = t('diceResult', { f: factionLabel(winner) });
         diceResultText.className = `dice-result-text ${winner}`;
-        diceHint.textContent = `先攻は ${name}！ クリックですぐ開始`;
+        diceHint.textContent = t('diceStartHint', { name });
         const finish = () => {
           const cb = diceOnFinish;
           cancelDiceRoll();
@@ -2640,34 +3705,34 @@
       const gOut = state.turnMatoiOut.genji || !state.caps.some(c => c.faction === 'genji' && c.type.id === 'matoi');
       const hOut = state.turnMatoiOut.heike || !state.caps.some(c => c.faction === 'heike' && c.type.id === 'matoi');
       if (gOut && hOut) {
-        finishByScore('両方の纏（まとい）が同時におちた！点数で判定！');
+        finishByScore(t('reasonBothMatoi'));
         return;
       }
       if (hOut) {
-        finishGame('genji', '平家の纏（まとい）を場外におとした！');
+        finishGame('genji', t('reasonHeikeMatoi'));
         return;
       }
       if (gOut) {
-        finishGame('heike', '源氏の纏（まとい）を場外におとした！');
+        finishGame('heike', t('reasonGenjiMatoi'));
         return;
       }
     }
 
     if (!genjiLeft && !heikeLeft) {
-      finishByScore('両チームのキャップがぜんぶおちた！');
+      finishByScore(t('reasonBothAll'));
       return;
     }
     if (!heikeLeft) {
-      finishGame('genji', '平家のキャップをぜんぶ場外におとした！');
+      finishGame('genji', t('reasonHeikeAll'));
       return;
     }
     if (!genjiLeft) {
-      finishGame('heike', '源氏のキャップをぜんぶ場外におとした！');
+      finishGame('heike', t('reasonGenjiAll'));
       return;
     }
 
     if (config.rule === 'time' && state.timeExpired) {
-      finishByScore('じかんぎれ！合計点で勝負あり！');
+      finishByScore(t('reasonTimeUp'));
       return;
     }
 
@@ -2697,13 +3762,13 @@
     sfx.victory();
 
     if (winner === 'genji') {
-      resultBanner.textContent = isCpuMode() ? 'あなた（源氏）のかち！' : '源氏（白）のかち！';
+      resultBanner.textContent = isCpuMode() ? t('winYou') : t('winGenji');
       resultBanner.className = 'result-banner genji';
     } else if (winner === 'heike') {
-      resultBanner.textContent = isCpuMode() ? '平家CPU のかち！' : '平家（赤）のかち！';
+      resultBanner.textContent = isCpuMode() ? t('winCpu') : t('winHeike');
       resultBanner.className = 'result-banner heike';
     } else {
-      resultBanner.textContent = 'ひきわけ！';
+      resultBanner.textContent = t('winDraw');
       resultBanner.className = 'result-banner draw';
     }
     resultReason.textContent = reason;
@@ -2746,17 +3811,17 @@
     const counts = { matoi: 0, large: 0, medium: 0, small: 0 };
     for (const c of list) counts[c.id]++;
     let any = false;
-    for (const t of CAP_TYPES) {
-      if (counts[t.id] > 0) {
+    for (const tCap of CAP_TYPES) {
+      if (counts[tCap.id] > 0) {
         any = true;
         const li = document.createElement('li');
-        li.innerHTML = `<span>${t.name}（${t.points}点）× ${counts[t.id]}</span><span>+${t.points * counts[t.id]}点</span>`;
+        li.innerHTML = `<span>${capName(tCap.id)} (${tCap.points}${t('ptUnit')}) × ${counts[tCap.id]}</span><span>+${tCap.points * counts[tCap.id]}${t('ptUnit')}</span>`;
         ul.appendChild(li);
       }
     }
     if (!any) {
       const li = document.createElement('li');
-      li.innerHTML = `<span style="opacity:.6">まだなし</span><span>0点</span>`;
+      li.innerHTML = `<span style="opacity:.6">${t('resNone')}</span><span>0${t('ptUnit')}</span>`;
       ul.appendChild(li);
     }
   }
@@ -2766,11 +3831,11 @@
     scoreHeikeEl.textContent = state.scores.heike;
 
     if (isCpuMode()) {
-      genjiPlayerLabel.textContent = 'あなた';
-      heikePlayerLabel.textContent = `🤖 CPU（${CPU_LEVELS[config.cpuLevel].label}）`;
+      genjiPlayerLabel.textContent = t('you');
+      heikePlayerLabel.textContent = `🤖 CPU (${cpuLevelLabel(config.cpuLevel)})`;
     } else {
-      genjiPlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('genji')}` : '1P';
-      heikePlayerLabel.textContent = config.mode === 'team' ? `次：${getCurrentPlayerName('heike')}` : '2P';
+      genjiPlayerLabel.textContent = config.mode === 'team' ? `${t('nextPrefix')}${getCurrentPlayerName('genji')}` : '1P';
+      heikePlayerLabel.textContent = config.mode === 'team' ? `${t('nextPrefix')}${getCurrentPlayerName('heike')}` : '2P';
     }
 
     renderCounts(countsGenjiEl, 'genji');
@@ -2780,59 +3845,59 @@
     hudHeike.classList.toggle('active-turn', (state.phase === 'aim' || state.phase === 'cpu') && state.turn === 'heike');
 
     if (state.phase === 'place') {
-      turnBadge.textContent = 'はいちフェーズ';
+      turnBadge.textContent = t('phasePlace');
       turnBadge.className = 'turn-badge place';
       turnSub.textContent = isCpuMode()
-        ? (isVerticalField() ? '下の源氏陣地をドラッグしてならべよう' : '左の源氏陣地をドラッグしてならべよう')
-        : '自陣の中でドラッグしてならべよう';
+        ? (isVerticalField() ? t('placeSubCpuV') : t('placeSubCpuH'))
+        : t('placeSubAll');
     } else if (state.phase === 'aim') {
-      turnBadge.textContent = isCpuMode() ? 'あなたのばん' : `${factionLabel(state.turn)}のばん`;
+      turnBadge.textContent = isCpuMode() ? t('yourTurn') : t('factionTurn', { f: factionLabel(state.turn) });
       turnBadge.className = `turn-badge ${state.turn}`;
-      turnSub.textContent = config.mode === 'team' ? `プレイヤー：${getCurrentPlayerName(state.turn)}` : 'キャップをひっぱってはなそう';
-      battleHint.textContent = `${getCurrentPlayerName(state.turn)}のばん：自分のキャップをうしろへひっぱってはなそう！（少しだけひくとキャンセル）`;
+      turnSub.textContent = config.mode === 'team' ? t('turnSubTeam', { name: getCurrentPlayerName(state.turn) }) : t('turnSubPull');
+      battleHint.textContent = t('battleHint', { name: getCurrentPlayerName(state.turn) });
     } else if (state.phase === 'dice') {
-      turnBadge.textContent = '🎲 サイコロ中';
+      turnBadge.textContent = t('diceBadge');
       turnBadge.className = 'turn-badge place';
-      turnSub.textContent = '先攻をきめています…';
-      battleHint.textContent = 'サイコロで先攻をきめています…';
+      turnSub.textContent = t('diceSubWait');
+      battleHint.textContent = t('diceSubWait');
     } else if (state.phase === 'cpu') {
-      turnBadge.textContent = '🤖 平家CPUのばん';
+      turnBadge.textContent = t('cpuTurnBadge');
       turnBadge.className = 'turn-badge heike';
       if (state.cpu.stage === 'telegraph') {
         const intent = state.cpu.plan && state.cpu.plan.intent;
         turnSub.textContent = intent === 'evade'
-          ? '💨 まといをにがす！'
+          ? t('cpuEvade')
           : intent === 'block'
-          ? '🛡 まもりをかためる！'
+          ? t('cpuBlock')
           : intent === 'intercept'
-          ? '⚔ あぶない敵をむかえうつ！'
-          : '⚔ ねらいをさだめた！';
-        battleHint.textContent = '🤖 CPUがはじきます…';
+          ? t('cpuIntercept')
+          : t('cpuAim');
+        battleHint.textContent = t('cpuShooting');
       } else {
-        turnSub.textContent = '考え中...';
-        battleHint.textContent = '🤖 CPUが考え中... しばらくまってね';
+        turnSub.textContent = t('cpuThinking');
+        battleHint.textContent = t('cpuThinkHint');
       }
     } else if (state.phase === 'moving') {
-      turnBadge.textContent = `${factionLabel(state.turn)}がショット！`;
+      turnBadge.textContent = t('shotBadge', { f: factionLabel(state.turn) });
       turnBadge.className = `turn-badge ${state.turn}`;
-      turnSub.textContent = 'ぜんぶ止まるまでまってね…';
-      battleHint.textContent = 'キャップがうごいています…';
+      turnSub.textContent = t('shotSub');
+      battleHint.textContent = t('shotHint');
     } else if (state.phase === 'gameover') {
-      turnBadge.textContent = 'しあいしゅうりょう';
+      turnBadge.textContent = t('gameOverBadge');
       turnBadge.className = 'turn-badge place';
-      turnSub.textContent = 'おつかれさまでした！';
+      turnSub.textContent = t('gameOverSub');
     }
   }
 
   function renderCounts(el, faction) {
     el.innerHTML = '';
-    for (const t of CAP_TYPES) {
-      const n = state.caps.filter(c => c.faction === faction && c.type.id === t.id).length;
+    for (const tCap of CAP_TYPES) {
+      const n = state.caps.filter(c => c.faction === faction && c.type.id === tCap.id).length;
       const pill = document.createElement('span');
       pill.className = `count-pill${n === 0 ? ' zero' : ''}`;
-      const dotColor = faction === 'genji' ? t.rimGenji : t.rimHeike;
-      pill.innerHTML = `<span class="count-dot" style="background:${dotColor}"></span>${t.short}:${n}`;
-      pill.title = `${t.name}（${t.points}点） 残り${n}こ`;
+      const dotColor = faction === 'genji' ? tCap.rimGenji : tCap.rimHeike;
+      pill.innerHTML = `<span class="count-dot" style="background:${dotColor}"></span>${capBadge(tCap.id)}:${n}`;
+      pill.title = `${capName(tCap.id)} (${tCap.points}${t('ptUnit')}) : ${n}`;
       el.appendChild(pill);
     }
   }
@@ -3054,8 +4119,8 @@
     const px = clamp(cap.x, 36, config.fieldW - 36);
     const py = clamp(cap.y, 24, config.fieldH - 24);
     const label = cap.type.id === 'matoi'
-      ? `＋100点！纏（まとい）！`
-      : `＋${cap.type.points}点`;
+      ? t('popMatoi')
+      : t('popPts', { pts: cap.type.points });
     state.popups.push({
       x: px,
       y: py,
@@ -3210,24 +4275,25 @@
     c.fillStyle = textColor;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
+    const badge = capBadge(t.id);
     if (t.id === 'small') {
       c.font = '900 10px sans-serif';
-      c.fillText('小', 0, -4.0);
+      c.fillText(badge, 0, -4.0);
       c.font = '800 8.5px sans-serif';
       c.fillText('1', 0, 5.5);
     } else if (t.id === 'medium') {
       c.font = '900 10px sans-serif';
-      c.fillText('中', 0, -4.0);
+      c.fillText(badge, 0, -4.0);
       c.font = '800 8.5px sans-serif';
       c.fillText('10', 0, 5.5);
     } else if (t.id === 'large') {
       c.font = '900 10.5px sans-serif';
-      c.fillText('大', 0, -4.2);
+      c.fillText(badge, 0, -4.2);
       c.font = '800 8.5px sans-serif';
       c.fillText('50', 0, 5.6);
     } else {
       c.font = '900 11px sans-serif';
-      c.fillText('纏', 0, -4.2);
+      c.fillText(badge, 0, -4.2);
       c.font = '900 8px sans-serif';
       c.fillText('100', 0, 5.8);
     }
@@ -3272,8 +4338,8 @@
     ctx.font = '800 12px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('▲ 白わくの外に出ると 場外（じょうがい） ▲', totalW / 2, MARGIN / 2);
-    ctx.fillText(`摩擦：${fric.label}`, totalW / 2, totalH - MARGIN / 2);
+    ctx.fillText(t('boardOut'), totalW / 2, MARGIN / 2);
+    ctx.fillText(t('boardFric', { f: fricLabel(config.friction) }), totalW / 2, totalH - MARGIN / 2);
     ctx.restore();
 
     // Play area inside MARGIN
@@ -3333,16 +4399,16 @@
       drawAgehacho(ctx, w * 0.5, h * 0.25, crestSize, 'rgba(185, 45, 45, 0.12)');
       drawSasarindou(ctx, w * 0.5, h * 0.75, crestSize, 'rgba(39, 76, 119, 0.12)');
       ctx.fillStyle = 'rgba(185, 45, 45, 0.22)';
-      ctx.fillText('平家陣地', w * 0.5, 22);
+      ctx.fillText(t('terrHeike'), w * 0.5, 22);
       ctx.fillStyle = 'rgba(39, 76, 119, 0.22)';
-      ctx.fillText('源氏陣地', w * 0.5, h - 22);
+      ctx.fillText(t('terrGenji'), w * 0.5, h - 22);
     } else {
       drawSasarindou(ctx, w * 0.25, h * 0.5, crestSize, 'rgba(39, 76, 119, 0.12)');
       drawAgehacho(ctx, w * 0.75, h * 0.5, crestSize, 'rgba(185, 45, 45, 0.12)');
       ctx.fillStyle = 'rgba(39, 76, 119, 0.22)';
-      ctx.fillText('源氏陣地', w * 0.25, h - 22);
+      ctx.fillText(t('terrGenji'), w * 0.25, h - 22);
       ctx.fillStyle = 'rgba(185, 45, 45, 0.22)';
-      ctx.fillText('平家陣地', w * 0.75, h - 22);
+      ctx.fillText(t('terrHeike'), w * 0.75, h - 22);
     }
 
     // Center dashed line
@@ -3402,7 +4468,7 @@
       ctx.font = '800 12px sans-serif';
       ctx.fillStyle = '#555';
       ctx.textAlign = 'center';
-      ctx.fillText('キャンセル', cap.x, cap.y - cap.r - 14);
+      ctx.fillText(t('aimCancel'), cap.x, cap.y - cap.r - 14);
       ctx.restore();
       return;
     }
@@ -3462,7 +4528,7 @@
     const pct = Math.round(power * 100);
     const label = opts.isCpu
       ? `CPU ${pct}%`
-      : power < 0.35 ? `よわい ${pct}%` : power < 0.75 ? `ふつう ${pct}%` : `つよい！ ${pct}%`;
+      : power < 0.35 ? t('aimWeak', { pct }) : power < 0.75 ? t('aimMed', { pct }) : t('aimStrong', { pct });
     ctx.font = '900 12px sans-serif';
     ctx.textAlign = 'center';
     const tx = kx;
@@ -4093,7 +5159,7 @@
           timerBox.textContent = '00:00';
           timerBox.classList.add('urgent');
           if (state.phase === 'aim' || state.phase === 'cpu') {
-            finishByScore('じかんぎれ！合計点で勝負あり！');
+            finishByScore(t('reasonTimeUp'));
           }
         } else {
           timerBox.textContent = formatTime(state.timeLeft);
@@ -4183,9 +5249,12 @@
 
   btnSound.addEventListener('click', () => {
     sfx.enabled = !sfx.enabled;
-    btnSound.textContent = sfx.enabled ? '🔊 音あり' : '🔇 音なし';
+    btnSound.textContent = sfx.enabled ? t('btnSoundOn') : t('btnSoundOff');
     if (sfx.enabled) sfx.clack(0.3);
   });
+
+  langSelectSetup.addEventListener('change', e => applyLanguage(e.target.value));
+  langSelectHud.addEventListener('change', e => applyLanguage(e.target.value));
 
   window.addEventListener('resize', () => {
     if (state.phase === 'setup') {
@@ -4196,8 +5265,8 @@
   });
 
   /* ==================== INIT ==================== */
-  renderTeamInputs();
   applyDeviceProfile(detectDeviceProfile(), true);
+  applyLanguage(detectInitialLang());
   requestAnimationFrame(loop);
 })();
 </script>
