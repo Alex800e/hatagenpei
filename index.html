@@ -1417,11 +1417,14 @@
   const RESTITUTION = 0.88;
   const SUBSTEPS = 6;
 
+  const CAP_RADIUS = 18.5;
+  const CAP_MASS = 1.5;
+
   const CAP_TYPES = [
-    { id: 'matoi', name: '纏', ruby: 'まとい', short: '纏', points: 100, count: 1, r: 26, mass: 3.3, rimGenji: '#d49b27', rimHeike: '#f2c14e', dot: '#d49b27' },
-    { id: 'large', name: '大旗', ruby: 'おおばた', short: '大', points: 50, count: 1, r: 22.5, mass: 2.4, rimGenji: '#2e8b7d', rimHeike: '#f08a3c', dot: '#2e8b7d' },
-    { id: 'medium', name: '中旗', ruby: 'ちゅうばた', short: '中', points: 10, count: 5, r: 18.5, mass: 1.55, rimGenji: '#274c77', rimHeike: '#8b1e24', dot: '#4d79a7' },
-    { id: 'small', name: '小旗', ruby: 'こばた', short: '小', points: 1, count: 10, r: 14.5, mass: 1.0, rimGenji: '#7c93ad', rimHeike: '#e06d6d', dot: '#9aa5b1' },
+    { id: 'matoi', name: '纏', ruby: 'まとい', short: '纏', points: 100, count: 1, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#d49b27', rimHeike: '#f2c14e', dot: '#d49b27' },
+    { id: 'large', name: '大旗', ruby: 'おおばた', short: '大', points: 50, count: 1, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#2e8b7d', rimHeike: '#f08a3c', dot: '#2e8b7d' },
+    { id: 'medium', name: '中旗', ruby: 'ちゅうばた', short: '中', points: 10, count: 5, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#274c77', rimHeike: '#8b1e24', dot: '#4d79a7' },
+    { id: 'small', name: '小旗', ruby: 'こばた', short: '小', points: 1, count: 10, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#7c93ad', rimHeike: '#e06d6d', dot: '#9aa5b1' },
   ];
 
   const TYPE_MAP = Object.fromEntries(CAP_TYPES.map(t => [t.id, t]));
@@ -1727,7 +1730,7 @@
       mini.style.height = '46px';
       const mctx = mini.getContext('2d');
       mctx.translate(29, 29);
-      const scale = 23 / 26;
+      const scale = 23 / CAP_RADIUS;
       mctx.scale(scale, scale);
       drawCapShape(mctx, {
         faction: t.id === 'matoi' || t.id === 'medium' ? 'heike' : 'genji',
@@ -2732,7 +2735,7 @@
     c.stroke();
 
     // Top flat cap surface
-    const rimW = t.id === 'matoi' ? 4.4 : t.id === 'large' ? 3.8 : 3.2;
+    const rimW = t.id === 'matoi' ? 3.5 : 3.0;
     c.beginPath();
     c.arc(0, 0, r - rimW, 0, Math.PI * 2);
     const grad = c.createRadialGradient(-r * 0.25, -r * 0.28, r * 0.1, 0, 0, r - rimW);
@@ -2744,17 +2747,17 @@
     // Special ornate inner ring for Matoi / Large
     if (t.id === 'matoi' || t.id === 'large') {
       c.beginPath();
-      c.arc(0, 0, r - rimW - 2.2, 0, Math.PI * 2);
-      c.lineWidth = t.id === 'matoi' ? 1.8 : 1.2;
-      c.strokeStyle = t.id === 'matoi' ? (isGenji ? '#d49b27' : '#f7d574') : (isGenji ? 'rgba(46,139,125,0.55)' : 'rgba(255,230,190,0.65)');
+      c.arc(0, 0, r - rimW - 1.8, 0, Math.PI * 2);
+      c.lineWidth = t.id === 'matoi' ? 1.5 : 1.1;
+      c.strokeStyle = t.id === 'matoi' ? (isGenji ? '#d49b27' : '#f7d574') : (isGenji ? 'rgba(46,139,125,0.6)' : 'rgba(255,230,190,0.7)');
       c.stroke();
     }
 
     // Subtle crest watermark on Matoi
     if (t.id === 'matoi') {
-      const wm = isGenji ? 'rgba(39,76,119,0.12)' : 'rgba(255,248,236,0.14)';
-      if (isGenji) drawSasarindou(c, 0, 0, r * 1.15, wm);
-      else drawAgehacho(c, 0, 0, r * 1.15, wm);
+      const wm = isGenji ? 'rgba(39,76,119,0.13)' : 'rgba(255,248,236,0.15)';
+      if (isGenji) drawSasarindou(c, 0, 0, r * 1.12, wm);
+      else drawAgehacho(c, 0, 0, r * 1.12, wm);
     }
 
     // Center label
@@ -2762,23 +2765,25 @@
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     if (t.id === 'small') {
-      c.font = '900 10.5px sans-serif';
-      c.fillText('1', 0, 0.5);
+      c.font = '900 10px sans-serif';
+      c.fillText('小', 0, -4.0);
+      c.font = '800 8.5px sans-serif';
+      c.fillText('1', 0, 5.5);
     } else if (t.id === 'medium') {
       c.font = '900 10px sans-serif';
-      c.fillText('中', 0, -4.2);
+      c.fillText('中', 0, -4.0);
       c.font = '800 8.5px sans-serif';
       c.fillText('10', 0, 5.5);
     } else if (t.id === 'large') {
-      c.font = '900 12.5px sans-serif';
-      c.fillText('大', 0, -5);
-      c.font = '800 9.5px sans-serif';
-      c.fillText('50', 0, 6.8);
+      c.font = '900 10.5px sans-serif';
+      c.fillText('大', 0, -4.2);
+      c.font = '800 8.5px sans-serif';
+      c.fillText('50', 0, 5.6);
     } else {
-      c.font = '900 14.5px sans-serif';
-      c.fillText('纏', 0, -5.5);
-      c.font = '900 9.5px sans-serif';
-      c.fillText('100', 0, 8);
+      c.font = '900 11px sans-serif';
+      c.fillText('纏', 0, -4.2);
+      c.font = '900 8px sans-serif';
+      c.fillText('100', 0, 5.8);
     }
 
     // Glossy highlight
