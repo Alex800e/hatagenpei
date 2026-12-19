@@ -500,6 +500,31 @@
     bottom: 2px;
     border-left: 2px dashed rgba(43,36,29,0.45);
   }
+  #size-preview.vertical {
+    background: linear-gradient(180deg, rgba(185,45,45,0.12) 0 50%, rgba(39,76,119,0.12) 50% 100%);
+  }
+  #size-preview.vertical::after {
+    left: 2px;
+    right: 2px;
+    top: 50%;
+    bottom: auto;
+    border-left: none;
+    border-top: 2px dashed rgba(43,36,29,0.45);
+  }
+
+  .device-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eef5fc;
+    border: 1.5px solid var(--genji-border);
+    color: var(--genji);
+    font-size: 12px;
+    font-weight: 800;
+  }
 
   .legend-grid {
     display: grid;
@@ -914,6 +939,117 @@
     min-height: 50px;
   }
 
+  /* ==================== DEVICE-SPECIFIC LAYOUTS ==================== */
+  body.device-phone #setup-screen {
+    padding: 10px 10px 28px;
+  }
+  body.device-phone .hero {
+    padding: 12px 12px 10px;
+    margin-bottom: 10px;
+  }
+  body.device-phone .primary-btn {
+    width: 100%;
+    max-width: 340px;
+    padding: 13px 20px;
+    font-size: 17px;
+  }
+  body.device-phone #game-screen {
+    padding: 4px 6px 6px;
+    gap: 5px;
+  }
+  body.device-phone .hud {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  body.device-phone .hud-center {
+    grid-column: 1 / -1;
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 5px 10px;
+    min-width: 0;
+    gap: 4px;
+  }
+  body.device-phone .turn-badge {
+    font-size: 13px;
+    padding: 2px 10px;
+  }
+  body.device-phone .turn-sub {
+    font-size: 11px;
+  }
+  body.device-phone .score-box {
+    padding: 5px 8px;
+    border-radius: 11px;
+    gap: 3px;
+  }
+  body.device-phone .crest-svg {
+    width: 22px;
+    height: 22px;
+  }
+  body.device-phone .faction-name {
+    font-size: 13px;
+  }
+  body.device-phone .faction-player {
+    font-size: 10px;
+  }
+  body.device-phone .score-num {
+    font-size: 20px;
+  }
+  body.device-phone .counts-row {
+    gap: 3px;
+    font-size: 10px;
+  }
+  body.device-phone .count-pill {
+    padding: 1px 5px;
+  }
+  body.device-phone #game-canvas {
+    max-height: calc(100dvh - 154px);
+    border-radius: 12px;
+  }
+  body.device-phone .controls-bar {
+    padding: 6px 8px;
+    min-height: 40px;
+    gap: 6px;
+  }
+  body.device-phone .ctrl-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  body.device-phone .ctrl-btn.go {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+  body.device-phone .hint-text {
+    font-size: 11.5px;
+  }
+
+  /* Phone Landscape: ultra-slim single-row HUD so playfield gets full height */
+  body.device-phone-land .hud {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  body.device-phone-land .hud-center {
+    grid-column: auto;
+    order: 0;
+    padding: 3px 8px;
+  }
+  body.device-phone-land .counts-row,
+  body.device-phone-land .turn-sub {
+    display: none;
+  }
+  body.device-phone-land #game-canvas {
+    max-height: calc(100dvh - 102px);
+  }
+
+  /* Tablet: generous touch targets & crisp stage */
+  body.device-tablet #game-canvas {
+    max-height: calc(100dvh - 168px);
+  }
+  body.device-tablet .ctrl-btn {
+    padding: 9px 15px;
+    font-size: 14px;
+  }
+
   .ctrl-group {
     display: flex;
     align-items: center;
@@ -1194,6 +1330,7 @@
       <a class="manual-link" href="manual.html">📖 旗源平の歴史・あそびかたマニュアル</a>
       <a class="manual-link" href="print-caps.html">🖨 ボトルキャップ用のデザイン印刷</a>
     </div>
+    <div><span class="device-banner" id="device-banner">💻 PC自動最適化</span></div>
   </header>
 
   <div class="start-area">
@@ -1305,22 +1442,28 @@
 
     <!-- Field Size -->
     <div class="card">
-      <h2 class="card-title"><span class="icon">📐</span>フィールドの大きさ</h2>
+      <h2 class="card-title"><span class="icon">📐</span>フィールドとキャップの大きさ</h2>
       <div class="slider-group">
         <div class="slider-row">
           <span>よこ<ruby>幅<rt>はば</rt></ruby></span>
-          <input type="range" id="field-w" min="600" max="1200" step="20" value="900">
+          <input type="range" id="field-w" min="360" max="1200" step="20" value="900">
           <span class="slider-val" id="field-w-val">900 px</span>
         </div>
         <div class="slider-row">
           <span>たて<ruby>幅<rt>はば</rt></ruby></span>
-          <input type="range" id="field-h" min="350" max="700" step="10" value="520">
+          <input type="range" id="field-h" min="320" max="760" step="10" value="520">
           <span class="slider-val" id="field-h-val">520 px</span>
         </div>
+        <div class="slider-row">
+          <span>キャップ</span>
+          <input type="range" id="cap-r" min="15" max="24" step="0.5" value="18.5">
+          <span class="slider-val" id="cap-r-val">18.5 px</span>
+        </div>
         <div class="preset-row">
-          <button type="button" class="mini-btn" data-size="680,400">小さめ (680×400)</button>
-          <button type="button" class="mini-btn" data-size="900,520">標準 (900×520)</button>
-          <button type="button" class="mini-btn" data-size="1120,640">広め (1120×640)</button>
+          <button type="button" class="mini-btn" data-preset="phone-portrait">📱 スマホたて</button>
+          <button type="button" class="mini-btn" data-preset="phone-landscape">📱 スマホよこ</button>
+          <button type="button" class="mini-btn" data-preset="tablet">📟 タブレット</button>
+          <button type="button" class="mini-btn" data-preset="pc">💻 PC標準</button>
         </div>
       </div>
       <div class="size-preview-wrap">
@@ -1507,8 +1650,9 @@
   'use strict';
 
   /* ==================== CONSTANTS ==================== */
-  const MARGIN = 68;
-  const MAX_PULL = 165;
+  let MARGIN = 68;
+  let MAX_PULL = 165;
+  let TOUCH_PAD = 12;
   const MIN_PULL = 15;
   const MIN_SPEED = 110;
   const MAX_SPEED = 1180;
@@ -1516,8 +1660,15 @@
   const RESTITUTION = 0.88;
   const SUBSTEPS = 6;
 
-  const CAP_RADIUS = 18.5;
+  let CAP_RADIUS = 18.5;
   const CAP_MASS = 1.5;
+
+  const DEVICE_PROFILES = {
+    'phone-portrait':  { label: '📱 スマホ（たて）自動最適化', bodyClass: 'device-phone',                  fieldW: 420, fieldH: 580, capR: 20,   margin: 36, maxPull: 120, touchPad: 20 },
+    'phone-landscape': { label: '📱 スマホ（よこ）自動最適化', bodyClass: 'device-phone device-phone-land', fieldW: 620, fieldH: 360, capR: 18,   margin: 36, maxPull: 125, touchPad: 18 },
+    'tablet':          { label: '📟 タブレット自動最適化',     bodyClass: 'device-tablet',                 fieldW: 800, fieldH: 500, capR: 21,   margin: 54, maxPull: 150, touchPad: 16 },
+    'pc':              { label: '💻 PC自動最適化',             bodyClass: 'device-pc',                     fieldW: 900, fieldH: 520, capR: 18.5, margin: 68, maxPull: 165, touchPad: 12 },
+  };
 
   const CAP_TYPES = [
     { id: 'matoi', name: '纏', ruby: 'まとい', short: '纏', points: 100, count: 1, r: CAP_RADIUS, mass: CAP_MASS, rimGenji: '#d49b27', rimHeike: '#f2c14e', dot: '#d49b27' },
@@ -1708,8 +1859,11 @@
   const timePanel = document.getElementById('time-panel');
   const fieldWInput = document.getElementById('field-w');
   const fieldHInput = document.getElementById('field-h');
+  const capRInput = document.getElementById('cap-r');
   const fieldWVal = document.getElementById('field-w-val');
   const fieldHVal = document.getElementById('field-h-val');
+  const capRVal = document.getElementById('cap-r-val');
+  const deviceBanner = document.getElementById('device-banner');
   const sizePreview = document.getElementById('size-preview');
   const legendGrid = document.getElementById('legend-grid');
   const capSummaryText = document.getElementById('cap-summary-text');
@@ -1750,6 +1904,47 @@
   const otherFaction = f => (f === 'genji' ? 'heike' : 'genji');
   const factionLabel = f => (f === 'genji' ? '源氏（白）' : '平家（赤）');
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const isVerticalField = () => config.fieldH > config.fieldW;
+  let userCustomizedSize = false;
+
+  function detectDeviceProfile() {
+    const minSide = Math.min(window.innerWidth, window.innerHeight);
+    const maxSide = Math.max(window.innerWidth, window.innerHeight);
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const touch = (navigator.maxTouchPoints || 0) > 0;
+    if (minSide <= 560) {
+      return window.innerHeight >= window.innerWidth ? 'phone-portrait' : 'phone-landscape';
+    }
+    if (((coarse || touch) && minSide <= 1024 && maxSide <= 1366) || window.innerWidth <= 1024) {
+      return 'tablet';
+    }
+    return 'pc';
+  }
+
+  function setCapRadius(r) {
+    CAP_RADIUS = r;
+    CAP_TYPES.forEach(t => { t.r = r; });
+    capRInput.value = r;
+    capRVal.textContent = `${r} px`;
+    renderLegend();
+  }
+
+  function applyDeviceProfile(profileKey, isAuto = false) {
+    const p = DEVICE_PROFILES[profileKey] || DEVICE_PROFILES.pc;
+    document.body.className = p.bodyClass;
+    MARGIN = p.margin;
+    MAX_PULL = p.maxPull;
+    TOUCH_PAD = p.touchPad;
+    config.fieldW = p.fieldW;
+    config.fieldH = p.fieldH;
+    fieldWInput.value = p.fieldW;
+    fieldHInput.value = p.fieldH;
+    setCapRadius(p.capR);
+    updateSizePreview();
+    if (deviceBanner) {
+      deviceBanner.textContent = isAuto ? p.label : p.label.replace('自動最適化', 'サイズ適用中');
+    }
+  }
 
   const isCpuMode = () => config.mode === 'cpu';
   const isCpuTurn = () => config.mode === 'cpu' && state.turn === 'heike';
@@ -1821,10 +2016,11 @@
     fieldWVal.textContent = `${w} px`;
     fieldHVal.textContent = `${h} px`;
     const maxW = 190;
-    const maxH = 54;
+    const maxH = 56;
     const scale = Math.min(maxW / w, maxH / h);
     sizePreview.style.width = `${Math.round(w * scale)}px`;
     sizePreview.style.height = `${Math.round(h * scale)}px`;
+    sizePreview.classList.toggle('vertical', isVerticalField());
   }
 
   function getTotalCapCount() {
@@ -1975,22 +2171,24 @@
   });
 
   fieldWInput.addEventListener('input', () => {
+    userCustomizedSize = true;
     config.fieldW = Number(fieldWInput.value);
     updateSizePreview();
   });
   fieldHInput.addEventListener('input', () => {
+    userCustomizedSize = true;
     config.fieldH = Number(fieldHInput.value);
     updateSizePreview();
   });
+  capRInput.addEventListener('input', () => {
+    userCustomizedSize = true;
+    setCapRadius(Number(capRInput.value));
+  });
 
-  document.querySelectorAll('[data-size]').forEach(btn => {
+  document.querySelectorAll('[data-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const [w, h] = btn.dataset.size.split(',').map(Number);
-      config.fieldW = w;
-      config.fieldH = h;
-      fieldWInput.value = w;
-      fieldHInput.value = h;
-      updateSizePreview();
+      userCustomizedSize = true;
+      applyDeviceProfile(btn.dataset.preset, false);
     });
   });
 
@@ -2012,13 +2210,23 @@
 
   function clampToTerritory(cap) {
     const pad = 3;
-    const half = config.fieldW / 2;
-    if (cap.faction === 'genji') {
-      cap.x = clamp(cap.x, cap.r + pad, half - cap.r - pad);
+    if (isVerticalField()) {
+      const halfH = config.fieldH / 2;
+      cap.x = clamp(cap.x, cap.r + pad, config.fieldW - cap.r - pad);
+      if (cap.faction === 'genji') {
+        cap.y = clamp(cap.y, halfH + cap.r + pad, config.fieldH - cap.r - pad);
+      } else {
+        cap.y = clamp(cap.y, cap.r + pad, halfH - cap.r - pad);
+      }
     } else {
-      cap.x = clamp(cap.x, half + cap.r + pad, config.fieldW - cap.r - pad);
+      const half = config.fieldW / 2;
+      if (cap.faction === 'genji') {
+        cap.x = clamp(cap.x, cap.r + pad, half - cap.r - pad);
+      } else {
+        cap.x = clamp(cap.x, half + cap.r + pad, config.fieldW - cap.r - pad);
+      }
+      cap.y = clamp(cap.y, cap.r + pad, config.fieldH - cap.r - pad);
     }
-    cap.y = clamp(cap.y, cap.r + pad, config.fieldH - cap.r - pad);
   }
 
   function resolvePlacementOverlaps(faction, pinnedCap = null, iterations = 18) {
@@ -2056,23 +2264,36 @@
     }
   }
 
-  function placeColumn(caps, faction, type, count, fx, xRatio, yMin, yMax, arcCurve = 0) {
+  function placeColumn(caps, faction, type, count, fDepth, depthRatio, spanMin, spanMax, arcCurve = 0) {
     if (count <= 0) return;
-    const h = config.fieldH;
+    const vert = isVerticalField();
+    const spanLen = vert ? config.fieldW : config.fieldH;
     for (let i = 0; i < count; i++) {
       const t = count === 1 ? 0.5 : i / (count - 1);
-      const y = h * (yMin + (yMax - yMin) * t);
+      const span = spanLen * (spanMin + (spanMax - spanMin) * t);
       const arch = arcCurve * (1 - Math.pow((t - 0.5) * 2, 2));
-      caps.push(createCap(faction, type, fx(xRatio + arch), y));
+      const depth = fDepth(depthRatio + arch);
+      if (vert) caps.push(createCap(faction, type, span, depth));
+      else caps.push(createCap(faction, type, depth, span));
     }
   }
 
-  function buildDefaultFormation(faction) {
-    // Classic tidy battle line adapting cleanly to custom cap counts
+  function makeDepthMapper(faction) {
+    if (isVerticalField()) {
+      const half = config.fieldH / 2;
+      const dir = faction === 'genji' ? -1 : 1;
+      const base = faction === 'genji' ? config.fieldH : 0;
+      return ratio => base + dir * (half * ratio);
+    }
     const half = config.fieldW / 2;
     const dir = faction === 'genji' ? 1 : -1;
     const base = faction === 'genji' ? 0 : config.fieldW;
-    const fx = ratio => base + dir * (half * ratio);
+    return ratio => base + dir * (half * ratio);
+  }
+
+  function buildDefaultFormation(faction) {
+    // Classic tidy battle line adapting cleanly to horizontal/vertical and custom cap counts
+    const fx = makeDepthMapper(faction);
     const caps = [];
     const cnt = config.capCounts;
 
@@ -2109,18 +2330,20 @@
   }
 
   function buildDefenseFormation(faction) {
-    // Hard CPU defensive formation adapting to custom cap counts
-    const half = config.fieldW / 2;
-    const h = config.fieldH;
-    const dir = faction === 'genji' ? 1 : -1;
-    const base = faction === 'genji' ? 0 : config.fieldW;
-    const fx = ratio => base + dir * (half * ratio);
+    // Hard CPU defensive formation adapting to horizontal/vertical and custom cap counts
+    const fx = makeDepthMapper(faction);
     const caps = [];
     const cnt = config.capCounts;
+    const vert = isVerticalField();
 
     if (cnt.matoi === 1 && cnt.large === 1) {
-      caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.35), h * 0.44));
-      caps.push(createCap(faction, TYPE_MAP.large, fx(0.39), h * 0.63));
+      if (vert) {
+        caps.push(createCap(faction, TYPE_MAP.matoi, config.fieldW * 0.44, fx(0.35)));
+        caps.push(createCap(faction, TYPE_MAP.large, config.fieldW * 0.63, fx(0.39)));
+      } else {
+        caps.push(createCap(faction, TYPE_MAP.matoi, fx(0.35), config.fieldH * 0.44));
+        caps.push(createCap(faction, TYPE_MAP.large, fx(0.39), config.fieldH * 0.63));
+      }
     } else {
       placeColumn(caps, faction, TYPE_MAP.matoi, cnt.matoi, fx, 0.34, 0.32, 0.68, 0);
       placeColumn(caps, faction, TYPE_MAP.large, cnt.large, fx, 0.43, 0.26, 0.74, 0);
@@ -2172,19 +2395,21 @@
       resolvePlacementOverlaps(faction, null, 24);
       return;
     }
-    const half = config.fieldW / 2;
-    const minX = faction === 'genji' ? 0 : half;
-    const maxX = faction === 'genji' ? half : config.fieldW;
+    const vert = isVerticalField();
+    const minX = vert ? 0 : (faction === 'genji' ? 0 : config.fieldW / 2);
+    const spanX = vert ? config.fieldW : config.fieldW / 2;
+    const minY = vert ? (faction === 'genji' ? config.fieldH / 2 : 0) : 0;
+    const spanY = vert ? config.fieldH / 2 : config.fieldH;
     const created = [];
     for (const type of CAP_TYPES) {
       const cnt = config.capCounts[type.id];
       for (let i = 0; i < cnt; i++) {
         let placed = false;
-        let x = (minX + maxX) / 2;
-        let y = config.fieldH / 2;
+        let x = minX + spanX / 2;
+        let y = minY + spanY / 2;
         for (let tries = 0; tries < 120; tries++) {
-          x = minX + type.r + 6 + Math.random() * (half - (type.r + 6) * 2);
-          y = type.r + 6 + Math.random() * (config.fieldH - (type.r + 6) * 2);
+          x = minX + type.r + 6 + Math.random() * Math.max(10, spanX - (type.r + 6) * 2);
+          y = minY + type.r + 6 + Math.random() * Math.max(10, spanY - (type.r + 6) * 2);
           const ok = created.every(o => Math.hypot(o.x - x, o.y - y) >= o.r + type.r + 4);
           if (ok) { placed = true; break; }
         }
@@ -2557,7 +2782,9 @@
     if (state.phase === 'place') {
       turnBadge.textContent = 'はいちフェーズ';
       turnBadge.className = 'turn-badge place';
-      turnSub.textContent = isCpuMode() ? '左の源氏陣地をドラッグしてならべよう' : '自陣の中でドラッグしてならべよう';
+      turnSub.textContent = isCpuMode()
+        ? (isVerticalField() ? '下の源氏陣地をドラッグしてならべよう' : '左の源氏陣地をドラッグしてならべよう')
+        : '自陣の中でドラッグしてならべよう';
     } else if (state.phase === 'aim') {
       turnBadge.textContent = isCpuMode() ? 'あなたのばん' : `${factionLabel(state.turn)}のばん`;
       turnBadge.className = `turn-badge ${state.turn}`;
@@ -2631,8 +2858,9 @@
     sfx.ensure();
     const pos = pointerToField(e);
 
+    const touchBoost = e.pointerType === 'touch' ? TOUCH_PAD : Math.min(TOUCH_PAD, 12);
     if (state.phase === 'place') {
-      const cap = findNearestCap(pos, c => !isCpuMode() || c.faction === 'genji', 8);
+      const cap = findNearestCap(pos, c => !isCpuMode() || c.faction === 'genji', touchBoost);
       if (!cap) return;
       state.activePointerId = e.pointerId;
       state.dragCap = cap;
@@ -2640,7 +2868,7 @@
       state.dragOffset.y = cap.y - pos.y;
       canvas.setPointerCapture(e.pointerId);
     } else if (state.phase === 'aim') {
-      const cap = findNearestCap(pos, c => c.faction === state.turn, 12);
+      const cap = findNearestCap(pos, c => c.faction === state.turn, touchBoost + 4);
       if (!cap) return;
       state.activePointerId = e.pointerId;
       state.dragCap = cap;
@@ -3063,11 +3291,19 @@
     ctx.save();
     ctx.translate(MARGIN, MARGIN);
 
-    // Left / Right faction subtle tint
-    ctx.fillStyle = 'rgba(39, 76, 119, 0.075)';
-    ctx.fillRect(0, 0, w / 2, h);
-    ctx.fillStyle = 'rgba(185, 45, 45, 0.075)';
-    ctx.fillRect(w / 2, 0, w / 2, h);
+    const vert = isVerticalField();
+    // Territory subtle tint
+    if (vert) {
+      ctx.fillStyle = 'rgba(185, 45, 45, 0.075)';
+      ctx.fillRect(0, 0, w, h / 2);
+      ctx.fillStyle = 'rgba(39, 76, 119, 0.075)';
+      ctx.fillRect(0, h / 2, w, h / 2);
+    } else {
+      ctx.fillStyle = 'rgba(39, 76, 119, 0.075)';
+      ctx.fillRect(0, 0, w / 2, h);
+      ctx.fillStyle = 'rgba(185, 45, 45, 0.075)';
+      ctx.fillRect(w / 2, 0, w / 2, h);
+    }
 
     // Subtle texture by friction
     if (config.friction === 'low') {
@@ -3088,19 +3324,26 @@
       }
     }
 
-    // Center watermark crests
-    const crestSize = Math.min(w * 0.24, h * 0.44);
-    drawSasarindou(ctx, w * 0.25, h * 0.5, crestSize, 'rgba(39, 76, 119, 0.12)');
-    drawAgehacho(ctx, w * 0.75, h * 0.5, crestSize, 'rgba(185, 45, 45, 0.12)');
-
-    // Subtle territory labels
+    // Center watermark crests & territory labels
+    const crestSize = vert ? Math.min(w * 0.40, h * 0.22) : Math.min(w * 0.24, h * 0.44);
     ctx.font = `900 ${Math.round(Math.min(w, h) * 0.055)}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(39, 76, 119, 0.22)';
-    ctx.fillText('源氏陣地', w * 0.25, h - 22);
-    ctx.fillStyle = 'rgba(185, 45, 45, 0.22)';
-    ctx.fillText('平家陣地', w * 0.75, h - 22);
+    if (vert) {
+      drawAgehacho(ctx, w * 0.5, h * 0.25, crestSize, 'rgba(185, 45, 45, 0.12)');
+      drawSasarindou(ctx, w * 0.5, h * 0.75, crestSize, 'rgba(39, 76, 119, 0.12)');
+      ctx.fillStyle = 'rgba(185, 45, 45, 0.22)';
+      ctx.fillText('平家陣地', w * 0.5, 22);
+      ctx.fillStyle = 'rgba(39, 76, 119, 0.22)';
+      ctx.fillText('源氏陣地', w * 0.5, h - 22);
+    } else {
+      drawSasarindou(ctx, w * 0.25, h * 0.5, crestSize, 'rgba(39, 76, 119, 0.12)');
+      drawAgehacho(ctx, w * 0.75, h * 0.5, crestSize, 'rgba(185, 45, 45, 0.12)');
+      ctx.fillStyle = 'rgba(39, 76, 119, 0.22)';
+      ctx.fillText('源氏陣地', w * 0.25, h - 22);
+      ctx.fillStyle = 'rgba(185, 45, 45, 0.22)';
+      ctx.fillText('平家陣地', w * 0.75, h - 22);
+    }
 
     // Center dashed line
     ctx.save();
@@ -3108,8 +3351,13 @@
     ctx.setLineDash([10, 10]);
     ctx.lineWidth = 3;
     ctx.strokeStyle = state.phase === 'place' ? 'rgba(180, 120, 20, 0.65)' : 'rgba(60, 48, 36, 0.35)';
-    ctx.moveTo(w / 2, 4);
-    ctx.lineTo(w / 2, h - 4);
+    if (vert) {
+      ctx.moveTo(4, h / 2);
+      ctx.lineTo(w - 4, h / 2);
+    } else {
+      ctx.moveTo(w / 2, 4);
+      ctx.lineTo(w / 2, h - 4);
+    }
     ctx.stroke();
     ctx.restore();
 
@@ -3695,8 +3943,8 @@
       const edgeD = distToNearestEdge(vip.x, vip.y);
       if (edgeD >= 150 && threatVal < 130) return;
       // Primary safe direction: toward interior center (slightly biased to own half)
-      const safeX = config.fieldW * 0.56;
-      const safeY = config.fieldH * 0.50;
+      const safeX = isVerticalField() ? config.fieldW * 0.50 : config.fieldW * 0.56;
+      const safeY = isVerticalField() ? config.fieldH * 0.44 : config.fieldH * 0.50;
       const baseAngle = Math.atan2(safeY - vip.y, safeX - vip.x);
       const angles = level === 'hard'
         ? [baseAngle, baseAngle - 0.55, baseAngle + 0.55, baseAngle - 1.15, baseAngle + 1.15]
@@ -3940,13 +4188,16 @@
   });
 
   window.addEventListener('resize', () => {
-    if (state.phase !== 'setup') resizeCanvas();
+    if (state.phase === 'setup') {
+      if (!userCustomizedSize) applyDeviceProfile(detectDeviceProfile(), true);
+    } else {
+      resizeCanvas();
+    }
   });
 
   /* ==================== INIT ==================== */
   renderTeamInputs();
-  updateSizePreview();
-  renderLegend();
+  applyDeviceProfile(detectDeviceProfile(), true);
   requestAnimationFrame(loop);
 })();
 </script>
